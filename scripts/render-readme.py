@@ -110,17 +110,22 @@ def glorp_section(snapshot, revision):
         f"[Run and per-workload records]({REPOSITORY}/actions/runs/{run_id}) · "
         f"[Snapshot]({published}/latest.json) · [Attestation]({published}/latest.sigstore.json)",
         "",
-        "| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Wrong checksums | Not run |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Rejected | Wrong checksums | Other errors | Not run |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in snapshot["results"]:
         if not re.fullmatch(r"[a-z0-9-]+", row["target"]) or not re.fullmatch(r"[a-z0-9]+/[a-z0-9]+", row["platform"]):
             raise ValueError("Invalid Glorp target identity")
         tiers = [row["tiers"][tier] for tier in ("1.0", "2.0", "3.0")]
         passed = " | ".join(f"{tier.get('pass', 0):,} / {sum(tier.values()):,}" for tier in tiers)
-        wrong = sum(tier.get("wrong-result", 0) for tier in tiers)
-        unrun = sum(tier.get("not-run", 0) for tier in tiers)
-        lines.append(f"| {row['target']} | {row['platform']} | {passed} | {wrong:,} | {unrun:,} |")
+        totals = Counter()
+        for tier in tiers:
+            totals.update(tier)
+        rejected = totals["unsupported"] + totals["compile-rejected"]
+        wrong = totals["wrong-result"]
+        unrun = totals["not-run"]
+        errors = sum(totals.values()) - totals["pass"] - rejected - wrong - unrun
+        lines.append(f"| {row['target']} | {row['platform']} | {passed} | {rejected:,} | {wrong:,} | {errors:,} | {unrun:,} |")
     lines.extend(["", "The snapshot breaks out rejections, traps, crashes, timeouts, and harness errors by Wasm tier."])
     return "\n".join(lines)
 

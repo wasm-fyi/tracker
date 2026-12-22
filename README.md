@@ -102,8 +102,9 @@ capture. Glorp checksums and feature probes have independent workflows.
 ## Published snapshots
 
 A full main-branch run publishes a snapshot and a GitHub artifact attestation
-together on the [results branch](https://github.com/wasm-fyi/tracker/tree/results).
-The workflow verifies the attestation before pushing. The history retains
+together on the [feature results branch](https://github.com/wasm-fyi/tracker/tree/results)
+or the [Glorp results branch](https://github.com/wasm-fyi/tracker/tree/glorp-results).
+The workflows verify their attestations before pushing. The history retains
 versioned snapshots. The linked Actions run retains the plan and capture logs
 for its artifact retention period. The README updates from the published full
 snapshot. Filtered runs produce artifacts for debugging.
