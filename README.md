@@ -57,7 +57,24 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 
 ## Glorp correctness
 
-The first full Glorp snapshot is pending. [Follow the Glorp runs](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml).
+**2026-12-22 04:47 UTC** · 13,034 workloads per target
+
+[Corpus `60f369ec`](https://github.com/wasm-fyi/glorp/tree/60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/50966994399) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/368fa6ed96fd891466570cbfd4bdd6a94decb8b5/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/368fa6ed96fd891466570cbfd4bdd6a94decb8b5/latest.sigstore.json)
+
+| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Unsupported | Compile / validation | Instantiate | Wrong checksum | Traps | Crashes / exits | Timeouts | Other errors | Not run |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v8-default | linux/amd64 | 4,260 / 4,260 | 4,409 / 4,409 | 4,364 / 4,365 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| v8-default | linux/arm64 | 4,260 / 4,260 | 4,409 / 4,409 | 4,364 / 4,365 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| wago-go | linux/amd64 | 4,256 / 4,260 | 4,176 / 4,409 | 3,629 / 4,365 | 388 | 197 | 0 | 111 | 258 | 3 | 6 | 10 | 0 |
+| wago-go | linux/arm64 | 4,082 / 4,260 | 4,340 / 4,409 | 3,564 / 4,365 | 386 | 197 | 0 | 157 | 51 | 6 | 183 | 68 | 0 |
+| wasmtime-cranelift | linux/amd64 | 4,260 / 4,260 | 4,406 / 4,409 | 2,357 / 4,365 | 0 | 2,011 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wasmtime-cranelift | linux/arm64 | 4,260 / 4,260 | 4,406 / 4,409 | 2,357 / 4,365 | 0 | 2,011 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wazero-compiler | linux/amd64 | 4,250 / 4,260 | 4,401 / 4,409 | 1 / 4,365 | 381 | 3,983 | 0 | 7 | 0 | 0 | 11 | 0 | 0 |
+| wazero-compiler | linux/arm64 | 4,114 / 4,260 | 4,255 / 4,409 | 1 / 4,365 | 381 | 3,983 | 0 | 180 | 117 | 0 | 3 | 0 | 0 |
+| wazy-compiler | linux/amd64 | 4,259 / 4,260 | 4,295 / 4,409 | 1 / 4,365 | 4,362 | 2 | 0 | 5 | 109 | 0 | 1 | 0 | 0 |
+| wazy-compiler | linux/arm64 | 4,260 / 4,260 | 4,295 / 4,409 | 1 / 4,365 | 4,362 | 2 | 0 | 5 | 109 | 0 | 0 | 0 | 0 |
+
+The snapshot includes the failure stage by target and the run artifacts contain per-workload diagnostics.
 
 The weekly [Glorp sweep](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml)
 plans the full published corpus for every enabled backend on its declared
