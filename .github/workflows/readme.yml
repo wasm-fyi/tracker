@@ -1,0 +1,58 @@
+name: Publish README
+
+on:
+  workflow_run:
+    workflows: [Daily conformance]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - .github/README.template.md
+      - .github/workflows/readme.yml
+      - scripts/render-readme.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tracker-readme
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: ${{ github.repository == 'wasm-fyi/tracker' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+      - name: Render latest published results
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=()
+          # Only read the published branch. Triggering runs may be filtered.
+          if git ls-remote --exit-code origin refs/heads/results; then
+            git fetch --depth=1 origin refs/heads/results
+            revision=$(git rev-parse FETCH_HEAD)
+            git show "$revision:latest.json" > "$RUNNER_TEMP/latest.json"
+            git show "$revision:latest.sigstore.json" > "$RUNNER_TEMP/latest.sigstore.json"
+            gh attestation verify "$RUNNER_TEMP/latest.json" --repo "$GITHUB_REPOSITORY" \
+              --cert-identity "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/.github/workflows/daily.yml@refs/heads/main" \
+              --deny-self-hosted-runners --bundle "$RUNNER_TEMP/latest.sigstore.json"
+            args=(--snapshot "$RUNNER_TEMP/latest.json" --revision "$revision")
+          else
+            rc=$?
+            test "$rc" -eq 2
+          fi
+          python3 scripts/render-readme.py "${args[@]}"
+          if git diff --quiet -- README.md; then exit 0; fi
+          git add README.md
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'docs: refresh conformance results'
+          git push origin HEAD:refs/heads/main

@@ -62,6 +62,7 @@ def plan(args):
                 targets.append({
                     "key": key,
                     "target": name,
+                    "runtime": engine["id"],
                     "platform": host,
                     "runner": RUNNERS.get(host) if engine.get("enabled", True) else None,
                     "enabled": engine.get("enabled", True),
