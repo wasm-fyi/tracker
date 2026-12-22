@@ -13,17 +13,42 @@ import re
 import signal
 import subprocess
 import tempfile
+from urllib.request import urlopen
 
 import tracker
 
-DEFAULT_BACKENDS = "wago-go,wasmtime-cranelift,wazy-compiler,v8-default,wazero-compiler"
-DEFAULT_PLATFORMS = "linux/amd64,linux/arm64"
 TIERS = ("1.0", "2.0", "3.0")
 OUTCOMES = {
-    "pass", "wrong-result", "unsupported", "compile-rejected", "trap", "runtime-error",
-    "adapter-exit", "crash", "timeout", "harness-error", "integrity-error",
+    "pass", "wrong-result", "unsupported", "compile-rejected", "validation-failure", "compile-failure",
+    "instantiation-failure", "trap", "runtime-error", "runtime-resource-error", "adapter-exit",
+    "crash", "timeout", "harness-error", "integrity-error",
 }
 HOST_ARCH = {"x86_64": "amd64", "aarch64": "arm64"}
+
+
+def select_wamrc(targets):
+    wamrc_hosts = {"linux/amd64": "x86_64-ubuntu-22.04", "darwin/amd64": "x86_64-macos-15-intel"}
+    assets_by_version = {}
+    for target in targets:
+        if target["target"] != "wamr-aot" or not target["runner"]:
+            continue
+        host = wamrc_hosts.get(target["platform"])
+        version = target["release"].get("version", "")
+        if not host or not re.fullmatch(r"WAMR-[0-9]+\.[0-9]+\.[0-9]+", version):
+            continue
+        if version not in assets_by_version:
+            query = f"repos/bytecodealliance/wasm-micro-runtime/releases/tags/{version}"
+            try:
+                data = subprocess.check_output(["gh", "api", query], text=True, stderr=subprocess.STDOUT, timeout=20)
+                assets_by_version[version] = json.loads(data)["assets"]
+            except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
+                print(f"Could not resolve wamrc for {version}: {error}", flush=True)
+                assets_by_version[version] = []
+        name = f"wamrc-{version.removeprefix('WAMR-')}-{host}.tar.gz"
+        asset = next((item for item in assets_by_version[version] if item["name"] == name), None)
+        if asset and re.fullmatch(r"sha256:[0-9a-f]{64}", asset.get("digest") or ""):
+            target["aot_compiler"] = {"url": asset["browser_download_url"], "sha256": asset["digest"][7:]}
+
 
 
 def plan(args):
@@ -48,11 +73,11 @@ def plan(args):
             key=lambda item: (item["bytes"], item["id"]),
         )[:3]]
     explicit = bool(args.backend or args.platform)
-    args.backend = args.backend or DEFAULT_BACKENDS
-    args.platform = args.platform or DEFAULT_PLATFORMS
     args.latest_engines = True
     tracker.plan(args)
     selected = tracker.read(args.output)
+    selected["targets"] = [target for target in selected["targets"] if target["enabled"]]
+    select_wamrc(selected["targets"])
     selected.update(
         suite="glorp", scope="partial" if explicit or args.smoke else "full",
         corpus_revision=tracker.git_revision(args.corpus),
@@ -93,8 +118,12 @@ def rejection(phase, response):
         r"not supported|unsupported|not enabled|feature .*disabled|not implemented", message, re.I
     ):
         return "unsupported", message
-    if phase == "compile":
-        return "compile-rejected", message
+    if phase in ("compile", "aot-compile"):
+        if re.search(r"invalid|validation|malformed|opcode|parse error|decode", message, re.I):
+            return "validation-failure", message
+        return "compile-failure", message
+    if phase == "instantiate":
+        return "instantiation-failure", message
     if re.search(r"trap|out of bounds|divide by zero|unreachable|stack overflow", message, re.I):
         return "trap", message
     return "runtime-error", message
@@ -107,7 +136,7 @@ async def stderr_tail(reader):
     return tail.decode(errors="replace").strip()
 
 
-async def audit(cwd, command, corpus, item, timeout):
+async def audit(cwd, command, corpus, item, timeout, *, wamrc=None, wamr_fast_jit=False):
     process = None
     stderr = None
     phase = "launch"
@@ -116,6 +145,30 @@ async def audit(cwd, command, corpus, item, timeout):
         async def launch_request():
             nonlocal process, stderr, phase
             env = {**os.environ, "TMPDIR": scratch}
+            program = corpus / item["wasm"] if item else None
+            if program and wamrc:
+                phase = "aot-compile"
+                artifact = Path(scratch) / "program.aot"
+                compiler = await asyncio.create_subprocess_exec(
+                    str(wamrc), "--target=x86_64", "--opt-level=3", "--bounds-checks=1",
+                    "-o", str(artifact), str(program), env=env, start_new_session=True,
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+                )
+                try:
+                    stdout, diagnostics = await compiler.communicate()
+                finally:
+                    if compiler.returncode is None:
+                        try:
+                            os.killpg(compiler.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        await compiler.wait()
+                if compiler.returncode < 0:
+                    result.update(status="crash", signal=-compiler.returncode)
+                    return
+                if compiler.returncode:
+                    raise AdapterRejected({"error": (diagnostics or stdout).decode(errors="replace")[-1500:]})
+                program = artifact
             process = await asyncio.create_subprocess_exec(
                 *command, cwd=cwd, env=env, start_new_session=True,
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
@@ -128,6 +181,10 @@ async def audit(cwd, command, corpus, item, timeout):
                 process.stdin.write(json.dumps({"op": op, **fields}).encode() + b"\n")
                 await process.stdin.drain()
                 reply = await process.stdout.readline()
+                while wamr_fast_jit and re.match(rb"^\[[\d:]+ - [a-fA-F0-9]+\]: ", reply):
+                    if b"allocate memory failed" in reply.lower():
+                        result["resource_error"] = reply.decode(errors="replace").strip()[:1500]
+                    reply = await process.stdout.readline()
                 if not reply:
                     raise EOFError("Adapter closed its output")
                 response = json.loads(reply)
@@ -141,18 +198,19 @@ async def audit(cwd, command, corpus, item, timeout):
                 info = await request("info")
                 result.update(status="pass", info=info)
                 return
-            compiled = await request("compile", path=str(corpus / item["wasm"]))
+            compiled = await request("compile", path=str(program))
             instance = await request("instantiate", module_id=compiled["module_id"], imports="none")
             observed = []
-            for _ in range(2):
+            result["observed"] = observed
+            for call in (1, 2):
+                result["call_index"] = call
                 response = await request("call", instance_id=instance["instance_id"], export=item["export"],
                                          args=item["args"], samples=1, warmup=0, repeat=1, iters=1)
                 values = response["results"]
                 if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
                     raise ValueError("Adapter returned non-string checksum values")
                 observed.append(values)
-            result.update(status="pass" if observed == [item["expected"]] * 2 else "wrong-result",
-                          observed=observed)
+            result.update(status="pass" if observed == [item["expected"]] * 2 else "wrong-result")
 
         with tempfile.TemporaryDirectory(prefix="glorp-workload-") as scratch:
             try:
@@ -195,10 +253,12 @@ async def audit(cwd, command, corpus, item, timeout):
                             pass
     except OSError as error:
         result.update(status="harness-error", detail=str(error)[:1500])
+    if result.get("resource_error") and result["status"] in ("pass", "wrong-result", "runtime-error", "adapter-exit"):
+        result["status"] = "runtime-resource-error"
     return {**result, "phase": phase}
 
 
-async def workloads(cwd, command, args, plan, output):
+async def workloads(cwd, command, args, plan, output, wamrc):
     pending = iter(plan["workloads"])
     count = 0
     with (output / "workloads.jsonl").open("w", encoding="utf-8", buffering=1) as journal:
@@ -209,7 +269,8 @@ async def workloads(cwd, command, args, plan, output):
                     digest = hashlib.sha256((args.corpus / item["wasm"]).read_bytes()).hexdigest()
                     if digest != item["sha256"]:
                         raise ValueError("Input SHA-256 does not match the Glorp manifest")
-                    result = await audit(cwd, command, args.corpus, item, args.timeout)
+                    result = await audit(cwd, command, args.corpus, item, args.timeout, wamrc=wamrc,
+                                         wamr_fast_jit=args.key.startswith("wamr-fast-jit--"))
                 except (OSError, ValueError) as error:
                     result = {"status": "integrity-error", "detail": str(error)}
                 print(json.dumps({**result, "id": item["id"], "tier": item["wasm_version"],
@@ -223,6 +284,33 @@ async def workloads(cwd, command, args, plan, output):
         except asyncio.TimeoutError:
             return "budget-exhausted"
     return "reported"
+
+
+def backend_unavailable(target):
+    if target["target"] == "wasmer-llvm":
+        return "The registered Wasmer adapter does not implement LLVM and would select Cranelift"
+    if target["target"] == "wamr-fast-jit" and not target["platform"].endswith("/amd64"):
+        return "This WAMR release's Fast JIT backend requires x86-64"
+    if target["target"] == "wamr-aot" and "aot_compiler" not in target:
+        return "No verified upstream wamrc release asset is available for this host"
+    return None
+
+
+def install_wamrc(asset, output):
+    directory = output / "wamrc"
+    directory.mkdir()
+    archive = directory / "release.tar.gz"
+    with urlopen(asset["url"], timeout=60) as response:
+        archive.write_bytes(response.read())
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != asset["sha256"]:
+        raise ValueError("wamrc release archive failed its SHA-256 check")
+    subprocess.run(["tar", "-xf", str(archive), "-C", str(directory)], check=True, timeout=30)
+    archive.unlink()
+    candidates = list(directory.rglob("wamrc"))
+    compiler = next(path for path in candidates if path.is_file() and os.access(path, os.X_OK))
+    version = subprocess.check_output([str(compiler), "--version"], text=True, timeout=15).strip()
+    return compiler, version
+
 
 
 def capture(args):
@@ -241,9 +329,25 @@ def capture(args):
     elif (tracker.git_revision(args.corpus) != planned["corpus_revision"] or
           hashlib.sha256((args.corpus / "manifest.json").read_bytes()).hexdigest() != planned["corpus_manifest_sha256"]):
         row.update(status="setup-error", detail="Glorp corpus identity differs from plan")
+    elif unavailable := backend_unavailable(target):
+        row.update(status="backend-unavailable", detail=unavailable)
     elif args.setup_failed:
         row.update(status="setup-error", detail=target["release"].get("note", "Engine release setup failed"))
     else:
+        wamrc = None
+        try:
+            if target["target"] == "wamr-fast-jit":
+                build_file = args.source / "engines/wamr/adapter/build.sh"
+                text, count = re.subn(r"^FAST_JIT=0$", "FAST_JIT=1", build_file.read_text(), flags=re.MULTILINE)
+                if count != 1:
+                    raise ValueError("Could not enable Fast JIT in the registered WAMR build")
+                build_file.write_text(text)
+            elif target["target"] == "wamr-aot":
+                wamrc, row["wamrc_version"] = install_wamrc(target["aot_compiler"], output)
+        except (OSError, ValueError, subprocess.SubprocessError, StopIteration) as error:
+            row.update(status="setup-error", detail=f"Backend prerequisite failed: {error}", finished_at=tracker.utc_now())
+            tracker.write(output / "capture.json", row)
+            return
         cli = str(output / "wasmfyi")
         build = [
             ("setup", ["go", "build", "-o", cli, "./cmd/wasmfyi"], args.source / "cli", 300),
@@ -272,7 +376,7 @@ def capture(args):
                 row.update(status="interrupted",
                            runtime_version=os.getenv("WASMFYI_TRACKER_RUNTIME_VERSION") or info["info"].get("version"))
                 tracker.write(output / "capture.json", row)
-                row["status"] = asyncio.run(workloads(cwd, command, args, planned, output))
+                row["status"] = asyncio.run(workloads(cwd, command, args, planned, output, wamrc))
     row["finished_at"] = tracker.utc_now()
     tracker.write(output / "capture.json", row)
     print(f"{args.key}: {row['status']}")
@@ -297,6 +401,7 @@ def collect(args):
             row = {**target, "status": "no-capture"}
 
         counts = {tier: Counter({"not-run": tier_size[tier]}) for tier in TIERS}
+        failure_phases = Counter()
         journal = directory / "workloads.jsonl"
         seen = set()
         if journal.is_file():
@@ -315,9 +420,12 @@ def collect(args):
                     seen.add(result["id"])
                     counts[tier][outcome] += 1
                     counts[tier]["not-run"] -= 1
+                    if outcome != "pass":
+                        failure_phases[result.get("phase", "integrity")] += 1
         if row["status"] == "reported" and len(seen) != len(expected):
             raise ValueError(f"Reported Glorp capture is incomplete: {target['key']}")
         row["tiers"] = counts
+        row["failure_phases"] = failure_phases
         rows.append(row)
 
     tracker.write(args.output, {

@@ -60,10 +60,13 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 The first full Glorp snapshot is pending. [Follow the Glorp runs](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml).
 
 The weekly [Glorp sweep](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml)
-runs the full published corpus on Wago, Wasmtime, Wazy, V8, and Wazero on Linux
-AMD64 and ARM64. Each workload runs twice in one instance against the exact
-published checksums. The workflow also accepts explicit backend and platform
-selections for targeted runs.
+plans the full published corpus for every enabled backend on its declared
+GitHub-hosted platforms. Each workload runs twice in one instance against the
+exact published checksums. The report separates unsupported features, compile
+and validation failures, instantiation failures, wrong checksums, traps,
+crashes, timeouts, and unrun workloads. Targets that require an unavailable SDK
+or backend implementation carry a setup reason. The workflow also accepts
+explicit backend and platform selections for targeted runs.
 
 ## Daily checks
 

@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: glorp-${{ github.ref }}-${{ inputs.backend }}-${{ inputs.platform }}-${{ inputs.smoke || false }}
+  group: glorp-all-${{ github.ref }}-${{ inputs.backend }}-${{ inputs.platform }}-${{ inputs.smoke || false }}
   cancel-in-progress: false
 
 jobs:

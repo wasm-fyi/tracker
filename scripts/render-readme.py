@@ -110,8 +110,8 @@ def glorp_section(snapshot, revision):
         f"[Run and per-workload records]({REPOSITORY}/actions/runs/{run_id}) · "
         f"[Snapshot]({published}/latest.json) · [Attestation]({published}/latest.sigstore.json)",
         "",
-        "| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Rejected | Wrong checksums | Other errors | Not run |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Unsupported | Compile / validation | Instantiate | Wrong checksum | Traps | Crashes / exits | Timeouts | Other errors | Not run |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in snapshot["results"]:
         if not re.fullmatch(r"[a-z0-9-]+", row["target"]) or not re.fullmatch(r"[a-z0-9]+/[a-z0-9]+", row["platform"]):
@@ -121,12 +121,24 @@ def glorp_section(snapshot, revision):
         totals = Counter()
         for tier in tiers:
             totals.update(tier)
-        rejected = totals["unsupported"] + totals["compile-rejected"]
-        wrong = totals["wrong-result"]
+        keys = (
+            ("unsupported",),
+            ("compile-rejected", "compile-failure", "validation-failure"),
+            ("instantiation-failure",),
+            ("wrong-result",),
+            ("trap",),
+            ("crash", "adapter-exit"),
+            ("timeout",),
+        )
+        categories = [sum(totals[key] for key in group) for group in keys]
         unrun = totals["not-run"]
-        errors = sum(totals.values()) - totals["pass"] - rejected - wrong - unrun
-        lines.append(f"| {row['target']} | {row['platform']} | {passed} | {rejected:,} | {wrong:,} | {errors:,} | {unrun:,} |")
-    lines.extend(["", "The snapshot breaks out rejections, traps, crashes, timeouts, and harness errors by Wasm tier."])
+        other = sum(totals.values()) - totals["pass"] - sum(categories) - unrun
+        failures = " | ".join(f"{value:,}" for value in [*categories, other])
+        not_run = f"{unrun:,}"
+        if unrun and row["status"] != "reported":
+            not_run += f" ({row['status'].replace('-', ' ')})"
+        lines.append(f"| {row['target']} | {row['platform']} | {passed} | {failures} | {not_run} |")
+    lines.extend(["", "The snapshot includes the failure stage by target and the run artifacts contain per-workload diagnostics."])
     return "\n".join(lines)
 
 
