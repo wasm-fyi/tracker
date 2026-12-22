@@ -21,7 +21,39 @@ runtimes, compilers, and interpreters on native Linux and macOS runners.
 
 ## Latest results
 
-The first full snapshot is pending. [Follow the daily runs](https://github.com/wasm-fyi/tracker/actions/workflows/daily.yml).
+**2026-12-22 03:06 UTC** · 100 feature probes · 4 platforms
+
+[Actions run and logs](https://github.com/wasm-fyi/tracker/actions/runs/50947808477) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/d186325014bab8ea781afda66b9f3afc7714495e/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/d186325014bab8ea781afda66b9f3afc7714495e/latest.sigstore.json) · [Registry `7816a2ee`](https://github.com/wasm-fyi/wasm.fyi/tree/7816a2ee11bd57414358c583bcb8e1c0ea040e91)
+
+| Runtime | Reports / targets | Passed | Rejected | Failed | Probe errors | No report |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **Total** | 104 / 174 | 4,200 | 5,586 | 14 | 600 | 36 build errors, 27 probe harness errors, 3 timeouts, 4 no capture |
+| chasm | 3 / 4 | 183 | 117 | 0 | 0 | 1 build errors |
+| cleverwasm | 4 / 4 | 332 | 68 | 0 | 0 | — |
+| endive | 0 / 8 | 0 | 0 | 0 | 0 | 8 build errors |
+| graalwasm | 0 / 4 | 0 | 0 | 0 | 0 | 4 build errors |
+| jsc | 12 / 12 | 422 | 178 | 0 | 600 | — |
+| libwasm | 0 / 8 | 0 | 0 | 0 | 0 | 7 probe harness errors, 1 no capture |
+| spidermonkey | 0 / 12 | 0 | 0 | 0 | 0 | 12 probe harness errors |
+| submilli | 4 / 4 | 256 | 144 | 0 | 0 | — |
+| v8 | 8 / 12 | 720 | 80 | 0 | 0 | 3 build errors, 1 no capture |
+| w2c2 | 8 / 8 | 0 | 800 | 0 | 0 | — |
+| wago | 4 / 8 | 296 | 104 | 0 | 0 | 4 probe harness errors |
+| wamr | 8 / 12 | 200 | 600 | 0 | 0 | 4 probe harness errors |
+| wasm2c | 11 / 12 | 0 | 1,100 | 0 | 0 | 1 no capture |
+| wasm2go | 4 / 4 | 0 | 400 | 0 | 0 | — |
+| wasm3 | 4 / 4 | 132 | 264 | 4 | 0 | — |
+| wasmedge | 0 / 8 | 0 | 0 | 0 | 0 | 8 build errors |
+| wasmer | 8 / 12 | 437 | 363 | 0 | 0 | 3 timeouts, 1 no capture |
+| wasmi | 4 / 4 | 168 | 232 | 0 | 0 | — |
+| wasmtime | 8 / 8 | 460 | 340 | 0 | 0 | — |
+| wavm | 0 / 4 | 0 | 0 | 0 | 0 | 4 build errors |
+| wazero | 8 / 8 | 288 | 512 | 0 | 0 | — |
+| wazy | 4 / 4 | 144 | 256 | 0 | 0 | — |
+| wizard | 2 / 2 | 162 | 28 | 10 | 0 | — |
+| zwasm | 0 / 8 | 0 | 0 | 0 | 0 | 8 build errors |
+
+Reports and targets count backend–platform combinations. Passed, rejected, failed, and probe errors count individual probes. No report counts targets without per-probe outcomes.
 
 ## Daily checks
 
