@@ -40,9 +40,10 @@ jobs:
         env:
           BACKEND: ${{ inputs.backend }}
           PLATFORM: ${{ inputs.platform }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/tracker.py plan --source registry --output plan.json \
-            --backend "$BACKEND" --platform "$PLATFORM"
+            --backend "$BACKEND" --platform "$PLATFORM" --latest-engines
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: plan
@@ -74,7 +75,18 @@ jobs:
         with:
           go-version-file: registry/cli/go.mod
           cache: false
+      - id: release
+        name: Apply engine release
+        continue-on-error: true
+        env:
+          TARGET_KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p out
+          python3 scripts/tracker.py apply-release --source registry --plan plan.json \
+            --key "$TARGET_KEY" 2>&1 | tee out/release.stdout
+        shell: bash
       - id: prepare
+        if: steps.release.outcome == 'success'
         name: Install hosted prerequisites
         continue-on-error: true
         shell: bash
@@ -88,9 +100,14 @@ jobs:
         env:
           TARGET_KEY: ${{ matrix.key }}
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          RELEASE_OUTCOME: ${{ steps.release.outcome }}
         run: |
           flags=()
-          if [[ "$PREPARE_OUTCOME" == failure ]]; then flags+=(--setup-failed); fi
+          if [[ "$RELEASE_OUTCOME" != success ]]; then
+            flags+=(--release-failed)
+          elif [[ "$PREPARE_OUTCOME" != success ]]; then
+            flags+=(--setup-failed)
+          fi
           python3 scripts/tracker.py capture --source registry --plan plan.json \
             --key "$TARGET_KEY" --output out "${flags[@]}"
       - if: ${{ !cancelled() }}

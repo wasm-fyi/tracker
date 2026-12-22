@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -12,6 +13,8 @@ import platform
 import re
 import signal
 import subprocess
+
+import engine_releases
 
 RUNNERS = {
     "linux/amd64": "ubuntu-24.04",
@@ -36,6 +39,46 @@ def utc_now():
 
 def git_revision(directory):
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=directory, text=True).strip()
+
+
+def release_lock(targets, source):
+    hosts_by_runtime = {}
+    for target in targets:
+        if target["runner"]:
+            hosts_by_runtime.setdefault(target["runtime"], set()).add(target["platform"])
+
+    def lookup(item):
+        runtime, hosts = item
+        releases = {}
+        for host in sorted(hosts):
+            try:
+                release = engine_releases.resolve(runtime, host, source)
+            except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError, SyntaxError) as error:
+                print(f"{runtime} on {host}: release resolution failed: {error}")
+                release = {"policy": "resolution-error", "note": str(error)}
+            releases[f"{runtime}:{host}"] = release
+        return releases
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return {key: release for releases in pool.map(lookup, sorted(hosts_by_runtime.items()))
+                for key, release in releases.items()}
+
+
+def apply_release(args):
+    planned = read(args.plan)
+    if git_revision(args.source) != planned["source_revision"]:
+        raise ValueError("Registry revision does not match the release plan")
+    target = next(target for target in planned["targets"] if target["key"] == args.key)
+    release = target.get("release")
+    if release is None:
+        raise ValueError("Target has no release policy in the plan")
+    env = engine_releases.apply(target["runtime"], release, args.source)
+    with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+        for name, value in env.items():
+            if "\n" in value or "\r" in value:
+                raise ValueError(f"Invalid environment value for {name}")
+            print(f"{name}={value}", file=output)
+
 
 
 def plan(args):
@@ -71,6 +114,13 @@ def plan(args):
     matrix = {"include": [target for target in targets if target["runner"]]}
     if not targets or not matrix["include"] or len(matrix["include"]) > 256:
         raise ValueError(f"Invalid selection or GitHub Actions matrix size: {len(matrix['include'])}")
+
+    if args.latest_engines:
+        releases = release_lock(targets, args.source.resolve())
+        for target in targets:
+            key = f"{target['runtime']}:{target['platform']}"
+            if target["runner"]:
+                target["release"] = releases[key]
 
     manifest = args.source / "corpora/features/manifest.json"
     suite = read(manifest)
@@ -152,6 +202,9 @@ def capture(args):
     actual_platform = f"{platform.system().lower()}/{arch}"
     if row["source_revision"] != planned["source_revision"] or actual_platform != target["platform"]:
         row.update(status="setup-error", detail=f"Registry revision or native platform mismatch ({actual_platform})")
+    elif args.release_failed:
+        release = target["release"]
+        row.update(status="setup-error", detail=release.get("note", "Selected engine release could not be applied"))
     elif args.setup_failed:
         row.update(status="setup-error", detail="Hosted prerequisite installation failed")
     else:
@@ -244,13 +297,20 @@ def main():
     planning.add_argument("--output", type=Path, required=True)
     planning.add_argument("--backend", default="")
     planning.add_argument("--platform", default="")
+    planning.add_argument("--latest-engines", action="store_true")
     planning.set_defaults(func=plan)
+    applying = commands.add_parser("apply-release")
+    applying.add_argument("--source", type=Path, required=True)
+    applying.add_argument("--plan", type=Path, required=True)
+    applying.add_argument("--key", required=True)
+    applying.set_defaults(func=apply_release)
     capturing = commands.add_parser("capture")
     capturing.add_argument("--source", type=Path, required=True)
     capturing.add_argument("--plan", type=Path, required=True)
     capturing.add_argument("--key", required=True)
     capturing.add_argument("--output", type=Path, required=True)
     capturing.add_argument("--setup-failed", action="store_true")
+    capturing.add_argument("--release-failed", action="store_true")
     capturing.set_defaults(func=capture)
     collecting = commands.add_parser("collect")
     collecting.add_argument("--plan", type=Path, required=True)

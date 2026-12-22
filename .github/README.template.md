@@ -28,8 +28,26 @@ runtimes, compilers, and interpreters on native Linux and macOS runners.
 Every run pins one [wasm.fyi registry revision](https://github.com/wasm-fyi/wasm.fyi/tree/main/engines)
 and verifies the probe binaries against the suite manifest. Each job builds the
 selected backend using its registered recipe and runs its registered
-configuration. The snapshot records the revision, manifest hash, job platform,
-available runtime versions, and individual probe outcomes.
+configuration. Tracker resolves upstream versions once during planning and
+applies them in disposable adapter checkouts. The snapshot records the selected
+upstream version or release policy, the version the adapter reported, and the
+individual probe outcomes.
+
+```sh
+just update-adapters ../wasm.fyi
+```
+
+The command writes the release choices to `out/latest-plan.json`. Go, Rust, and
+Java adapters use their upstream package feeds. Native runtimes use upstream
+releases or version tags. Projects without releases or version tags record the
+exact commit selected from their default branch. V8 uses Google's Canary shell
+feed, and SpiderMonkey uses the shell from Mozilla's stable Firefox release.
+
+JavaScriptCore uses the newest stable Safari milestone archive mapped by
+wasm.fyi on macOS. On Linux it matches the official stable WebKitGTK release
+against the same archive catalog. If a matching archive is unavailable, the
+run records the runner's Safari or distribution package version separately. Runs surface incompatible releases
+and unavailable release assets as setup or build errors.
 
 The suite covers selected core proposals such as SIMD, GC, memory64, and
 exceptions. Results apply to the specific configuration and cases exercised.

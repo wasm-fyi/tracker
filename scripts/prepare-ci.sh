@@ -20,7 +20,57 @@ install_apt() {
 target=$1
 host=$2
 case "$target:$host" in
+  jsc-*:darwin/*)
+    if [[ ${TRACKER_ENGINE_POLICY:-} == safari-milestone-archive ]]; then
+      dir="$RUNNER_TEMP/safari-jsc"
+      mkdir -p "$dir"
+      curl -fsSL --retry 3 --max-time 180 "$TRACKER_ENGINE_ASSET" -o "$dir/jsc.zip"
+      unzip -qo "$dir/jsc.zip" "Release/jsc" "Release/JavaScriptCore.framework/*" -d "$dir"
+      rm "$dir/jsc.zip"
+      chmod +x "$dir/Release/jsc"
+      cat > "$dir/jsc-wrapper" <<'WRAPPER'
+#!/usr/bin/env bash
+set -euo pipefail
+dir=$(cd "$(dirname "$0")/Release" && pwd)
+export DYLD_FRAMEWORK_PATH="$dir" DYLD_LIBRARY_PATH="$dir"
+exec "$dir/jsc" "$@"
+WRAPPER
+      chmod +x "$dir/jsc-wrapper"
+      {
+        printf 'WASMFYI_JSC=%s\n' "$dir/jsc-wrapper"
+        printf 'WASMFYI_JSC_VERSION=Safari %s milestone (%s)\n' "$TRACKER_ENGINE_VERSION" "$TRACKER_ENGINE_ARCHIVE"
+      } >> "$GITHUB_ENV"
+    fi
+    ;;
   jsc-*:linux/*)
+    if [[ ${TRACKER_ENGINE_POLICY:-} == webkitgtk-release-archive ]]; then
+      dir="$RUNNER_TEMP/webkitgtk"
+      mkdir -p "$dir"
+      curl -fsSL --retry 3 --max-time 180 "$TRACKER_ENGINE_ASSET" -o "$dir/jsc.zip"
+      unzip -qo "$dir/jsc.zip" -d "$dir"
+      chmod +x "$dir/bin/jsc"
+      cat > "$dir/jsc-wrapper" <<'WRAPPER'
+#!/usr/bin/env bash
+set -euo pipefail
+dir=$(cd "$(dirname "$0")" && pwd)
+export LD_LIBRARY_PATH="$dir/lib"
+case "$(uname -m)" in
+  x86_64) loader="$dir/lib/ld-linux-x86-64.so.2" ;;
+  aarch64) loader="$dir/lib/ld-linux-aarch64.so.1" ;;
+esac
+if [[ -f "$loader" ]]; then
+  chmod +x "$loader"
+  exec "$loader" "$dir/bin/jsc" "$@"
+fi
+exec "$dir/bin/jsc" "$@"
+WRAPPER
+      chmod +x "$dir/jsc-wrapper"
+      {
+        printf 'WASMFYI_JSC=%s\n' "$dir/jsc-wrapper"
+        printf 'WASMFYI_JSC_VERSION=WebKitGTK %s (%s)\n' "$TRACKER_ENGINE_VERSION" "$TRACKER_ENGINE_ARCHIVE"
+      } >> "$GITHUB_ENV"
+      exit 0
+    fi
     package=libjavascriptcoregtk-bin
     install_apt "$package"
     shell=$(dpkg -L "$package" | awk '/\/jsc$/ {print; exit}')
@@ -30,25 +80,41 @@ case "$target:$host" in
       printf 'WASMFYI_JSC_VERSION=WebKitGTK %s\n' "$(dpkg-query -W -f='${Version}' "$package")"
     } >> "$GITHUB_ENV"
     ;;
-  spidermonkey-*:linux/*|spidermonkey-*:darwin/amd64)
-    if [[ "$host" == linux/* ]]; then
-      install_apt libmozjs-115-dev
-      shell=/usr/bin/js115
+  spidermonkey-*:*)
+    bin="$RUNNER_TEMP/tracker-bin"
+    mkdir -p "$bin"
+    if [[ ${TRACKER_ENGINE_POLICY:-} == firefox-release ]]; then
+      dir="$RUNNER_TEMP/jsshell"
+      mkdir -p "$dir"
+      curl -fsSL --retry 3 --max-time 180 "$TRACKER_ENGINE_ASSET" -o "$dir/jsshell.zip"
+      unzip -qo "$dir/jsshell.zip" -d "$dir"
+      chmod +x "$dir/js"
+      cat > "$bin/js" <<'WRAPPER'
+#!/usr/bin/env bash
+set -euo pipefail
+dir="$(cd "$(dirname "$0")/../jsshell" && pwd)"
+export LD_LIBRARY_PATH="$dir" DYLD_LIBRARY_PATH="$dir"
+exec "$dir/js" "$@"
+WRAPPER
+      chmod +x "$bin/js"
+      "$bin/js" --version
+      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$TRACKER_ENGINE_VERSION" >> "$GITHUB_ENV"
     else
-      HOMEBREW_NO_AUTO_UPDATE=1 brew install spidermonkey@140
-      shell="$(brew --prefix spidermonkey@140)/bin/js140"
+      if [[ "$host" == linux/* ]]; then
+        install_apt libmozjs-115-dev
+        shell=/usr/bin/js115
+      elif [[ "$host" == darwin/amd64 ]]; then
+        HOMEBREW_NO_AUTO_UPDATE=1 brew install spidermonkey@140
+        shell="$(brew --prefix spidermonkey@140)/bin/js140"
+      else
+        HOMEBREW_NO_AUTO_UPDATE=1 brew install spidermonkey
+        shell="$(brew --prefix spidermonkey)/bin/js"
+      fi
+      test -x "$shell"
+      ln -s "$shell" "$bin/js"
+      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$("$shell" --version)" >> "$GITHUB_ENV"
     fi
-    test -x "$shell"
-    mkdir -p "$RUNNER_TEMP/tracker-bin"
-    ln -s "$shell" "$RUNNER_TEMP/tracker-bin/js"
-    printf '%s\n' "$RUNNER_TEMP/tracker-bin" >> "$GITHUB_PATH"
-    printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$("$shell" --version)" >> "$GITHUB_ENV"
-    ;;
-  spidermonkey-*:darwin/arm64)
-    HOMEBREW_NO_AUTO_UPDATE=1 brew install spidermonkey
-    bin="$(brew --prefix spidermonkey)/bin"
     printf '%s\n' "$bin" >> "$GITHUB_PATH"
-    printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$("$bin/js" --version)" >> "$GITHUB_ENV"
     ;;
   wago-tinygo:*)
     version=0.45.0
@@ -65,11 +131,12 @@ case "$target:$host" in
     ;;
   wasm2go-*:*)
     mkdir -p "$RUNNER_TEMP/tracker-bin"
-    GOBIN="$RUNNER_TEMP/tracker-bin" go install github.com/ncruces/wasm2go@v0.5.0
+    GOBIN="$RUNNER_TEMP/tracker-bin" go install "github.com/ncruces/wasm2go@$TRACKER_ENGINE_VERSION"
     printf '%s\n' "$RUNNER_TEMP/tracker-bin" >> "$GITHUB_PATH"
+    printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$TRACKER_ENGINE_VERSION" >> "$GITHUB_ENV"
     ;;
   w2c2-*:*)
-    revision=b0df88f5f877aed16eae32b1699c55cd0b4d2027
+    revision=${TRACKER_ENGINE_COMMIT:-$TRACKER_ENGINE_VERSION}
     source_dir="$RUNNER_TEMP/w2c2-src"
     git init "$source_dir"
     git -C "$source_dir" fetch --depth 1 https://github.com/turbolent/w2c2.git "$revision"
@@ -80,22 +147,16 @@ case "$target:$host" in
     printf '%s\n' "$source_dir/build/w2c2" >> "$GITHUB_PATH"
     ;;
   wasm2c-*:*)
-    version=1.0.42
     install="$RUNNER_TEMP/wabt"
-    case "$host" in
-      linux/amd64) asset=linux-x64; digest=84895407a6bbb80e918f33b16b2fb2206021c150b6bc9ff6f761263a745ab131 ;;
-      linux/arm64) asset=linux-arm64; digest=a7632c1cc66f70886441842ecf5a2ffa91a98c79e026059458451234ad013ea8 ;;
-      darwin/arm64) asset=macos-arm64; digest=3f654779b436c628db3ca4323c51538815f5fbc887a6d5f3bb1c18d36281e240 ;;
-      darwin/amd64)
-        git clone --depth 1 --recursive --branch "$version" https://github.com/WebAssembly/wabt "$install"
-        cmake -S "$install" -B "$install/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DBUILD_LIBWASM=OFF
-        cmake --build "$install/build" --target wasm2c --parallel 4
-        printf '%s\n' "$install/build" >> "$GITHUB_PATH"
-        printf 'WASM2C_RT_DIR=%s\n' "$install/wasm2c" >> "$GITHUB_ENV"
-        exit 0
-        ;;
-    esac
-    unpack_release "https://github.com/WebAssembly/wabt/releases/download/${version}/wabt-${version}-${asset}.tar.gz" "$digest" "$install"
+    if [[ "$TRACKER_ENGINE_POLICY" == source-release ]]; then
+      git clone --depth 1 --recursive --branch "$TRACKER_ENGINE_VERSION" https://github.com/WebAssembly/wabt "$install"
+      cmake -S "$install" -B "$install/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DBUILD_LIBWASM=OFF
+      cmake --build "$install/build" --target wasm2c --parallel 4
+      printf '%s\n' "$install/build" >> "$GITHUB_PATH"
+      printf 'WASM2C_RT_DIR=%s\n' "$install/wasm2c" >> "$GITHUB_ENV"
+      exit 0
+    fi
+    unpack_release "$TRACKER_ENGINE_ASSET" "$TRACKER_ENGINE_SHA256" "$install"
     bin=$(find "$install" -type f -name wasm2c -print | head -1)
     runtime=$(find "$install" -type f -name wasm-rt-impl.c -print | head -1)
     test -x "$bin"
@@ -104,21 +165,15 @@ case "$target:$host" in
     printf 'WASM2C_RT_DIR=%s\n' "$(dirname "$runtime")" >> "$GITHUB_ENV"
     ;;
   wasmedge-*:linux/*|wasmedge-*:darwin/arm64)
-    version=0.19.0
     install="$RUNNER_TEMP/wasmedge"
-    case "$host" in
-      linux/amd64) asset=ubuntu20.04_x86_64; digest=ab3c7bb23df495a49c74f6824916eaf2b07a3cea54f035bc9ed18463fa690eb9 ;;
-      linux/arm64) asset=ubuntu20.04_aarch64; digest=8c3b2334b98e5e210147791212f17ff65c75ec0b51208f219a22337919397424 ;;
-      darwin/arm64) asset=darwin_arm64; digest=ff468efd15ce4851f597a9c28c58bdcfddf328afdda1f975ab1d2d06ce81d168 ;;
-    esac
-    unpack_release "https://github.com/WasmEdge/WasmEdge/releases/download/${version}/WasmEdge-${version}-${asset}.tar.gz" "$digest" "$install"
+    unpack_release "$TRACKER_ENGINE_ASSET" "$TRACKER_ENGINE_SHA256" "$install"
     headers=$(find "$install" -type d -path '*/include/wasmedge' -print | head -1)
     test -n "$headers"
     printf 'WASMEDGE_PREFIX=%s\n' "$(dirname "$(dirname "$headers")")" >> "$GITHUB_ENV"
     ;;
   zwasm-*:*)
     zig_version=0.17.1
-    runtime_version=v2.12.2
+    runtime_version=$TRACKER_ENGINE_VERSION
     case "$host" in
       darwin/amd64) asset=x86_64-macos; digest=9af07b20319fbd0c92ee46ad23e81d6a782b1aaea2cfb8dcbff35f1d2c7ddbb7 ;;
       darwin/arm64) asset=aarch64-macos; digest=75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d ;;
@@ -133,18 +188,12 @@ case "$target:$host" in
     printf 'ZWASM_SRC=%s\nWASMFYI_TRACKER_RUNTIME_VERSION=%s@%s\n'       "$src" "$runtime_version" "$(git -C "$src" rev-parse --short HEAD)" >> "$GITHUB_ENV"
     ;;
   wavm-*:darwin/*|wavm-*:linux/amd64)
-    date=2026-04-05
     install="$RUNNER_TEMP/wavm"
-    case "$host" in
-      linux/amd64) asset=linux-x64; digest=08dca3e7ff14d48084a94dc9ecc7238c6c2d49ca78d81dec070b1049a1296f8d ;;
-      darwin/amd64) asset=macos-x64; digest=431e61973b76decee45af46562a7969d137db80d17f55e2080a7aae58162ce6a ;;
-      darwin/arm64) asset=macos-arm64; digest=282a2ced65ffcce9a7e15bf7c1f4160fa7e49d439ab6c4efd5fafda2c37d2c86 ;;
-    esac
-    unpack_release "https://github.com/WAVM/WAVM/releases/download/nightly/$date/wavm-nightly-$date-$asset.tar.gz" "$digest" "$install"
+    unpack_release "$TRACKER_ENGINE_ASSET" "$TRACKER_ENGINE_SHA256" "$install"
     test -f "$install/include/WAVM/wavm-c/wavm-c.h"
     {
       printf 'WAVM_INCLUDE=%s\nWAVM_LIB=%s\n' "$install/include" "$install/lib"
-      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=nightly/%s\n' "$date"
+      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$TRACKER_ENGINE_VERSION"
     } >> "$GITHUB_ENV"
     ;;
 esac
