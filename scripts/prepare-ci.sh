@@ -21,7 +21,7 @@ target=$1
 host=$2
 case "$target:$host" in
   jsc-*:linux/*)
-    package=libjavascriptcoregtk-4.0-bin
+    package=libjavascriptcoregtk-bin
     install_apt "$package"
     shell=$(dpkg -L "$package" | awk '/\/jsc$/ {print; exit}')
     test -x "$shell"
@@ -131,5 +131,20 @@ case "$target:$host" in
     git clone --depth 1 --branch "$runtime_version" https://github.com/zwasm/zwasm.git "$src"
     (cd "$src" && "$RUNNER_TEMP/$zig_dir/zig" build static-lib -Doptimize=ReleaseFast -Dcompiler-rt=true)
     printf 'ZWASM_SRC=%s\nWASMFYI_TRACKER_RUNTIME_VERSION=%s@%s\n'       "$src" "$runtime_version" "$(git -C "$src" rev-parse --short HEAD)" >> "$GITHUB_ENV"
+    ;;
+  wavm-*:darwin/*|wavm-*:linux/amd64)
+    date=2026-04-05
+    install="$RUNNER_TEMP/wavm"
+    case "$host" in
+      linux/amd64) asset=linux-x64; digest=08dca3e7ff14d48084a94dc9ecc7238c6c2d49ca78d81dec070b1049a1296f8d ;;
+      darwin/amd64) asset=macos-x64; digest=431e61973b76decee45af46562a7969d137db80d17f55e2080a7aae58162ce6a ;;
+      darwin/arm64) asset=macos-arm64; digest=282a2ced65ffcce9a7e15bf7c1f4160fa7e49d439ab6c4efd5fafda2c37d2c86 ;;
+    esac
+    unpack_release "https://github.com/WAVM/WAVM/releases/download/nightly/$date/wavm-nightly-$date-$asset.tar.gz" "$digest" "$install"
+    test -f "$install/include/WAVM/wavm-c/wavm-c.h"
+    {
+      printf 'WAVM_INCLUDE=%s\nWAVM_LIB=%s\n' "$install/include" "$install/lib"
+      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=nightly/%s\n' "$date"
+    } >> "$GITHUB_ENV"
     ;;
 esac
