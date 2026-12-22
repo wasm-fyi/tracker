@@ -1,0 +1,553 @@
+{
+  "corpus_count": 13034,
+  "corpus_revision": "60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b",
+  "generated_at": "2026-12-22T19:39:38+00:00",
+  "manifest_sha256": "6a44c566442593d8fe6bc7c6e2bfb9ec172bc277f9eb59a6d2046ef496b722f4",
+  "results": [
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 3317760,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 51,
+        "compile": 4208
+      },
+      "fingerprint": "506b1597ec082381202d035cc9523dea1f2859dd4167fbbed6c908b8cc340b97",
+      "finished_at": "2026-12-22T18:32:50+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "wago-go--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T18:05:23+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4251,
+          "runtime-error": 1,
+          "timeout": 7,
+          "wrong-result": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4404,
+          "timeout": 1,
+          "wrong-result": 4
+        },
+        "3.0": {
+          "adapter-exit": 1,
+          "compile-failure": 1015,
+          "not-run": 0,
+          "pass": 120,
+          "unsupported": 3047,
+          "validation-failure": 146,
+          "wrong-result": 36
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 5570560,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 388,
+        "compile": 598,
+        "instantiate": 1
+      },
+      "fingerprint": "83524541959929d10606086d6fff07384fc6d697e3af8453ee5b18a579ab4470",
+      "finished_at": "2026-12-22T19:39:14+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wago-go--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "macos-15",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T18:57:50+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "adapter-exit": 1,
+          "not-run": 0,
+          "pass": 4181,
+          "runtime-error": 2,
+          "timeout": 63,
+          "trap": 6,
+          "wrong-result": 7
+        },
+        "2.0": {
+          "adapter-exit": 2,
+          "instantiation-failure": 1,
+          "not-run": 0,
+          "pass": 4340,
+          "runtime-error": 16,
+          "timeout": 3,
+          "trap": 8,
+          "wrong-result": 39
+        },
+        "3.0": {
+          "adapter-exit": 65,
+          "compile-failure": 198,
+          "not-run": 0,
+          "pass": 3526,
+          "runtime-error": 35,
+          "timeout": 1,
+          "trap": 36,
+          "unsupported": 386,
+          "validation-failure": 14,
+          "wrong-result": 104
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 59682816,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 382,
+        "compile": 583,
+        "instantiate": 1
+      },
+      "fingerprint": "167f3ad0074c50243ffeb647a5bd33712457e565c5ad98fff0c463a5524e0d22",
+      "finished_at": "2026-12-22T18:09:41+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wago-go--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T17:55:19+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4256,
+          "runtime-error": 1,
+          "trap": 1,
+          "wrong-result": 2
+        },
+        "2.0": {
+          "instantiation-failure": 1,
+          "not-run": 0,
+          "pass": 4176,
+          "trap": 228,
+          "wrong-result": 4
+        },
+        "3.0": {
+          "adapter-exit": 5,
+          "compile-failure": 183,
+          "not-run": 0,
+          "pass": 3636,
+          "runtime-error": 5,
+          "timeout": 1,
+          "trap": 28,
+          "unsupported": 388,
+          "validation-failure": 14,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 58867712,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 487,
+        "compile": 598,
+        "instantiate": 1
+      },
+      "fingerprint": "63bff1cac682b1531110019f151cfdd32d74f0547032628e1a1a8bb993daa2cd",
+      "finished_at": "2026-12-22T18:37:29+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wago-go--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T17:55:14+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "adapter-exit": 1,
+          "not-run": 0,
+          "pass": 4082,
+          "runtime-error": 2,
+          "timeout": 162,
+          "trap": 6,
+          "wrong-result": 7
+        },
+        "2.0": {
+          "adapter-exit": 2,
+          "instantiation-failure": 1,
+          "not-run": 0,
+          "pass": 4340,
+          "runtime-error": 16,
+          "timeout": 3,
+          "trap": 8,
+          "wrong-result": 39
+        },
+        "3.0": {
+          "adapter-exit": 65,
+          "compile-failure": 198,
+          "not-run": 0,
+          "pass": 3526,
+          "runtime-error": 35,
+          "timeout": 1,
+          "trap": 36,
+          "unsupported": 386,
+          "validation-failure": 14,
+          "wrong-result": 104
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "phase": "info",
+        "status": "adapter-exit",
+        "stderr": "run.sh: line 7: /Users/runner/work/tracker/tracker/registry/engines/wago/adapter/bin/wasmfyi-wago-tinygo: No such file or directory"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=tinygo"
+      ],
+      "detail": "Adapter startup probe failed",
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "401a7a965084741fbec5251100931373fcaacfc35acd2149c599ecbcd1520bd8",
+      "finished_at": "2026-12-22T18:09:18+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "wago-tinygo--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "wago",
+      "started_at": "2026-12-22T18:06:24+00:00",
+      "status": "probe-error",
+      "target": "wago-tinygo",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "c91a0f804fc7294e3881db9873784da0156deb928f82bc2cf83591e4d41f320d",
+      "key": "wago-tinygo--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "macos-15",
+      "runtime": "wago",
+      "status": "no-capture",
+      "target": "wago-tinygo",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "tinygo",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 59736064,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=tinygo"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 139,
+        "compile": 583
+      },
+      "fingerprint": "4edfb1832420ea2afdfcb1b1253bad80cb000991deef9c7ba367e11ba0e79c5e",
+      "finished_at": "2026-12-22T18:21:07+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wago-tinygo--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T17:55:29+00:00",
+      "status": "reported",
+      "target": "wago-tinygo",
+      "tiers": {
+        "1.0": {
+          "crash": 1,
+          "not-run": 0,
+          "pass": 4253,
+          "timeout": 1,
+          "trap": 1,
+          "wrong-result": 4
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4403,
+          "timeout": 1,
+          "trap": 1,
+          "wrong-result": 4
+        },
+        "3.0": {
+          "compile-failure": 183,
+          "crash": 9,
+          "not-run": 0,
+          "pass": 3656,
+          "timeout": 2,
+          "trap": 3,
+          "unsupported": 388,
+          "validation-failure": 14,
+          "wrong-result": 110
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "tinygo",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 58785792,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=tinygo"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 576,
+        "compile": 612,
+        "instantiate": 1
+      },
+      "fingerprint": "05455fb2eba22320e930352b8c65b0a0c3a8d013e00e95e753ddda7cf2b66fcf",
+      "finished_at": "2026-12-22T18:53:00+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wago-tinygo--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T17:55:25+00:00",
+      "status": "reported",
+      "target": "wago-tinygo",
+      "tiers": {
+        "1.0": {
+          "crash": 137,
+          "not-run": 0,
+          "pass": 3949,
+          "timeout": 162,
+          "trap": 2,
+          "wrong-result": 10
+        },
+        "2.0": {
+          "crash": 33,
+          "not-run": 0,
+          "pass": 4363,
+          "timeout": 2,
+          "trap": 4,
+          "wrong-result": 7
+        },
+        "3.0": {
+          "compile-failure": 183,
+          "crash": 94,
+          "instantiation-failure": 1,
+          "not-run": 0,
+          "pass": 3533,
+          "timeout": 21,
+          "trap": 25,
+          "unsupported": 386,
+          "validation-failure": 14,
+          "wrong-result": 108
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51128836827",
+  "schema": 1,
+  "scope": "partial",
+  "selected_count": 13034,
+  "selection_sha256": "6f3d45b31f7a6d19a25e77e7e9459c8d326a196c7bb5f1d3201f88eade32ea63",
+  "source_revision": "6c1f7773a2cb0d2feb74c7f4fd1e960ff0b8f091",
+  "status_counts": {
+    "no-capture": 1,
+    "probe-error": 1,
+    "reported": 6
+  },
+  "suite": "glorp",
+  "tracker_revision": "e1f766b91755bb32dd44b50184e0ed9aa8e6a446"
+}
