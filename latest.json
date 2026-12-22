@@ -1,0 +1,629 @@
+{
+  "corpus_count": 13034,
+  "corpus_revision": "60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b",
+  "generated_at": "2026-12-22T04:47:40+00:00",
+  "manifest_sha256": "6a44c566442593d8fe6bc7c6e2bfb9ec172bc277f9eb59a6d2046ef496b722f4",
+  "results": [
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "default",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "host_version": "d8 16.2.70",
+          "id": "v8",
+          "kind": "tiered-jit",
+          "ok": true,
+          "version": "16.2.70"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=default"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:07:14+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "v8-default--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "v8-canary",
+        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
+        "version": "16.2.70"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "v8",
+      "runtime_version": "16.2.70",
+      "started_at": "2026-12-22T03:54:04+00:00",
+      "status": "reported",
+      "target": "v8-default",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4364,
+          "timeout": 1
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "default",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "host_version": "d8 16.2.70",
+          "id": "v8",
+          "kind": "tiered-jit",
+          "ok": true,
+          "version": "16.2.70"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=default"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:04:13+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "v8-default--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "v8-canary",
+        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux-arm64-rel-latest.json",
+        "version": "16.2.70"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "v8",
+      "runtime_version": "16.2.70",
+      "started_at": "2026-12-22T03:53:43+00:00",
+      "status": "reported",
+      "target": "v8-default",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4364,
+          "timeout": 1
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 57602048,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:12:24+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wago-go--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T03:53:51+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4256,
+          "runtime-error": 1,
+          "trap": 1,
+          "wrong-result": 2
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4176,
+          "trap": 229,
+          "wrong-result": 4
+        },
+        "3.0": {
+          "adapter-exit": 3,
+          "compile-rejected": 197,
+          "not-run": 0,
+          "pass": 3629,
+          "runtime-error": 9,
+          "timeout": 6,
+          "trap": 28,
+          "unsupported": 388,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 56709120,
+          "version": "v0.1.0-beta.18"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:47:21+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wago-go--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.18"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.18",
+      "started_at": "2026-12-22T03:53:44+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "adapter-exit": 1,
+          "not-run": 0,
+          "pass": 4082,
+          "runtime-error": 2,
+          "timeout": 162,
+          "trap": 6,
+          "wrong-result": 7
+        },
+        "2.0": {
+          "adapter-exit": 2,
+          "not-run": 0,
+          "pass": 4340,
+          "runtime-error": 17,
+          "timeout": 3,
+          "trap": 8,
+          "wrong-result": 39
+        },
+        "3.0": {
+          "adapter-exit": 3,
+          "compile-rejected": 197,
+          "not-run": 0,
+          "pass": 3564,
+          "runtime-error": 49,
+          "timeout": 18,
+          "trap": 37,
+          "unsupported": 386,
+          "wrong-result": 111
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cranelift",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmtime",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 57610240,
+          "version": "52.0.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./target/release/wasmfyi-wasmtime",
+        "--backend=cranelift"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:22:57+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wasmtime-cranelift--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wasmtime",
+      "runtime_version": "52.0.0",
+      "started_at": "2026-12-22T03:53:51+00:00",
+      "status": "reported",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "compile-rejected": 3,
+          "not-run": 0,
+          "pass": 4406
+        },
+        "3.0": {
+          "compile-rejected": 2008,
+          "not-run": 0,
+          "pass": 2357
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cranelift",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmtime",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 56700928,
+          "version": "52.0.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./target/release/wasmfyi-wasmtime",
+        "--backend=cranelift"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:10:25+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wasmtime-cranelift--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wasmtime",
+      "runtime_version": "52.0.0",
+      "started_at": "2026-12-22T03:53:43+00:00",
+      "status": "reported",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "compile-rejected": 3,
+          "not-run": 0,
+          "pass": 4406
+        },
+        "3.0": {
+          "compile-rejected": 2008,
+          "not-run": 0,
+          "pass": 2357
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "compiler",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wazero",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 57507840,
+          "version": "v1.12.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wazero",
+        "--backend=compiler"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:24:18+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wazero-compiler--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/tetratelabs/wazero/@latest",
+        "version": "v1.12.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wazero",
+      "runtime_version": "v1.12.0",
+      "started_at": "2026-12-22T03:53:43+00:00",
+      "status": "reported",
+      "target": "wazero-compiler",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4250,
+          "timeout": 6,
+          "wrong-result": 4
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4401,
+          "timeout": 5,
+          "wrong-result": 3
+        },
+        "3.0": {
+          "compile-rejected": 3983,
+          "not-run": 0,
+          "pass": 1,
+          "unsupported": 381
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "compiler",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wazero",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 56487936,
+          "version": "v1.12.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wazero",
+        "--backend=compiler"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:09:08+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wazero-compiler--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/tetratelabs/wazero/@latest",
+        "version": "v1.12.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wazero",
+      "runtime_version": "v1.12.0",
+      "started_at": "2026-12-22T03:53:43+00:00",
+      "status": "reported",
+      "target": "wazero-compiler",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4114,
+          "timeout": 2,
+          "trap": 56,
+          "wrong-result": 88
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4255,
+          "timeout": 1,
+          "trap": 61,
+          "wrong-result": 92
+        },
+        "3.0": {
+          "compile-rejected": 3983,
+          "not-run": 0,
+          "pass": 1,
+          "unsupported": 381
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "compiler",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wazy",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 57995264,
+          "version": "v0.9.1"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wazy"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:05:31+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wazy-compiler--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/samyfodil/wazy/@latest",
+        "version": "v0.9.1"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wazy",
+      "runtime_version": "v0.9.1",
+      "started_at": "2026-12-22T03:53:56+00:00",
+      "status": "reported",
+      "target": "wazy-compiler",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4259,
+          "timeout": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4295,
+          "trap": 109,
+          "wrong-result": 5
+        },
+        "3.0": {
+          "compile-rejected": 2,
+          "not-run": 0,
+          "pass": 1,
+          "unsupported": 4362
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "compiler",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wazy",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 56713216,
+          "version": "v0.9.1"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wazy"
+      ],
+      "enabled": true,
+      "finished_at": "2026-12-22T04:01:33+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wazy-compiler--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/samyfodil/wazy/@latest",
+        "version": "v0.9.1"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wazy",
+      "runtime_version": "v0.9.1",
+      "started_at": "2026-12-22T03:53:43+00:00",
+      "status": "reported",
+      "target": "wazy-compiler",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4295,
+          "trap": 109,
+          "wrong-result": 5
+        },
+        "3.0": {
+          "compile-rejected": 2,
+          "not-run": 0,
+          "pass": 1,
+          "unsupported": 4362
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "50966994399",
+  "schema": 1,
+  "scope": "full",
+  "selected_count": 13034,
+  "source_revision": "d8500887ffa9a16d10f6302c3e62e04f30486e57",
+  "status_counts": {
+    "reported": 10
+  },
+  "suite": "glorp",
+  "tracker_revision": "8ca88711c6f5d031ebb2f3c738672f1d11d4803b"
+}
