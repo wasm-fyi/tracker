@@ -47,7 +47,10 @@ def plan(args):
         for reference in engine["backends"]:
             backend = read(path.parent / reference)
             name = f"{engine['id']}-{backend['id']}"
-            for host in sorted(backend.get("platforms", engine.get("platforms", []))):
+            platforms = backend.get("platforms", engine.get("platforms", []))
+            if not platforms:
+                raise ValueError(f"No platforms listed for {name}")
+            for host in sorted(platforms):
                 if args.backend and args.backend != name:
                     continue
                 if args.platform and args.platform != host:
@@ -60,7 +63,8 @@ def plan(args):
                     "key": key,
                     "target": name,
                     "platform": host,
-                    "runner": RUNNERS.get(host),
+                    "runner": RUNNERS.get(host) if engine.get("enabled", True) else None,
+                    "enabled": engine.get("enabled", True),
                 })
 
     matrix = {"include": [target for target in targets if target["runner"]]}
@@ -147,6 +151,8 @@ def capture(args):
     actual_platform = f"{platform.system().lower()}/{arch}"
     if row["source_revision"] != planned["source_revision"] or actual_platform != target["platform"]:
         row.update(status="setup-error", detail=f"Registry revision or native platform mismatch ({actual_platform})")
+    elif args.setup_failed:
+        row.update(status="setup-error", detail="Hosted prerequisite installation failed")
     else:
         captures = [
             ("setup", ["go", "build", "-o", str(args.output.resolve() / "wasmfyi"), "./cmd/wasmfyi"],
@@ -173,6 +179,9 @@ def capture(args):
             try:
                 report, counts = checked_report(args.output / "probe.stdout", target, planned["cases"])
                 row.update(status="reported", report=report, counts=counts)
+                version = os.getenv("WASMFYI_TRACKER_RUNTIME_VERSION")
+                if version:
+                    row["runtime_version"] = version
             except (ValueError, TypeError, KeyError, AttributeError) as error:
                 row.update(status="probe-error", detail=str(error))
     row["finished_at"] = utc_now()
@@ -201,7 +210,10 @@ def collect(args):
         row = results.pop(target["key"], None)
         if row is None:
             row = {**target, "status": "not-run"}
-            row["detail"] = "No capture artifact" if target["runner"] else "No configured native runner"
+            if not target.get("enabled", True):
+                row.update(status="disabled", detail="Disabled in the wasm.fyi registry")
+            else:
+                row["detail"] = "No capture artifact" if target["runner"] else "No configured native runner"
         if any(row[field] != target[field] for field in target):
             raise ValueError(f"Capture target mismatch: {target['key']}")
         published.append(row)
@@ -237,6 +249,7 @@ def main():
     capturing.add_argument("--plan", type=Path, required=True)
     capturing.add_argument("--key", required=True)
     capturing.add_argument("--output", type=Path, required=True)
+    capturing.add_argument("--setup-failed", action="store_true")
     capturing.set_defaults(func=capture)
     collecting = commands.add_parser("collect")
     collecting.add_argument("--plan", type=Path, required=True)

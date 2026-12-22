@@ -74,11 +74,25 @@ jobs:
         with:
           go-version-file: registry/cli/go.mod
           cache: false
-      - env:
-          TARGET_KEY: ${{ matrix.key }}
+      - id: prepare
+        name: Install hosted prerequisites
+        continue-on-error: true
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          PLATFORM: ${{ matrix.platform }}
         run: |
+          mkdir -p out
+          bash scripts/prepare-ci.sh "$TARGET" "$PLATFORM" 2>&1 | tee out/prerequisites.stdout
+      - shell: bash
+        env:
+          TARGET_KEY: ${{ matrix.key }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+        run: |
+          flags=()
+          if [[ "$PREPARE_OUTCOME" == failure ]]; then flags+=(--setup-failed); fi
           python3 scripts/tracker.py capture --source registry --plan plan.json \
-            --key "$TARGET_KEY" --output out
+            --key "$TARGET_KEY" --output out "${flags[@]}"
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

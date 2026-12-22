@@ -31,7 +31,7 @@ available runtime versions, and individual probe outcomes.
 The suite covers selected core proposals such as SIMD, GC, memory64, and
 exceptions. Results apply to the specific configuration and cases exercised.
 Tracker distinguishes explicit rejection, incorrect results, adapter errors,
-build failures, timeouts, and targets with no capture. Full Glorp workload
+build failures, timeouts, registry-disabled targets, and targets with no capture. Full Glorp workload
 sweeps and performance measurements have separate workflows.
 
 ## Results
