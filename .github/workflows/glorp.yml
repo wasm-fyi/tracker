@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 8
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      has_capture: ${{ steps.plan.outputs.has_capture }}
       revision: ${{ steps.plan.outputs.revision }}
       corpus_revision: ${{ steps.plan.outputs.corpus_revision }}
     steps:
@@ -53,6 +54,14 @@ jobs:
           bash scripts/checkout-glorp.sh corpus "$revision" manifest
           flags=()
           if [[ "$SMOKE" == true ]]; then flags+=(--smoke); fi
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          history="$RUNNER_TEMP/glorp-history"
+          if git ls-remote --exit-code "$remote" refs/heads/glorp-results; then
+            git clone --quiet --depth 1 --single-branch --branch glorp-results "$remote" "$history"
+            flags+=(--history "$history")
+          else
+            test "$?" -eq 2
+          fi
           python3 scripts/glorp.py plan --source registry --corpus corpus --output plan.json \
             --backend "$BACKEND" --platform "$PLATFORM" "${flags[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -62,6 +71,7 @@ jobs:
           overwrite: true
 
   capture:
+    if: needs.plan.outputs.has_capture == 'true'
     needs: plan
     name: ${{ matrix.target }} · ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
@@ -148,7 +158,8 @@ jobs:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: glorp-plan
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      - if: needs.plan.outputs.has_capture == 'true'
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: glorp-*-*
           path: captures
@@ -173,6 +184,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: glorp-snapshot
@@ -199,30 +213,6 @@ jobs:
             glorp.json
             glorp.sigstore.json
           overwrite: true
-      - name: Publish Glorp results
-        if: ${{ !inputs.backend && !inputs.platform && !inputs.smoke }}
+      - name: Publish Glorp results and completed observations
         shell: bash
-        run: |
-          jq -e '.scope == "full" and .selected_count == .corpus_count and
-            (.results | any(.tiers | to_entries | any(.value.pass > 0)))' glorp.json >/dev/null
-          gh auth setup-git
-          git init --initial-branch=glorp-results published
-          git -C published remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          if git -C published ls-remote --exit-code origin refs/heads/glorp-results; then
-            git -C published fetch --depth=1 origin refs/heads/glorp-results
-            git -C published reset --hard FETCH_HEAD
-            previous_run=$(jq -r .run_id published/latest.json)
-            previous_attempt=$(jq -r .run_attempt published/latest.json)
-            if (( previous_run > GITHUB_RUN_ID || (previous_run == GITHUB_RUN_ID && previous_attempt >= GITHUB_RUN_ATTEMPT) )); then
-              exit 0
-            fi
-          else
-            test "$?" -eq 2
-          fi
-          cp glorp.json published/latest.json
-          cp glorp.sigstore.json published/latest.sigstore.json
-          git -C published add latest.json latest.sigstore.json
-          git -C published -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "chore(results): record Glorp run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
-          git -C published push origin HEAD:refs/heads/glorp-results
+        run: bash scripts/publish-glorp.sh

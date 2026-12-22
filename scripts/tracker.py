@@ -56,7 +56,7 @@ def apply_release(args):
     subprocess.run(release_tool(args.source, "apply", "--plan", str(args.plan), "--key", args.key), check=True)
 
 
-def plan(args):
+def plan(args, *, export_outputs=True):
     targets = []
     keys = set()
     engines = args.source / "engines"
@@ -117,7 +117,7 @@ def plan(args):
         "cases": cases,
         "targets": targets,
     })
-    if "GITHUB_OUTPUT" in os.environ:
+    if export_outputs and "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
             print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=outputs)
             print("revision=" + revision, file=outputs)

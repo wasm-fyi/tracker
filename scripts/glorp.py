@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 from urllib.request import urlopen
 
+import glorp_history
 import tracker
 
 TIERS = ("1.0", "2.0", "3.0")
@@ -74,7 +75,7 @@ def plan(args):
         )[:3]]
     explicit = bool(args.backend or args.platform)
     args.latest_engines = True
-    tracker.plan(args)
+    tracker.plan(args, export_outputs=False)
     selected = tracker.read(args.output)
     selected["targets"] = [target for target in selected["targets"] if target["enabled"]]
     select_wamrc(selected["targets"])
@@ -87,11 +88,27 @@ def plan(args):
                    for item in workloads],
     )
     del selected["cases"]
+    selected["selection_sha256"] = glorp_history.digest(selected["workloads"])
+    for target in selected["targets"]:
+        if target["runner"]:
+            target["fingerprint"] = glorp_history.fingerprint(selected, target, args.source)
+    candidates = glorp_history.selections(selected, args.history, args.source)
+    selected["reuse_candidates"] = candidates
+    selected["reused_targets"] = {
+        target["key"]: candidates[target["key"]][0]
+        for target in selected["targets"] if target["key"] in candidates and glorp_history.is_pinned(target)
+    }
+    captures = [{field: target[field] for field in ("key", "target", "platform", "runner")}
+                for target in selected["targets"] if target["runner"] and target["key"] not in selected["reused_targets"]]
     tracker.write(args.output, selected)
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+            print("matrix=" + json.dumps({"include": captures}, separators=(",", ":")), file=outputs)
+            print("has_capture=" + ("true" if captures else "false"), file=outputs)
+            print("revision=" + selected["source_revision"], file=outputs)
             print("corpus_revision=" + selected["corpus_revision"], file=outputs)
-    print(f"Selected {len(workloads)} Glorp workloads")
+    print(f"Selected {len(workloads)} Glorp workloads, {len(captures)} capture jobs, "
+          f"{len(selected['reused_targets'])} completed results reused")
 
 
 def adapter_command(source, target):
@@ -375,8 +392,16 @@ def capture(args):
             else:
                 row.update(status="interrupted",
                            runtime_version=os.getenv("WASMFYI_TRACKER_RUNTIME_VERSION") or info["info"].get("version"))
-                tracker.write(output / "capture.json", row)
-                row["status"] = asyncio.run(workloads(cwd, command, args, planned, output, wamrc))
+                reusable = (
+                    args.timeout == glorp_history.WORKLOAD_TIMEOUT and
+                    any(candidate["runtime_version"] == row["runtime_version"]
+                        for candidate in planned.get("reuse_candidates", {}).get(target["key"], []))
+                )
+                if reusable:
+                    row["status"] = "reused"
+                else:
+                    tracker.write(output / "capture.json", row)
+                    row["status"] = asyncio.run(workloads(cwd, command, args, planned, output, wamrc))
     row["finished_at"] = tracker.utc_now()
     tracker.write(output / "capture.json", row)
     print(f"{args.key}: {row['status']}")
@@ -393,12 +418,22 @@ def valid_checksums(outcome, observed, expected):
 
 
 
+def reused_row(row, observation):
+    return {**row, "status": "reused", "runtime_version": observation["runtime_version"],
+            "tiers": observation["tiers"], "failure_phases": observation["failure_phases"],
+            "reused_from": {field: observation[field] for field in ("run_id", "run_attempt")}}
+
+
+
 def collect(args):
     planned = tracker.read(args.plan)
     expected = {item["id"]: item for item in planned["workloads"]}
     tier_size = Counter(item["wasm_version"] for item in expected.values())
     rows = []
     for target in planned["targets"]:
+        if target["key"] in planned.get("reused_targets", {}):
+            rows.append(reused_row(target, planned["reused_targets"][target["key"]]))
+            continue
         directory = args.inputs / f"glorp-{target['key']}"
         # download-artifact places the files directly in the destination for a single match.
         if (args.inputs / "capture.json").exists():
@@ -410,6 +445,14 @@ def collect(args):
                 raise ValueError(f"Glorp capture identity mismatch: {target['key']}")
         else:
             row = {**target, "status": "no-capture"}
+
+        if row["status"] == "reused":
+            observation = next((candidate for candidate in planned.get("reuse_candidates", {}).get(target["key"], [])
+                                if candidate["runtime_version"] == row["runtime_version"]), None)
+            if observation is None:
+                raise ValueError(f"Glorp capture reused an unplanned observation: {target['key']}")
+            rows.append(reused_row(row, observation))
+            continue
 
         counts = {tier: Counter({"not-run": tier_size[tier]}) for tier in TIERS}
         failure_phases = Counter()
@@ -444,6 +487,7 @@ def collect(args):
         "run_id": os.getenv("GITHUB_RUN_ID"), "run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
         "source_revision": planned["source_revision"], "corpus_revision": planned["corpus_revision"],
         "manifest_sha256": planned["corpus_manifest_sha256"], "corpus_count": planned["corpus_count"],
+        "selection_sha256": planned.get("selection_sha256"),
         "selected_count": len(expected), "status_counts": dict(Counter(row["status"] for row in rows)),
         "results": rows,
     })
@@ -459,6 +503,7 @@ def main():
     planner.add_argument("--backend", default="")
     planner.add_argument("--platform", default="")
     planner.add_argument("--smoke", action="store_true")
+    planner.add_argument("--history", type=Path)
     planner.set_defaults(func=plan)
     runner = commands.add_parser("capture")
     runner.add_argument("--source", type=Path, required=True)
@@ -468,7 +513,7 @@ def main():
     runner.add_argument("--output", type=Path, required=True)
     runner.add_argument("--setup-failed", action="store_true")
     runner.add_argument("--jobs", type=int, choices=range(1, 17), default=4)
-    runner.add_argument("--timeout", type=float, default=45)
+    runner.add_argument("--timeout", type=float, default=glorp_history.WORKLOAD_TIMEOUT)
     runner.add_argument("--budget", type=float, default=7200)
     runner.set_defaults(func=capture)
     collector = commands.add_parser("collect")

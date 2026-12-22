@@ -34,7 +34,11 @@ exact published checksums. The report separates unsupported features, compile
 and validation failures, instantiation failures, wrong checksums, traps,
 crashes, timeouts, and unrun workloads. Targets that require an unavailable SDK
 or backend implementation carry a setup reason. The workflow also accepts
-explicit backend and platform selections for targeted runs.
+explicit backend and platform selections for targeted runs. Tracker reuses complete, attested snapshots when
+the Glorp inputs, adapter build, runtime release, and platform match. For
+system-provided engines it checks the installed runtime version before reuse.
+Each reused result retains its original classifications and links back to its
+original run.
 
 ## Daily checks
 

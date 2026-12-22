@@ -57,7 +57,7 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 
 ## Glorp correctness
 
-**2026-12-22 04:47 UTC** · 13,034 workloads per target
+**2026-12-22 04:47 UTC** · 13,034 workloads per target · 10 backend–platform targets
 
 [Corpus `60f369ec`](https://github.com/wasm-fyi/glorp/tree/60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/50966994399) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/368fa6ed96fd891466570cbfd4bdd6a94decb8b5/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/368fa6ed96fd891466570cbfd4bdd6a94decb8b5/latest.sigstore.json)
 
@@ -83,7 +83,11 @@ exact published checksums. The report separates unsupported features, compile
 and validation failures, instantiation failures, wrong checksums, traps,
 crashes, timeouts, and unrun workloads. Targets that require an unavailable SDK
 or backend implementation carry a setup reason. The workflow also accepts
-explicit backend and platform selections for targeted runs.
+explicit backend and platform selections for targeted runs. Tracker reuses complete, attested snapshots when
+the Glorp inputs, adapter build, runtime release, and platform match. For
+system-provided engines it checks the installed runtime version before reuse.
+Each reused result retains its original classifications and links back to its
+original run.
 
 ## Daily checks
 

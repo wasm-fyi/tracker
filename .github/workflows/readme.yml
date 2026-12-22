@@ -52,12 +52,14 @@ jobs:
           if git ls-remote --exit-code origin refs/heads/glorp-results; then
             git fetch --depth=1 origin refs/heads/glorp-results
             revision=$(git rev-parse FETCH_HEAD)
-            git show "$revision:latest.json" > "$RUNNER_TEMP/glorp.json"
-            git show "$revision:latest.sigstore.json" > "$RUNNER_TEMP/glorp.sigstore.json"
-            gh attestation verify "$RUNNER_TEMP/glorp.json" --repo "$GITHUB_REPOSITORY" \
-              --cert-identity "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/.github/workflows/glorp.yml@refs/heads/main" \
-              --deny-self-hosted-runners --bundle "$RUNNER_TEMP/glorp.sigstore.json"
-            args+=(--glorp-snapshot "$RUNNER_TEMP/glorp.json" --glorp-revision "$revision")
+            if git cat-file -e "${revision}:latest.json"; then
+              git show "${revision}:latest.json" > "$RUNNER_TEMP/glorp.json"
+              git show "${revision}:latest.sigstore.json" > "$RUNNER_TEMP/glorp.sigstore.json"
+              gh attestation verify "$RUNNER_TEMP/glorp.json" --repo "$GITHUB_REPOSITORY" \
+                --cert-identity "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/.github/workflows/glorp.yml@refs/heads/main" \
+                --deny-self-hosted-runners --bundle "$RUNNER_TEMP/glorp.sigstore.json"
+              args+=(--glorp-snapshot "$RUNNER_TEMP/glorp.json" --glorp-revision "$revision")
+            fi
           else
             test "$?" -eq 2
           fi

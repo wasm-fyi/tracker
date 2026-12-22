@@ -103,9 +103,13 @@ def glorp_section(snapshot, revision):
         raise ValueError("Invalid Glorp run ID or commit SHA")
     timestamp = datetime.fromisoformat(snapshot["generated_at"]).astimezone(timezone.utc)
     published = f"{REPOSITORY}/blob/{revision}"
+    reused = sum(row["status"] == "reused" for row in snapshot["results"])
+    header = (f"**{timestamp:%Y-%m-%d %H:%M UTC}** · {snapshot['corpus_count']:,} workloads per target · "
+              f"{len(snapshot['results'])} backend–platform targets")
+    if reused:
+        header += f" · {reused} reused"
     lines = [
-        f"**{timestamp:%Y-%m-%d %H:%M UTC}** · {snapshot['corpus_count']:,} workloads per target · "
-        f"{len(snapshot['results'])} backend–platform targets",
+        header,
         "",
         f"[Corpus `{corpus_revision[:8]}`](https://github.com/wasm-fyi/glorp/tree/{corpus_revision}) · "
         f"[Run and per-workload records]({REPOSITORY}/actions/runs/{run_id}) · "
@@ -140,6 +144,12 @@ def glorp_section(snapshot, revision):
             not_run += f" ({row['status'].replace('-', ' ')})"
         lines.append(f"| {row['target']} | {row['platform']} | {passed} | {failures} | {not_run} |")
     lines.extend(["", "The snapshot includes the failure stage by target and the run artifacts contain per-workload diagnostics."])
+    if reused:
+        origins = sorted({row["reused_from"]["run_id"] for row in snapshot["results"] if row["status"] == "reused"})
+        if not all(re.fullmatch(r"[0-9]+", origin) for origin in origins):
+            raise ValueError("Invalid reused Glorp run ID")
+        links = ", ".join(f"[{origin}]({REPOSITORY}/actions/runs/{origin})" for origin in origins)
+        lines.extend(["", f"Original runs for reused results · {links}."])
     return "\n".join(lines)
 
 
