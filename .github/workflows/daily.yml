@@ -95,7 +95,7 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
         run: |
           mkdir -p out
-          bash scripts/prepare-ci.sh "$TARGET" "$PLATFORM" 2>&1 | tee out/prerequisites.stdout
+          bash registry/scripts/prepare-engine.sh "$TARGET" "$PLATFORM" 2>&1 | tee out/prerequisites.stdout
       - shell: bash
         env:
           TARGET_KEY: ${{ matrix.key }}

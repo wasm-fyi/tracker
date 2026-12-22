@@ -29,7 +29,9 @@ Every run pins one [wasm.fyi registry revision](https://github.com/wasm-fyi/wasm
 and verifies the probe binaries against the suite manifest. Each job builds the
 selected backend using its registered recipe and runs its registered
 configuration. Tracker resolves upstream versions once during planning and
-applies them in disposable adapter checkouts. The snapshot records the selected
+applies them in disposable adapter checkouts using the release tools maintained
+in [wasm.fyi](https://github.com/wasm-fyi/wasm.fyi#check-upstream-engine-releases).
+The snapshot records the selected
 upstream version or release policy, the version the adapter reported, and the
 individual probe outcomes.
 

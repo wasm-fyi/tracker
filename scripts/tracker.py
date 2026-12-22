@@ -3,7 +3,6 @@
 
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -13,8 +12,6 @@ import platform
 import re
 import signal
 import subprocess
-
-import engine_releases
 
 RUNNERS = {
     "linux/amd64": "ubuntu-24.04",
@@ -41,44 +38,22 @@ def git_revision(directory):
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=directory, text=True).strip()
 
 
+def release_tool(source, *args):
+    return ["python3", str(source / "scripts/engine-releases.py"), *args]
+
+
 def release_lock(targets, source):
-    hosts_by_runtime = {}
-    for target in targets:
-        if target["runner"]:
-            hosts_by_runtime.setdefault(target["runtime"], set()).add(target["platform"])
-
-    def lookup(item):
-        runtime, hosts = item
-        releases = {}
-        for host in sorted(hosts):
-            try:
-                release = engine_releases.resolve(runtime, host, source)
-            except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError, SyntaxError) as error:
-                print(f"{runtime} on {host}: release resolution failed: {error}")
-                release = {"policy": "resolution-error", "note": str(error)}
-            releases[f"{runtime}:{host}"] = release
-        return releases
-
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        return {key: release for releases in pool.map(lookup, sorted(hosts_by_runtime.items()))
-                for key, release in releases.items()}
+    requested = sorted({f"{target['runtime']}:{target['platform']}" for target in targets if target["runner"]})
+    flags = [option for target in requested for option in ("--target", target)]
+    output = subprocess.check_output(release_tool(source, "plan", *flags), timeout=240)
+    lock = json.loads(output)
+    if lock["schema"] != 1 or lock["source_revision"] != git_revision(source):
+        raise ValueError("Unexpected engine release lock schema or registry revision")
+    return lock["releases"]
 
 
 def apply_release(args):
-    planned = read(args.plan)
-    if git_revision(args.source) != planned["source_revision"]:
-        raise ValueError("Registry revision does not match the release plan")
-    target = next(target for target in planned["targets"] if target["key"] == args.key)
-    release = target.get("release")
-    if release is None:
-        raise ValueError("Target has no release policy in the plan")
-    env = engine_releases.apply(target["runtime"], release, args.source)
-    with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
-        for name, value in env.items():
-            if "\n" in value or "\r" in value:
-                raise ValueError(f"Invalid environment value for {name}")
-            print(f"{name}={value}", file=output)
-
+    subprocess.run(release_tool(args.source, "apply", "--plan", str(args.plan), "--key", args.key), check=True)
 
 
 def plan(args):
@@ -231,12 +206,23 @@ def capture(args):
                 break
         else:
             try:
-                report, counts = checked_report(args.output / "probe.stdout", target, planned["cases"])
+                if "release" in target:
+                    result = subprocess.run(
+                        release_tool(source, "check-report", "--plan", str(args.plan), "--key", target["key"],
+                                     "--report", str(args.output / "probe.stdout")),
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    if result.returncode:
+                        raise ValueError(result.stderr.strip() or "Shared release report check failed")
+                    checked = json.loads(result.stdout)
+                    report, counts = checked["report"], checked["counts"]
+                else:
+                    report, counts = checked_report(args.output / "probe.stdout", target, planned["cases"])
                 row.update(status="reported", report=report, counts=counts)
                 version = os.getenv("WASMFYI_TRACKER_RUNTIME_VERSION")
                 if version:
                     row["runtime_version"] = version
-            except (ValueError, TypeError, KeyError, AttributeError) as error:
+            except (ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as error:
                 row.update(status="probe-error", detail=str(error))
     row["finished_at"] = utc_now()
     write(args.output / "result.json", row)
