@@ -48,25 +48,12 @@ WRAPPER
       mkdir -p "$dir"
       curl -fsSL --retry 3 --max-time 180 "$TRACKER_ENGINE_ASSET" -o "$dir/jsc.zip"
       unzip -qo "$dir/jsc.zip" -d "$dir"
-      chmod +x "$dir/bin/jsc"
-      cat > "$dir/jsc-wrapper" <<'WRAPPER'
-#!/usr/bin/env bash
-set -euo pipefail
-dir=$(cd "$(dirname "$0")" && pwd)
-export LD_LIBRARY_PATH="$dir/lib"
-case "$(uname -m)" in
-  x86_64) loader="$dir/lib/ld-linux-x86-64.so.2" ;;
-  aarch64) loader="$dir/lib/ld-linux-aarch64.so.1" ;;
-esac
-if [[ -f "$loader" ]]; then
-  chmod +x "$loader"
-  exec "$loader" "$dir/bin/jsc" "$@"
-fi
-exec "$dir/bin/jsc" "$@"
-WRAPPER
-      chmod +x "$dir/jsc-wrapper"
+      rm "$dir/jsc.zip"
+      # The WebKitGTK bundle includes its own launcher and library setup.
+      chmod +x "$dir/jsc"
+      "$dir/jsc" -e 'if (typeof WebAssembly !== "object") quit(1);'
       {
-        printf 'WASMFYI_JSC=%s\n' "$dir/jsc-wrapper"
+        printf 'WASMFYI_JSC=%s\n' "$dir/jsc"
         printf 'WASMFYI_JSC_VERSION=WebKitGTK %s (%s)\n' "$TRACKER_ENGINE_VERSION" "$TRACKER_ENGINE_ARCHIVE"
       } >> "$GITHUB_ENV"
       exit 0
@@ -97,8 +84,8 @@ export LD_LIBRARY_PATH="$dir" DYLD_LIBRARY_PATH="$dir"
 exec "$dir/js" "$@"
 WRAPPER
       chmod +x "$bin/js"
-      "$bin/js" --version
-      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$TRACKER_ENGINE_VERSION" >> "$GITHUB_ENV"
+      shell_version=$("$bin/js" --version)
+      printf 'WASMFYI_TRACKER_RUNTIME_VERSION=%s\n' "$shell_version" >> "$GITHUB_ENV"
     else
       if [[ "$host" == linux/* ]]; then
         install_apt libmozjs-115-dev
