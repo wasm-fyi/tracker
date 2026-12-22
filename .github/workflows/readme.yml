@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   render:
-    if: ${{ github.repository == 'wasm-fyi/tracker' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    if: ${{ github.repository == 'wasm-fyi/tracker' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
