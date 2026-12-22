@@ -104,7 +104,8 @@ def glorp_section(snapshot, revision):
     timestamp = datetime.fromisoformat(snapshot["generated_at"]).astimezone(timezone.utc)
     published = f"{REPOSITORY}/blob/{revision}"
     lines = [
-        f"**{timestamp:%Y-%m-%d %H:%M UTC}** · {snapshot['corpus_count']:,} workloads per target",
+        f"**{timestamp:%Y-%m-%d %H:%M UTC}** · {snapshot['corpus_count']:,} workloads per target · "
+        f"{len(snapshot['results'])} backend–platform targets",
         "",
         f"[Corpus `{corpus_revision[:8]}`](https://github.com/wasm-fyi/glorp/tree/{corpus_revision}) · "
         f"[Run and per-workload records]({REPOSITORY}/actions/runs/{run_id}) · "

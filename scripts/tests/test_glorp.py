@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from glorp import audit, backend_unavailable, rejection
+from glorp import audit, backend_unavailable, rejection, valid_checksums
 
 
 STUB = """
@@ -65,6 +65,12 @@ class ClassificationTest(unittest.TestCase):
                     self.assertEqual((result["status"], result["phase"]), (expected, phase))
                     if failure == "wrong-result":
                         self.assertEqual(result["observed"], [["9"], ["9"]])
+
+    def test_checksum_mismatch_requires_two_actual_samples(self):
+        self.assertTrue(valid_checksums("wrong-result", [["7"], ["9"]], ["7"]))
+        self.assertFalse(valid_checksums("wrong-result", None, ["7"]))
+        self.assertFalse(valid_checksums("wrong-result", [["7"], ["7"]], ["7"]))
+        self.assertFalse(valid_checksums("pass", [["7"], ["9"]], ["7"]))
 
     def test_declared_but_unavailable_backends_are_explained(self):
         self.assertIn("x86-64", backend_unavailable({"target": "wamr-fast-jit", "platform": "linux/arm64"}))

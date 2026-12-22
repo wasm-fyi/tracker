@@ -382,6 +382,17 @@ def capture(args):
     print(f"{args.key}: {row['status']}")
 
 
+def valid_checksums(outcome, observed, expected):
+    if outcome not in ("pass", "wrong-result"):
+        return True
+    if (not isinstance(observed, list) or len(observed) != 2 or
+            any(not isinstance(sample, list) or any(not isinstance(value, str) for value in sample)
+                for sample in observed)):
+        return False
+    return (outcome == "pass") == (observed == [expected] * 2)
+
+
+
 def collect(args):
     planned = tracker.read(args.plan)
     expected = {item["id"]: item for item in planned["workloads"]}
@@ -414,8 +425,7 @@ def collect(args):
                     if (result["id"] in seen or result["sha256"] != item["sha256"] or
                             tier != item["wasm_version"] or result["expected"] != item["expected"] or
                             outcome not in OUTCOMES or
-                            (outcome in ("pass", "wrong-result") and
-                             (outcome == "pass") != (result.get("observed") == [item["expected"]] * 2))):
+                            not valid_checksums(outcome, result.get("observed"), item["expected"])):
                         raise ValueError(f"Invalid Glorp result for {result['id']}")
                     seen.add(result["id"])
                     counts[tier][outcome] += 1
