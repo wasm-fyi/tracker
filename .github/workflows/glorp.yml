@@ -1,0 +1,228 @@
+name: Glorp correctness
+
+on:
+  schedule:
+    - cron: '37 6 * * 0'
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: 'Optional comma-separated canonical backend IDs'
+        type: string
+      platform:
+        description: 'Optional comma-separated native platforms'
+        type: string
+      smoke:
+        description: 'Run three small workloads per Wasm tier'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glorp-${{ github.ref }}-${{ inputs.backend }}-${{ inputs.platform }}-${{ inputs.smoke || false }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      revision: ${{ steps.plan.outputs.revision }}
+      corpus_revision: ${{ steps.plan.outputs.corpus_revision }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: wasm-fyi/wasm.fyi
+          ref: main
+          path: registry
+          persist-credentials: false
+      - id: plan
+        shell: bash
+        env:
+          BACKEND: ${{ inputs.backend }}
+          PLATFORM: ${{ inputs.platform }}
+          SMOKE: ${{ inputs.smoke }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(git ls-remote --exit-code https://github.com/wasm-fyi/glorp.git refs/heads/main | cut -f1)
+          bash scripts/checkout-glorp.sh corpus "$revision" manifest
+          flags=()
+          if [[ "$SMOKE" == true ]]; then flags+=(--smoke); fi
+          python3 scripts/glorp.py plan --source registry --corpus corpus --output plan.json \
+            --backend "$BACKEND" --platform "$PLATFORM" "${flags[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: glorp-plan
+          path: plan.json
+          overwrite: true
+
+  capture:
+    needs: plan
+    name: ${{ matrix.target }} · ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 155
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: wasm-fyi/wasm.fyi
+          ref: ${{ needs.plan.outputs.revision }}
+          path: registry
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: glorp-plan
+      - name: Check out pinned Glorp binaries
+        env:
+          CORPUS_REVISION: ${{ needs.plan.outputs.corpus_revision }}
+          SMOKE: ${{ inputs.smoke }}
+        run: |
+          mode=full
+          if [[ "$SMOKE" == true ]]; then mode=selected; fi
+          bash scripts/checkout-glorp.sh corpus "$CORPUS_REVISION" "$mode" plan.json
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: registry/cli/go.mod
+          cache: false
+      - id: release
+        name: Apply engine release
+        continue-on-error: true
+        shell: bash
+        env:
+          TARGET_KEY: ${{ matrix.key }}
+        run: |
+          mkdir -p out
+          python3 scripts/tracker.py apply-release --source registry --plan plan.json \
+            --key "$TARGET_KEY" 2>&1 | tee out/release.stdout
+      - id: prepare
+        if: steps.release.outcome == 'success'
+        name: Prepare engine prerequisites
+        continue-on-error: true
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          PLATFORM: ${{ matrix.platform }}
+        run: bash registry/scripts/prepare-engine.sh "$TARGET" "$PLATFORM" 2>&1 | tee out/prerequisites.stdout
+      - shell: bash
+        env:
+          TARGET_KEY: ${{ matrix.key }}
+          RELEASE_OUTCOME: ${{ steps.release.outcome }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+        run: |
+          flags=()
+          if [[ "$RELEASE_OUTCOME" != success || "$PREPARE_OUTCOME" != success ]]; then
+            flags+=(--setup-failed)
+          fi
+          python3 scripts/glorp.py capture --source registry --corpus corpus --plan plan.json \
+            --key "$TARGET_KEY" --output out "${flags[@]}"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: glorp-${{ matrix.key }}
+          path: |
+            out/capture.json
+            out/workloads.jsonl
+            out/*.stdout
+            out/*.stderr
+          overwrite: true
+
+  collect:
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: [plan, capture]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: glorp-plan
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: glorp-*-*
+          path: captures
+      - run: |
+          python3 scripts/glorp.py collect --plan plan.json --inputs captures --output glorp.json
+          jq '.status_counts' glorp.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: glorp-snapshot
+          path: glorp.json
+          overwrite: true
+
+  publish:
+    if: ${{ !cancelled() && needs.collect.result == 'success' && github.ref == 'refs/heads/main' && github.repository == 'wasm-fyi/tracker' && !github.event.repository.private }}
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: glorp-snapshot
+      - name: Validate snapshot identity
+        run: |
+          jq -e '.schema == 1 and .suite == "glorp" and .run_id == env.GITHUB_RUN_ID and
+            .run_attempt == env.GITHUB_RUN_ATTEMPT and .tracker_revision == env.GITHUB_SHA' glorp.json >/dev/null
+      - uses: actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26
+        id: attest
+        with:
+          subject-path: glorp.json
+      - name: Verify provenance
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          gh attestation verify glorp.json --repo "$GITHUB_REPOSITORY" \
+            --cert-identity "$GITHUB_SERVER_URL/$GITHUB_WORKFLOW_REF" \
+            --deny-self-hosted-runners --bundle "$BUNDLE"
+          cp "$BUNDLE" glorp.sigstore.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sealed-glorp-snapshot
+          path: |
+            glorp.json
+            glorp.sigstore.json
+          overwrite: true
+      - name: Publish Glorp results
+        if: ${{ !inputs.backend && !inputs.platform && !inputs.smoke }}
+        shell: bash
+        run: |
+          jq -e '.scope == "full" and .selected_count == .corpus_count and
+            (.results | any(.tiers | to_entries | any(.value.pass > 0)))' glorp.json >/dev/null
+          gh auth setup-git
+          git init --initial-branch=glorp-results published
+          git -C published remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git -C published ls-remote --exit-code origin refs/heads/glorp-results; then
+            git -C published fetch --depth=1 origin refs/heads/glorp-results
+            git -C published reset --hard FETCH_HEAD
+            previous_run=$(jq -r .run_id published/latest.json)
+            previous_attempt=$(jq -r .run_attempt published/latest.json)
+            if (( previous_run > GITHUB_RUN_ID || (previous_run == GITHUB_RUN_ID && previous_attempt >= GITHUB_RUN_ATTEMPT) )); then
+              exit 0
+            fi
+          else
+            test "$?" -eq 2
+          fi
+          cp glorp.json published/latest.json
+          cp glorp.sigstore.json published/latest.sigstore.json
+          git -C published add latest.json latest.sigstore.json
+          git -C published -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "chore(results): record Glorp run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git -C published push origin HEAD:refs/heads/glorp-results

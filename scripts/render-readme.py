@@ -10,6 +10,7 @@ import re
 
 REPOSITORY = "https://github.com/wasm-fyi/tracker"
 MARKER = "<!-- tracker:latest-results -->"
+GLORP_MARKER = "<!-- tracker:glorp-results -->"
 PROBE_LABELS = [
     ("pass", "Passed"),
     ("unsupported", "Rejected"),
@@ -87,18 +88,60 @@ def results_section(snapshot, revision):
     )
 
 
+def glorp_section(snapshot, revision):
+    workflow = f"{REPOSITORY}/actions/workflows/glorp.yml"
+    if snapshot is None:
+        return f"The first full Glorp snapshot is pending. [Follow the Glorp runs]({workflow})."
+    if (snapshot["schema"] != 1 or snapshot["suite"] != "glorp" or snapshot["scope"] != "full" or
+            not snapshot["results"] or snapshot["selected_count"] != snapshot["corpus_count"]):
+        raise ValueError("Expected a published full Glorp snapshot")
+    run_id = snapshot["run_id"]
+    corpus_revision = snapshot["corpus_revision"]
+    if not re.fullmatch(r"[0-9]+", run_id) or any(
+        not re.fullmatch(r"[0-9a-f]{40}", value) for value in (corpus_revision, revision)
+    ):
+        raise ValueError("Invalid Glorp run ID or commit SHA")
+    timestamp = datetime.fromisoformat(snapshot["generated_at"]).astimezone(timezone.utc)
+    published = f"{REPOSITORY}/blob/{revision}"
+    lines = [
+        f"**{timestamp:%Y-%m-%d %H:%M UTC}** · {snapshot['corpus_count']:,} workloads per target",
+        "",
+        f"[Corpus `{corpus_revision[:8]}`](https://github.com/wasm-fyi/glorp/tree/{corpus_revision}) · "
+        f"[Run and per-workload records]({REPOSITORY}/actions/runs/{run_id}) · "
+        f"[Snapshot]({published}/latest.json) · [Attestation]({published}/latest.sigstore.json)",
+        "",
+        "| Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Wrong checksums | Not run |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for row in snapshot["results"]:
+        if not re.fullmatch(r"[a-z0-9-]+", row["target"]) or not re.fullmatch(r"[a-z0-9]+/[a-z0-9]+", row["platform"]):
+            raise ValueError("Invalid Glorp target identity")
+        tiers = [row["tiers"][tier] for tier in ("1.0", "2.0", "3.0")]
+        passed = " | ".join(f"{tier.get('pass', 0):,} / {sum(tier.values()):,}" for tier in tiers)
+        wrong = sum(tier.get("wrong-result", 0) for tier in tiers)
+        unrun = sum(tier.get("not-run", 0) for tier in tiers)
+        lines.append(f"| {row['target']} | {row['platform']} | {passed} | {wrong:,} | {unrun:,} |")
+    lines.extend(["", "The snapshot breaks out rejections, traps, crashes, timeouts, and harness errors by Wasm tier."])
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--template", type=Path, default=Path(".github/README.template.md"))
     parser.add_argument("--output", type=Path, default=Path("README.md"))
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--revision", default="")
+    parser.add_argument("--glorp-snapshot", type=Path)
+    parser.add_argument("--glorp-revision", default="")
     args = parser.parse_args()
     template = args.template.read_text(encoding="utf-8")
-    if template.count(MARKER) != 1:
-        raise ValueError("Expected one latest-results marker in the README template")
+    if template.count(MARKER) != 1 or template.count(GLORP_MARKER) != 1:
+        raise ValueError("Expected one marker for each results section in the README template")
     snapshot = json.loads(args.snapshot.read_bytes()) if args.snapshot else None
-    args.output.write_text(template.replace(MARKER, results_section(snapshot, args.revision)), encoding="utf-8")
+    glorp = json.loads(args.glorp_snapshot.read_bytes()) if args.glorp_snapshot else None
+    rendered = template.replace(MARKER, results_section(snapshot, args.revision))
+    rendered = rendered.replace(GLORP_MARKER, glorp_section(glorp, args.glorp_revision))
+    args.output.write_text(rendered, encoding="utf-8")
 
 
 if __name__ == "__main__":

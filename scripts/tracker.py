@@ -69,9 +69,9 @@ def plan(args):
             if not platforms:
                 raise ValueError(f"No platforms listed for {name}")
             for host in sorted(platforms):
-                if args.backend and args.backend != name:
+                if args.backend and name not in args.backend.split(","):
                     continue
-                if args.platform and args.platform != host:
+                if args.platform and host not in args.platform.split(","):
                     continue
                 key = f"{name}--{host.replace('/', '-')}"
                 if not re.fullmatch(r"[a-z0-9-]+", key) or key in keys:

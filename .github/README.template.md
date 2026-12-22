@@ -23,6 +23,16 @@ runtimes, compilers, and interpreters on native Linux and macOS runners.
 
 <!-- tracker:latest-results -->
 
+## Glorp correctness
+
+<!-- tracker:glorp-results -->
+
+The weekly [Glorp sweep](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml)
+runs the full published corpus on Wago, Wasmtime, Wazy, V8, and Wazero on Linux
+AMD64 and ARM64. Each workload runs twice in one instance against the exact
+published checksums. The workflow also accepts explicit backend and platform
+selections for targeted runs.
+
 ## Daily checks
 
 Every run pins one [wasm.fyi registry revision](https://github.com/wasm-fyi/wasm.fyi/tree/main/engines)
@@ -55,8 +65,7 @@ The suite covers selected core proposals such as SIMD, GC, memory64, and
 exceptions. Results apply to the specific configuration and cases exercised.
 Tracker distinguishes explicit rejection, incorrect results, adapter errors,
 build failures, timeouts, registry-disabled targets, and targets with no
-capture. Full Glorp workload sweeps and performance measurements have separate
-workflows.
+capture. Glorp checksums and feature probes have independent workflows.
 
 ## Published snapshots
 
