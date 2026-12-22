@@ -88,6 +88,7 @@ jobs:
             out/*.stdout
             out/*.stderr
           overwrite: true
+          if-no-files-found: error
 
   collect:
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
@@ -105,7 +106,8 @@ jobs:
         with:
           pattern: capture-*
           path: captures
-      - run: |
+      - shell: bash
+        run: |
           python3 scripts/tracker.py collect --plan plan.json --inputs captures --output snapshot.json \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

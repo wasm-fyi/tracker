@@ -113,7 +113,8 @@ def checked_report(path, target, cases):
     if not isinstance(reports, list) or len(reports) != 1:
         raise ValueError("Expected exactly one adapter report")
     report = reports[0]
-    if report["engine"] != target or set(report["cases"]) != set(cases):
+    if (report["engine"] != target["target"] or report["machine_id"] != target["key"]
+            or set(report["cases"]) != set(cases)):
         raise ValueError("Adapter report does not match the planned target and probe IDs")
     counts = Counter(case["status"] for case in report["cases"].values())
     if set(counts) - {"pass", "fail", "unsupported", "error"}:
@@ -170,7 +171,7 @@ def capture(args):
                 break
         else:
             try:
-                report, counts = checked_report(args.output / "probe.stdout", target["target"], planned["cases"])
+                report, counts = checked_report(args.output / "probe.stdout", target, planned["cases"])
                 row.update(status="reported", report=report, counts=counts)
             except (ValueError, TypeError, KeyError, AttributeError) as error:
                 row.update(status="probe-error", detail=str(error))
@@ -182,12 +183,18 @@ def capture(args):
 def collect(args):
     planned = read(args.plan)
     results = {}
-    for path in args.inputs.glob("capture-*/result.json"):
+    paths = list(args.inputs.glob("capture-*/result.json"))
+    # download-artifact extracts a single matching artifact directly into the destination.
+    root_result = args.inputs / "result.json"
+    if root_result.is_file():
+        paths.append(root_result)
+    for path in paths:
         row = read(path)
-        key = path.parent.name.removeprefix("capture-")
-        if row["key"] != key or row["source_revision"] != planned["source_revision"]:
-            if row["key"] != key or row["status"] != "setup-error":
-                raise ValueError(f"Capture identity mismatch: {path}")
+        key = row["key"]
+        if key in results or (path != root_result and path.parent.name != f"capture-{key}"):
+            raise ValueError(f"Capture identity mismatch: {path}")
+        if row["source_revision"] != planned["source_revision"] and row["status"] != "setup-error":
+            raise ValueError(f"Capture revision mismatch: {path}")
         results[key] = row
     published = []
     for target in planned["targets"]:
