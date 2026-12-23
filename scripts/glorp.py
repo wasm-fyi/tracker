@@ -306,8 +306,6 @@ async def workloads(cwd, command, args, plan, output, wamrc):
 
 
 def backend_unavailable(target):
-    if target["target"] == "wasmer-llvm":
-        return "The registered Wasmer adapter does not implement LLVM and would select Cranelift"
     if target["target"] == "wamr-fast-jit" and not target["platform"].endswith("/amd64"):
         return "This WAMR release's Fast JIT backend requires x86-64"
     if target["target"] == "wamr-aot" and "aot_compiler" not in target:
