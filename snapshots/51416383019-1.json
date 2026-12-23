@@ -1,0 +1,81 @@
+{
+  "corpus_count": 13034,
+  "corpus_revision": "60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b",
+  "generated_at": "2026-12-23T19:31:39+00:00",
+  "manifest_sha256": "6a44c566442593d8fe6bc7c6e2bfb9ec172bc277f9eb59a6d2046ef496b722f4",
+  "results": [
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "go",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wago",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 5799936,
+          "version": "v0.1.0-beta.19"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=go"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 1
+      },
+      "fingerprint": "272340b33cfa867a52ea15e8b49a247fea3d1b11d6d82e12f527f874cc7fb898",
+      "finished_at": "2026-12-23T19:31:26+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wago-go--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/wago-org/wago/@latest",
+        "version": "v0.1.0-beta.19"
+      },
+      "runner": "macos-15",
+      "runtime": "wago",
+      "runtime_version": "v0.1.0-beta.19",
+      "started_at": "2026-12-23T19:16:25+00:00",
+      "status": "reported",
+      "target": "wago-go",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4364,
+          "timeout": 1
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51416383019",
+  "schema": 1,
+  "scope": "partial",
+  "selected_count": 13034,
+  "selection_sha256": "6f3d45b31f7a6d19a25e77e7e9459c8d326a196c7bb5f1d3201f88eade32ea63",
+  "source_revision": "c9a01e9858d61a42356b9ad04845794dc7807ce2",
+  "status_counts": {
+    "reported": 1
+  },
+  "suite": "glorp",
+  "tracker_revision": "2af2123d884695e91aa996ccd5123731641b64fa"
+}
