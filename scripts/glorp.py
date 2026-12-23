@@ -195,7 +195,9 @@ async def audit(cwd, command, corpus, item, timeout, *, wamrc=None, wamr_fast_ji
             async def request(op, **fields):
                 nonlocal phase
                 phase = op
-                process.stdin.write(json.dumps({"op": op, **fields}).encode() + b"\n")
+                # Some adapters match compact JSON fields directly.
+                request_line = json.dumps({"op": op, **fields}, separators=(",", ":"))
+                process.stdin.write(request_line.encode() + b"\n")
                 await process.stdin.drain()
                 reply = await process.stdout.readline()
                 while wamr_fast_jit and re.match(rb"^\[[\d:]+ - [a-fA-F0-9]+\]: ", reply):

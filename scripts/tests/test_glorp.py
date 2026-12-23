@@ -21,6 +21,9 @@ failure = sys.argv[1]
 for line in sys.stdin:
     request = json.loads(line)
     op = request["op"]
+    if '"op":"' not in line:
+        print(json.dumps({"ok": False, "status": "unsupported", "error": "unknown op"}), flush=True)
+        continue
     if op == "quit":
         break
     if failure == op:
