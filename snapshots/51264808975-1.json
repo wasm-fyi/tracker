@@ -1,0 +1,917 @@
+{
+  "corpus_count": 13034,
+  "corpus_revision": "60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b",
+  "generated_at": "2026-12-23T09:03:43+00:00",
+  "manifest_sha256": "6a44c566442593d8fe6bc7c6e2bfb9ec172bc277f9eb59a6d2046ef496b722f4",
+  "results": [
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "chasm",
+          "kind": "interpreter",
+          "ok": true,
+          "version": "2.5.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "java",
+        "-cp",
+        "bin:lib/*",
+        "ChasmAdapter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 244,
+        "instantiate": 254
+      },
+      "fingerprint": "e1ef3197fdc1ebadab018553b55832f1e6e3ef12c184cda4f5d605c8cf2215f6",
+      "finished_at": "2026-12-23T08:37:11+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "chasm-interpreter--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "maven-release",
+        "upstream": "https://repo.maven.apache.org/maven2/io/github/charlietap/chasm/chasm-jvm/maven-metadata.xml",
+        "version": "2.5.0"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "chasm",
+      "runtime_version": "2.5.0",
+      "started_at": "2026-12-23T06:35:59+00:00",
+      "status": "budget-exhausted",
+      "target": "chasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4019,
+          "timeout": 241
+        },
+        "2.0": {
+          "not-run": 3991,
+          "pass": 161,
+          "timeout": 3,
+          "unsupported": 254
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "chasm",
+          "kind": "interpreter",
+          "ok": true,
+          "version": "2.5.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "java",
+        "-cp",
+        "bin:lib/*",
+        "ChasmAdapter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 239,
+        "instantiate": 1586
+      },
+      "fingerprint": "f7481c5c0adabaefa6b68300e130dd8ec2be6478a1083cecd064d337bb9c3fc2",
+      "finished_at": "2026-12-23T08:28:11+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "chasm-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "maven-release",
+        "upstream": "https://repo.maven.apache.org/maven2/io/github/charlietap/chasm/chasm-jvm/maven-metadata.xml",
+        "version": "2.5.0"
+      },
+      "runner": "macos-15",
+      "runtime": "chasm",
+      "runtime_version": "2.5.0",
+      "started_at": "2026-12-23T06:27:44+00:00",
+      "status": "budget-exhausted",
+      "target": "chasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4116,
+          "timeout": 144
+        },
+        "2.0": {
+          "not-run": 622,
+          "pass": 2106,
+          "timeout": 95,
+          "unsupported": 1586
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "chasm",
+          "kind": "interpreter",
+          "ok": true,
+          "version": "2.5.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "java",
+        "-cp",
+        "bin:lib/*",
+        "ChasmAdapter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 198,
+        "instantiate": 2429
+      },
+      "fingerprint": "53fe14c5281877c5632dc0d4b01391b28f167dd697c3ce1465a0b585bde0c419",
+      "finished_at": "2026-12-23T08:22:11+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "chasm-interpreter--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "maven-release",
+        "upstream": "https://repo.maven.apache.org/maven2/io/github/charlietap/chasm/chasm-jvm/maven-metadata.xml",
+        "version": "2.5.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "chasm",
+      "runtime_version": "2.5.0",
+      "started_at": "2026-12-23T06:21:43+00:00",
+      "status": "budget-exhausted",
+      "target": "chasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4149,
+          "timeout": 110,
+          "wrong-result": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 2261,
+          "timeout": 72,
+          "unsupported": 2076
+        },
+        "3.0": {
+          "not-run": 3613,
+          "pass": 384,
+          "timeout": 15,
+          "unsupported": 353
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "chasm",
+          "kind": "interpreter",
+          "ok": true,
+          "version": "2.5.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "java",
+        "-cp",
+        "bin:lib/*",
+        "ChasmAdapter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 165,
+        "instantiate": 4459
+      },
+      "fingerprint": "9fc0516d95f8f419cbd86de1ac5b5eee85b9ed7b70d2b03f24929e1dcf7c2834",
+      "finished_at": "2026-12-23T08:11:09+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "chasm-interpreter--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "maven-release",
+        "upstream": "https://repo.maven.apache.org/maven2/io/github/charlietap/chasm/chasm-jvm/maven-metadata.xml",
+        "version": "2.5.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "chasm",
+      "runtime_version": "2.5.0",
+      "started_at": "2026-12-23T06:21:34+00:00",
+      "status": "reported",
+      "target": "chasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4189,
+          "timeout": 70,
+          "wrong-result": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 2286,
+          "timeout": 47,
+          "unsupported": 2076
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 1935,
+          "runtime-error": 4,
+          "timeout": 43,
+          "unsupported": 2383
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 802816,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 290
+      },
+      "fingerprint": "071da8d19f77dd92ea274395ebcec6500578c010fd8be8e6c955c04852dabe64",
+      "finished_at": "2026-12-23T08:54:04+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "libwasm-interpreter--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:48:03+00:00",
+      "status": "budget-exhausted",
+      "target": "libwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4030,
+          "timeout": 230
+        },
+        "2.0": {
+          "not-run": 3218,
+          "pass": 1131,
+          "timeout": 60
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 1654784,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 268
+      },
+      "fingerprint": "3648b2ace721e9fad90648c94a109b473a6d8c9199b65f80a69a2ed9eaab6115",
+      "finished_at": "2026-12-23T09:03:26+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "libwasm-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "macos-15",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T07:01:45+00:00",
+      "status": "budget-exhausted",
+      "target": "libwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4152,
+          "timeout": 108
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4319,
+          "timeout": 90
+        },
+        "3.0": {
+          "not-run": 2389,
+          "pass": 1906,
+          "timeout": 52,
+          "wrong-result": 18
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 59949056,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 294
+      },
+      "fingerprint": "0643a1d3b125baef9ced0450e6a8c7635182f563bf8799afe43b8a28bf51eaf4",
+      "finished_at": "2026-12-23T08:23:27+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "libwasm-interpreter--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:21:49+00:00",
+      "status": "budget-exhausted",
+      "target": "libwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4173,
+          "timeout": 87
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4334,
+          "timeout": 75
+        },
+        "3.0": {
+          "not-run": 846,
+          "pass": 3387,
+          "timeout": 64,
+          "wrong-result": 68
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 58847232,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 229
+      },
+      "fingerprint": "6256e1a6d99a875a44e8f7fbd501f8bd4d4d01c4eb82f160a9561a70e0d9e78a",
+      "finished_at": "2026-12-23T07:45:57+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "libwasm-interpreter--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:21:31+00:00",
+      "status": "reported",
+      "target": "libwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4212,
+          "timeout": 48
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4372,
+          "timeout": 37
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4221,
+          "timeout": 39,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "tiered-jit",
+          "ok": true,
+          "rss_bytes": 786432,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 115
+      },
+      "fingerprint": "6cbef8feca77bbf34b9989ebdab90c0512a6802b39c31d0342deb8f72402ddad",
+      "finished_at": "2026-12-23T07:06:46+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "libwasm-jit--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:29:57+00:00",
+      "status": "reported",
+      "target": "libwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4257,
+          "timeout": 3
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4407,
+          "timeout": 2
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4255,
+          "timeout": 5,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "tiered-jit",
+          "ok": true,
+          "rss_bytes": 1605632,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 110
+      },
+      "fingerprint": "91faaca255bf8c746b73881404f98ce293376a3ede277e30717986a7f5d5892c",
+      "finished_at": "2026-12-23T07:00:40+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "libwasm-jit--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "macos-15",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:38:57+00:00",
+      "status": "reported",
+      "target": "libwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "harness-error": 3,
+          "not-run": 0,
+          "pass": 4255,
+          "timeout": 2,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "tiered-jit",
+          "ok": true,
+          "rss_bytes": 59920384,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 109
+      },
+      "fingerprint": "532a429160a53cad32a1de01609e7cd0b884f22db4557c0a9ab17b4c48de7036",
+      "finished_at": "2026-12-23T06:41:24+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "libwasm-jit--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:21:45+00:00",
+      "status": "reported",
+      "target": "libwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4259,
+          "timeout": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4257,
+          "timeout": 3,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "tiered-jit",
+          "ok": true,
+          "rss_bytes": 58863616,
+          "version": "2026.52.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 108
+      },
+      "fingerprint": "7a4b3919077c34acd081c7c49785da63c76827eada26cd898fb2a190db4172c0",
+      "finished_at": "2026-12-23T06:37:22+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "libwasm-jit--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+        "version": "2026.52.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.0",
+      "started_at": "2026-12-23T06:21:33+00:00",
+      "status": "reported",
+      "target": "libwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4260
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4409
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4257,
+          "timeout": 3,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "detail": "build exceeded 690s",
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "f5b71ae6a315bee96e300135ffe1c5c5bf3d8f48878e0caf716eb6a6ec0cd09e",
+      "finished_at": "2026-12-23T07:27:48+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "wasmer-llvm--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmer",
+        "version": "7.6.0"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "wasmer",
+      "started_at": "2026-12-23T07:15:08+00:00",
+      "status": "timeout",
+      "target": "wasmer-llvm",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "detail": "Command exited with status 1",
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "5638be594a6fded875375896f3bbd07f4eb0c566023d88b6c3223ea79221d9cc",
+      "finished_at": "2026-12-23T07:12:34+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wasmer-llvm--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmer",
+        "version": "7.6.0"
+      },
+      "runner": "macos-15",
+      "runtime": "wasmer",
+      "started_at": "2026-12-23T07:07:59+00:00",
+      "status": "build-error",
+      "target": "wasmer-llvm",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "detail": "Command exited with status 1",
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "fa70fd2cb026f2dd670640521a34649f0fad5e266ed3b9e89614a2656b8256b0",
+      "finished_at": "2026-12-23T06:24:22+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wasmer-llvm--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmer",
+        "version": "7.6.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wasmer",
+      "started_at": "2026-12-23T06:21:42+00:00",
+      "status": "build-error",
+      "target": "wasmer-llvm",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    },
+    {
+      "detail": "Command exited with status 1",
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "438e7860d49f646d166e029b8e26b5e81b434b9de75c555406d5de035f86eff9",
+      "finished_at": "2026-12-23T06:23:07+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wasmer-llvm--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmer",
+        "version": "7.6.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wasmer",
+      "started_at": "2026-12-23T06:21:33+00:00",
+      "status": "build-error",
+      "target": "wasmer-llvm",
+      "tiers": {
+        "1.0": {
+          "not-run": 4260
+        },
+        "2.0": {
+          "not-run": 4409
+        },
+        "3.0": {
+          "not-run": 4365
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51264808975",
+  "schema": 1,
+  "scope": "partial",
+  "selected_count": 13034,
+  "selection_sha256": "6f3d45b31f7a6d19a25e77e7e9459c8d326a196c7bb5f1d3201f88eade32ea63",
+  "source_revision": "1919908b9f684e84a170f68446219e785dbea5f7",
+  "status_counts": {
+    "budget-exhausted": 6,
+    "build-error": 3,
+    "reported": 6,
+    "timeout": 1
+  },
+  "suite": "glorp",
+  "tracker_revision": "ab4b215486e4b82a09b77d676825d548ae403f79"
+}
