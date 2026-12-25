@@ -59,7 +59,7 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 
 **2026-12-22 18:47 UTC** · 13,034 workloads per target · 162 backend–platform targets
 
-[Corpus `60f369ec`](https://github.com/wasm-fyi/glorp/tree/60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/50975143892) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/2d4fc5918fa430ad6be6172d5e623a643366e3a6/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/2d4fc5918fa430ad6be6172d5e623a643366e3a6/latest.sigstore.json)
+[Corpus `60f369ec`](https://github.com/wasm-fyi/glorp/tree/60f369ec5b7ddd79ecbad2a0b0f9ae63bd22911b) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/50975143892) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/7a9779c4b6409a62f30a93607b5d7c94781b9a3c/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/7a9779c4b6409a62f30a93607b5d7c94781b9a3c/latest.sigstore.json)
 
 | Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Unsupported | Compile / validation | Instantiate | Wrong checksum | Traps | Crashes / exits | Timeouts | Other errors | Not run |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
