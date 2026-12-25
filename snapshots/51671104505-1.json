@@ -1,0 +1,195 @@
+{
+  "corpus_count": 14703,
+  "corpus_revision": "5b8686eafff36f2ffc566190783b4935504f4d08",
+  "generated_at": "2026-12-25T08:47:11+00:00",
+  "manifest_sha256": "a258f633410ff0b0d41950f02a662eb2c83f07f50e3d132b8568e2492c520c00",
+  "results": [
+    {
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "f5b427a84f452d162553de52a25d231081b5cfbffcd59ee57562e8cec37d58aa",
+      "key": "wasmtime-cranelift--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.1"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "wasmtime",
+      "status": "no-capture",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 5050
+        },
+        "2.0": {
+          "not-run": 4892
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "904a910dde8d40c7f30393c6f4255aaf73271d6cd4e38ed77cfbdc2daa4e8769",
+      "key": "wasmtime-cranelift--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.1"
+      },
+      "runner": "macos-15",
+      "runtime": "wasmtime",
+      "status": "no-capture",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 5050
+        },
+        "2.0": {
+          "not-run": 4892
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cranelift",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmtime",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 64159744,
+          "version": "52.0.1"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./target/release/wasmfyi-wasmtime",
+        "--backend=cranelift"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 2
+      },
+      "fingerprint": "f113634bc227534beb18a30273c34b763ec1c6f60bd4b6ffcf274a5dd4e11b36",
+      "finished_at": "2026-12-24T22:06:34+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "wasmtime-cranelift--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.1"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "wasmtime",
+      "runtime_version": "52.0.1",
+      "started_at": "2026-12-24T21:36:21+00:00",
+      "status": "reported",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4759,
+          "timeout": 2
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cranelift",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmtime",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 62869504,
+          "version": "52.0.1"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./target/release/wasmfyi-wasmtime",
+        "--backend=cranelift"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 2
+      },
+      "fingerprint": "91f727a191d9f6d5e24fc971c6e15856f13e745a98eb8e9b9c9aab933e8cc9b9",
+      "finished_at": "2026-12-24T22:03:46+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "wasmtime-cranelift--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmtime",
+        "version": "52.0.1"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "wasmtime",
+      "runtime_version": "52.0.1",
+      "started_at": "2026-12-24T21:36:15+00:00",
+      "status": "reported",
+      "target": "wasmtime-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4759,
+          "timeout": 2
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51671104505",
+  "schema": 1,
+  "scope": "partial",
+  "selected_count": 14703,
+  "selection_sha256": "5ff35b49a5c95d9a984e8f28839d89dac5c877dc7d44a29362838a0214243039",
+  "source_revision": "74494210dda5379cffaf01126b88acda873e30f2",
+  "status_counts": {
+    "no-capture": 2,
+    "reported": 2
+  },
+  "suite": "glorp",
+  "tracker_revision": "4b16afc239a8071e9df1a3f14c819adf80d7c344"
+}
