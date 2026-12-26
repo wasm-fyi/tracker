@@ -1,0 +1,405 @@
+{
+  "corpus_count": 14703,
+  "corpus_revision": "5b8686eafff36f2ffc566190783b4935504f4d08",
+  "generated_at": "2026-12-26T10:19:46+00:00",
+  "manifest_sha256": "a258f633410ff0b0d41950f02a662eb2c83f07f50e3d132b8568e2492c520c00",
+  "results": [
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 1196032,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 246,
+        "compile": 14
+      },
+      "fingerprint": "d6a5640b8fc9c4f6430f8235c5e69b62867c97f89c36eb4714b33d1af2100327",
+      "finished_at": "2026-12-26T06:06:50+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "cleverwasm-jit--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "macos-15",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-26T05:30:46+00:00",
+      "status": "reported",
+      "target": "cleverwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "compile-failure": 14,
+          "not-run": 0,
+          "pass": 4501,
+          "timeout": 26,
+          "trap": 117,
+          "wrong-result": 103
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 64032768,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 286,
+        "compile": 14
+      },
+      "fingerprint": "bbddbb79f39c83969b0a0ee3663259f81c17a61a78a26ee321fbff049b13bb01",
+      "finished_at": "2026-12-25T21:26:56+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "cleverwasm-jit--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-25T20:29:17+00:00",
+      "status": "reported",
+      "target": "cleverwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5044,
+          "timeout": 1,
+          "wrong-result": 5
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4889,
+          "timeout": 1,
+          "trap": 1,
+          "wrong-result": 1
+        },
+        "3.0": {
+          "compile-failure": 14,
+          "crash": 1,
+          "not-run": 0,
+          "pass": 4470,
+          "timeout": 57,
+          "trap": 120,
+          "wrong-result": 99
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "jit",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 62861312,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=jit"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 238,
+        "compile": 14
+      },
+      "fingerprint": "16812a44261fc1edfc84786e86d4a9144b87a980961597347c8a8b2831603ab8",
+      "finished_at": "2026-12-25T21:00:26+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "cleverwasm-jit--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-25T20:29:14+00:00",
+      "status": "reported",
+      "target": "cleverwasm-jit",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "compile-failure": 14,
+          "not-run": 0,
+          "pass": 4509,
+          "timeout": 17,
+          "trap": 117,
+          "wrong-result": 104
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 1196032,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 315
+      },
+      "fingerprint": "ff22a5e8ea2b1e25a62737e987c03ca96f29df59cb696c7c96464dbeba17cc86",
+      "finished_at": "2026-12-26T10:19:29+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "cleverwasm-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "macos-15",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-26T08:17:28+00:00",
+      "status": "budget-exhausted",
+      "target": "cleverwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4845,
+          "timeout": 205
+        },
+        "2.0": {
+          "not-run": 2716,
+          "pass": 2066,
+          "timeout": 110
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 63942656,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 311
+      },
+      "fingerprint": "d786ca1c518064b69ad52d456d2b8175a9b016da078730bbff6f232db995a8b9",
+      "finished_at": "2026-12-25T22:32:07+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "cleverwasm-interpreter--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-25T20:29:18+00:00",
+      "status": "budget-exhausted",
+      "target": "cleverwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4829,
+          "timeout": 221
+        },
+        "2.0": {
+          "not-run": 3347,
+          "pass": 1455,
+          "timeout": 90
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "cleverwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 63004672,
+          "version": "v0.2.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-cleverwasm",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 278,
+        "compile": 3
+      },
+      "fingerprint": "31db3118da4910068bb54632c4b25c6e39b667543ecda3c180ce208632be5f7f",
+      "finished_at": "2026-12-25T22:31:22+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "cleverwasm-interpreter--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/cleverlang/clever-wasm/releases/tag/v0.2.0",
+        "version": "v0.2.0"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "cleverwasm",
+      "runtime_version": "v0.2.0",
+      "started_at": "2026-12-25T20:29:15+00:00",
+      "status": "budget-exhausted",
+      "target": "cleverwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4919,
+          "timeout": 131
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4788,
+          "timeout": 104
+        },
+        "3.0": {
+          "compile-failure": 3,
+          "not-run": 4184,
+          "pass": 531,
+          "timeout": 8,
+          "trap": 17,
+          "wrong-result": 18
+        }
+      }
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51843577564",
+  "schema": 1,
+  "scope": "partial",
+  "selected_count": 14703,
+  "selection_sha256": "5ff35b49a5c95d9a984e8f28839d89dac5c877dc7d44a29362838a0214243039",
+  "source_revision": "cbf93200899af3f00dfa8db26c27bb114649505b",
+  "status_counts": {
+    "budget-exhausted": 3,
+    "reported": 3
+  },
+  "suite": "glorp",
+  "tracker_revision": "4ff9dabcf8b3386e3d7eac6786bc75e8e7f4fe45"
+}
