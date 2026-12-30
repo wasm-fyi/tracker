@@ -1,7 +1,7 @@
 {
   "corpus_count": 14703,
   "corpus_revision": "5b8686eafff36f2ffc566190783b4935504f4d08",
-  "generated_at": "2026-12-29T10:04:53+00:00",
+  "generated_at": "2026-12-30T08:06:44+00:00",
   "manifest_sha256": "a258f633410ff0b0d41950f02a662eb2c83f07f50e3d132b8568e2492c520c00",
   "results": [
     {
@@ -30,10 +30,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 254
+        "call": 246
       },
       "fingerprint": "03282e88284ca0175307de9810f27658300febd2905c12619f01382184e3ebd5",
-      "finished_at": "2026-12-28T21:09:02+00:00",
+      "finished_at": "2026-12-29T20:59:10+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "chasm-interpreter--darwin-amd64",
@@ -46,14 +46,15 @@
       "runner": "macos-15-intel",
       "runtime": "chasm",
       "runtime_version": "2.5.0",
-      "started_at": "2026-12-28T19:07:15+00:00",
+      "started_at": "2026-12-29T18:58:15+00:00",
       "status": "budget-exhausted",
       "target": "chasm-interpreter",
       "tiers": {
         "1.0": {
-          "not-run": 1482,
-          "pass": 3314,
-          "timeout": 254
+          "harness-error": 1,
+          "not-run": 215,
+          "pass": 4589,
+          "timeout": 245
         },
         "2.0": {
           "not-run": 4892
@@ -90,10 +91,10 @@
       "enabled": true,
       "failure_phases": {
         "call": 222,
-        "instantiate": 2409
+        "instantiate": 1878
       },
       "fingerprint": "467ebc7fa6dfbd0e24c583fb19e9edcaea13945089b5c1b892202c15fd7126a4",
-      "finished_at": "2026-12-29T08:36:16+00:00",
+      "finished_at": "2026-12-29T18:29:01+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "chasm-interpreter--darwin-arm64",
@@ -106,26 +107,23 @@
       "runner": "macos-15",
       "runtime": "chasm",
       "runtime_version": "2.5.0",
-      "started_at": "2026-12-29T06:35:37+00:00",
+      "started_at": "2026-12-29T16:28:23+00:00",
       "status": "budget-exhausted",
       "target": "chasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4911,
-          "timeout": 139
+          "pass": 4913,
+          "timeout": 137
         },
         "2.0": {
-          "not-run": 0,
-          "pass": 2662,
-          "timeout": 76,
-          "unsupported": 2154
+          "not-run": 430,
+          "pass": 2499,
+          "timeout": 85,
+          "unsupported": 1878
         },
         "3.0": {
-          "not-run": 4252,
-          "pass": 247,
-          "timeout": 7,
-          "unsupported": 255
+          "not-run": 4761
         }
       }
     },
@@ -155,12 +153,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 186,
-        "instantiate": 2384
+        "call": 213,
+        "instantiate": 437
       },
       "fingerprint": "3ca352ea433fb30b445bc2194cbd35e2d49fcc9ee2e12b17745681a2b61c042e",
-      "finished_at": "2026-12-28T20:56:46+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T18:53:56+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "chasm-interpreter--linux-amd64",
       "platform": "linux/amd64",
@@ -172,27 +170,24 @@
       "runner": "ubuntu-24.04",
       "runtime": "chasm",
       "runtime_version": "2.5.0",
-      "started_at": "2026-12-28T18:56:16+00:00",
+      "started_at": "2026-12-29T16:53:19+00:00",
       "status": "budget-exhausted",
       "target": "chasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4940,
-          "timeout": 109,
+          "pass": 4886,
+          "timeout": 163,
           "wrong-result": 1
         },
         "2.0": {
-          "not-run": 0,
-          "pass": 2665,
-          "timeout": 73,
-          "unsupported": 2154
+          "not-run": 3342,
+          "pass": 1064,
+          "timeout": 49,
+          "unsupported": 437
         },
         "3.0": {
-          "not-run": 4315,
-          "pass": 213,
-          "timeout": 3,
-          "unsupported": 230
+          "not-run": 4761
         }
       }
     },
@@ -222,11 +217,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 168,
-        "instantiate": 2698
+        "call": 172,
+        "instantiate": 2649
       },
       "fingerprint": "86248901109929f9d5447737e68dcb93f66051d362096346dffc38de78708caf",
-      "finished_at": "2026-12-28T22:47:54+00:00",
+      "finished_at": "2026-12-29T18:28:19+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "chasm-interpreter--linux-arm64",
@@ -239,27 +234,27 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "chasm",
       "runtime_version": "2.5.0",
-      "started_at": "2026-12-28T20:47:30+00:00",
+      "started_at": "2026-12-29T16:27:52+00:00",
       "status": "budget-exhausted",
       "target": "chasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4959,
-          "timeout": 90,
+          "pass": 4956,
+          "timeout": 93,
           "wrong-result": 1
         },
         "2.0": {
           "not-run": 0,
-          "pass": 2678,
-          "timeout": 60,
+          "pass": 2675,
+          "timeout": 63,
           "unsupported": 2154
         },
         "3.0": {
-          "not-run": 3507,
-          "pass": 693,
-          "timeout": 17,
-          "unsupported": 544
+          "not-run": 3633,
+          "pass": 618,
+          "timeout": 15,
+          "unsupported": 495
         }
       }
     },
@@ -421,35 +416,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "interpreter",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "cleverwasm",
-          "kind": "interpreter",
-          "ok": true,
-          "rss_bytes": 64118784,
-          "version": "v0.2.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-cleverwasm",
-        "--backend=interpreter"
-      ],
+      "detail": "Command exited with status 1",
       "enabled": true,
-      "failure_phases": {
-        "call": 289
-      },
+      "failure_phases": {},
       "fingerprint": "a6eae6c706f1dbb626f1a959f0713be9da0d1255e94e240baa0f44939b00ea02",
-      "finished_at": "2026-12-28T20:59:03+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T16:30:05+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "cleverwasm-interpreter--linux-amd64",
       "platform": "linux/amd64",
@@ -460,20 +432,15 @@
       },
       "runner": "ubuntu-24.04",
       "runtime": "cleverwasm",
-      "runtime_version": "v0.2.0",
-      "started_at": "2026-12-28T18:57:00+00:00",
-      "status": "budget-exhausted",
+      "started_at": "2026-12-29T16:28:02+00:00",
+      "status": "build-error",
       "target": "cleverwasm-interpreter",
       "tiers": {
         "1.0": {
-          "not-run": 0,
-          "pass": 4880,
-          "timeout": 170
+          "not-run": 5050
         },
         "2.0": {
-          "not-run": 1837,
-          "pass": 2936,
-          "timeout": 119
+          "not-run": 4892
         },
         "3.0": {
           "not-run": 4761
@@ -493,7 +460,7 @@
           "id": "cleverwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 63197184,
+          "rss_bytes": 63385600,
           "version": "v0.2.0"
         },
         "phase": "info",
@@ -509,7 +476,7 @@
         "compile": 3
       },
       "fingerprint": "119d034c9f50a107db1b994e24631ea3cc7f520d1c22c3575117ebbfce2027f4",
-      "finished_at": "2026-12-28T22:58:44+00:00",
+      "finished_at": "2026-12-29T18:30:09+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "cleverwasm-interpreter--linux-arm64",
@@ -522,7 +489,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "cleverwasm",
       "runtime_version": "v0.2.0",
-      "started_at": "2026-12-28T20:56:39+00:00",
+      "started_at": "2026-12-29T16:27:54+00:00",
       "status": "budget-exhausted",
       "target": "cleverwasm-interpreter",
       "tiers": {
@@ -538,8 +505,8 @@
         },
         "3.0": {
           "compile-failure": 3,
-          "not-run": 4190,
-          "pass": 525,
+          "not-run": 4189,
+          "pass": 526,
           "timeout": 8,
           "trap": 17,
           "wrong-result": 18
@@ -661,8 +628,8 @@
         "compile": 2336
       },
       "fingerprint": "b7aae1edc0cdbc31176b9fb138ba9215a570a1c4a5f4f13054cebcb607552e6d",
-      "finished_at": "2026-12-28T18:57:08+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T16:28:38+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "jsc-default--linux-amd64",
       "platform": "linux/amd64",
@@ -679,7 +646,7 @@
       "runner": "ubuntu-24.04",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T18:56:47+00:00",
+      "started_at": "2026-12-29T16:28:08+00:00",
       "status": "reused",
       "target": "jsc-default",
       "tiers": {
@@ -728,7 +695,7 @@
         "compile": 2336
       },
       "fingerprint": "3749aea59b5d3b6096f8fa5d30fa859ab4181edffee30cd65cbcea15cd9a6c6c",
-      "finished_at": "2026-12-28T19:01:34+00:00",
+      "finished_at": "2026-12-29T16:28:29+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "jsc-default--linux-arm64",
@@ -746,7 +713,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T19:01:11+00:00",
+      "started_at": "2026-12-29T16:28:09+00:00",
       "status": "reused",
       "target": "jsc-default",
       "tiers": {
@@ -792,10 +759,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 297
+        "call": 315
       },
       "fingerprint": "10cabff17264ff14168e6541a1b9aae7c846ccc6f3f2918cdb82d354f512248e",
-      "finished_at": "2026-12-29T04:27:07+00:00",
+      "finished_at": "2026-12-30T04:09:02+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "jsc-ipint--darwin-amd64",
@@ -810,19 +777,19 @@
       "runner": "macos-15-intel",
       "runtime": "jsc",
       "runtime_version": "Safari 27.2 milestone (323100@main)",
-      "started_at": "2026-12-29T02:25:38+00:00",
+      "started_at": "2026-12-30T02:08:06+00:00",
       "status": "budget-exhausted",
       "target": "jsc-ipint",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4818,
-          "timeout": 232
+          "pass": 4824,
+          "timeout": 226
         },
         "2.0": {
-          "not-run": 3730,
-          "pass": 1097,
-          "timeout": 65
+          "not-run": 3461,
+          "pass": 1342,
+          "timeout": 89
         },
         "3.0": {
           "not-run": 4761
@@ -855,10 +822,10 @@
       "enabled": true,
       "failure_phases": {
         "call": 281,
-        "compile": 9
+        "compile": 7
       },
       "fingerprint": "6f4f8ec15c5e3af3562945806a2192dff901155d58dad6d6795d4224cac94235",
-      "finished_at": "2026-12-28T20:56:33+00:00",
+      "finished_at": "2026-12-29T18:28:46+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "jsc-ipint--darwin-arm64",
@@ -873,25 +840,25 @@
       "runner": "macos-15",
       "runtime": "jsc",
       "runtime_version": "Safari 27.2 milestone (323100@main)",
-      "started_at": "2026-12-28T18:56:00+00:00",
+      "started_at": "2026-12-29T16:28:19+00:00",
       "status": "budget-exhausted",
       "target": "jsc-ipint",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4939,
-          "timeout": 111
+          "pass": 4923,
+          "timeout": 127
         },
         "2.0": {
           "not-run": 0,
-          "pass": 4792,
-          "timeout": 100
+          "pass": 4781,
+          "timeout": 111
         },
         "3.0": {
-          "compile-failure": 9,
-          "not-run": 2246,
-          "pass": 2436,
-          "timeout": 70
+          "compile-failure": 7,
+          "not-run": 3202,
+          "pass": 1509,
+          "timeout": 43
         }
       }
     },
@@ -924,7 +891,7 @@
         "compile": 4704
       },
       "fingerprint": "7a58e41e7b350b6107cb28c9deaf64bfdd9953722d4f02f1397bcfee545c669c",
-      "finished_at": "2026-12-28T18:59:58+00:00",
+      "finished_at": "2026-12-29T18:29:43+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "jsc-ipint--linux-amd64",
@@ -942,7 +909,7 @@
       "runner": "ubuntu-24.04",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T18:59:29+00:00",
+      "started_at": "2026-12-29T18:29:20+00:00",
       "status": "reused",
       "target": "jsc-ipint",
       "tiers": {
@@ -996,7 +963,7 @@
         "compile": 4704
       },
       "fingerprint": "46b1209104b5b0313a0300c03f8b598526f4b1155b112a23286a279e0c10bd35",
-      "finished_at": "2026-12-28T18:56:10+00:00",
+      "finished_at": "2026-12-29T16:29:45+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "jsc-ipint--linux-arm64",
@@ -1014,7 +981,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T18:55:49+00:00",
+      "started_at": "2026-12-29T16:29:25+00:00",
       "status": "reused",
       "target": "jsc-ipint",
       "tiers": {
@@ -1158,7 +1125,7 @@
         "compile": 2336
       },
       "fingerprint": "58e46374cf3c3d9dcdbc9be8c39664fd051db88d41e33cb65278272977e8a7f9",
-      "finished_at": "2026-12-28T18:56:11+00:00",
+      "finished_at": "2026-12-29T16:29:27+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "jsc-omg--linux-amd64",
@@ -1176,7 +1143,7 @@
       "runner": "ubuntu-24.04",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T18:55:41+00:00",
+      "started_at": "2026-12-29T16:29:03+00:00",
       "status": "reused",
       "target": "jsc-omg",
       "tiers": {
@@ -1228,7 +1195,7 @@
         "compile": 2336
       },
       "fingerprint": "06754e99b5c22b30f0f6dea392012278b5887b78597ff1ff6f2da39c19136e7a",
-      "finished_at": "2026-12-28T19:21:38+00:00",
+      "finished_at": "2026-12-29T16:28:27+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "jsc-omg--linux-arm64",
@@ -1246,7 +1213,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "jsc",
       "runtime_version": "WebKitGTK 2.52.6-0ubuntu0.24.04.2",
-      "started_at": "2026-12-28T19:21:18+00:00",
+      "started_at": "2026-12-29T16:28:11+00:00",
       "status": "reused",
       "target": "jsc-omg",
       "tiers": {
@@ -1281,7 +1248,7 @@
           "id": "libwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 806912,
+          "rss_bytes": 815104,
           "version": "2026.52.1"
         },
         "phase": "info",
@@ -1294,10 +1261,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 292
+        "call": 289
       },
       "fingerprint": "9f40973104e81eee2514fa049209280431049da40742952647f1aa9724cb6f88",
-      "finished_at": "2026-12-28T23:03:22+00:00",
+      "finished_at": "2026-12-29T19:33:04+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "libwasm-interpreter--darwin-amd64",
@@ -1310,46 +1277,19 @@
       "runner": "macos-15-intel",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T20:58:59+00:00",
+      "started_at": "2026-12-29T17:26:17+00:00",
       "status": "budget-exhausted",
       "target": "libwasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4828,
-          "timeout": 222
+          "pass": 4803,
+          "timeout": 247
         },
         "2.0": {
-          "not-run": 3497,
-          "pass": 1325,
-          "timeout": 70
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "e235b7cffdad1cdde460d09f5f5b259f8ead7d7b6bdb65aecddbf1446ba6bd72",
-      "key": "libwasm-interpreter--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "release",
-        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
-        "version": "2026.52.1"
-      },
-      "runner": "macos-15",
-      "runtime": "libwasm",
-      "status": "no-capture",
-      "target": "libwasm-interpreter",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
-        },
-        "2.0": {
-          "not-run": 4892
+          "not-run": 3949,
+          "pass": 901,
+          "timeout": 42
         },
         "3.0": {
           "not-run": 4761
@@ -1369,7 +1309,7 @@
           "id": "libwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64425984,
+          "rss_bytes": 1687552,
           "version": "2026.52.1"
         },
         "phase": "info",
@@ -1382,10 +1322,74 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 273
+        "call": 330
+      },
+      "fingerprint": "e235b7cffdad1cdde460d09f5f5b259f8ead7d7b6bdb65aecddbf1446ba6bd72",
+      "finished_at": "2026-12-30T03:30:52+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "libwasm-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
+        "version": "2026.52.1"
+      },
+      "runner": "macos-15",
+      "runtime": "libwasm",
+      "runtime_version": "2026.52.1",
+      "started_at": "2026-12-30T01:29:45+00:00",
+      "status": "budget-exhausted",
+      "target": "libwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4963,
+          "timeout": 87
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4820,
+          "timeout": 72
+        },
+        "3.0": {
+          "not-run": 1,
+          "pass": 4589,
+          "timeout": 66,
+          "wrong-result": 105
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "libwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 64258048,
+          "version": "2026.52.1"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 296
       },
       "fingerprint": "985e3753b7d2373e88f1e4e58eb0dc823f75a9068c83d57a27823a6265d355d7",
-      "finished_at": "2026-12-28T20:57:14+00:00",
+      "finished_at": "2026-12-29T18:16:46+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "libwasm-interpreter--linux-amd64",
@@ -1398,60 +1402,34 @@
       "runner": "ubuntu-24.04",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T18:55:27+00:00",
-      "status": "budget-exhausted",
+      "started_at": "2026-12-29T16:28:00+00:00",
+      "status": "reported",
       "target": "libwasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4924,
-          "timeout": 126
+          "pass": 4977,
+          "timeout": 73
         },
         "2.0": {
           "not-run": 0,
-          "pass": 4784,
-          "timeout": 108
+          "pass": 4829,
+          "timeout": 63
         },
         "3.0": {
-          "not-run": 3723,
-          "pass": 999,
-          "timeout": 21,
-          "wrong-result": 18
+          "not-run": 0,
+          "pass": 4601,
+          "timeout": 55,
+          "wrong-result": 105
         }
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "interpreter",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "libwasm",
-          "kind": "interpreter",
-          "ok": true,
-          "rss_bytes": 63193088,
-          "version": "2026.52.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "bash",
-        "run.sh",
-        "--backend=interpreter"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 297
       },
       "fingerprint": "aeca219589ae283438f14e2ee6f2d7beb82a767c243a43cd44bcb460fbf423c9",
-      "finished_at": "2026-12-28T20:46:46+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "libwasm-interpreter--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -1459,11 +1437,14 @@
         "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
         "version": "2026.52.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T18:55:32+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "libwasm-interpreter",
       "tiers": {
         "1.0": {
@@ -1510,10 +1491,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 116
+        "call": 115
       },
       "fingerprint": "c165f6b27c852194157c43ffbff832f289c117dd53ba074ba70b6e63765967cc",
-      "finished_at": "2026-12-29T04:57:01+00:00",
+      "finished_at": "2026-12-30T01:18:49+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "libwasm-jit--darwin-amd64",
@@ -1526,7 +1507,7 @@
       "runner": "macos-15-intel",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-29T04:21:09+00:00",
+      "started_at": "2026-12-30T00:45:10+00:00",
       "status": "reported",
       "target": "libwasm-jit",
       "tiers": {
@@ -1541,9 +1522,9 @@
           "timeout": 2
         },
         "3.0": {
-          "harness-error": 2,
+          "harness-error": 1,
           "not-run": 0,
-          "pass": 4648,
+          "pass": 4649,
           "timeout": 6,
           "wrong-result": 105
         }
@@ -1575,10 +1556,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 110
+        "call": 109
       },
       "fingerprint": "61eaf2f9d3c54686e11eed801861383126dd41559434208f71bbc105643d2746",
-      "finished_at": "2026-12-28T19:20:08+00:00",
+      "finished_at": "2026-12-30T03:12:34+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "libwasm-jit--darwin-arm64",
@@ -1591,14 +1572,13 @@
       "runner": "macos-15",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T18:55:55+00:00",
+      "started_at": "2026-12-30T02:51:12+00:00",
       "status": "reported",
       "target": "libwasm-jit",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 5049,
-          "timeout": 1
+          "pass": 5050
         },
         "2.0": {
           "not-run": 0,
@@ -1615,37 +1595,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "jit",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "libwasm",
-          "kind": "tiered-jit",
-          "ok": true,
-          "rss_bytes": 64237568,
-          "version": "2026.52.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "bash",
-        "run.sh",
-        "--backend=jit"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 107
       },
       "fingerprint": "c685cbfed12fafc8748b97f60e499974e8a83a8412fe8b3aba317dfe7b6450fc",
-      "finished_at": "2026-12-28T19:40:51+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "libwasm-jit--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -1653,11 +1607,14 @@
         "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
         "version": "2026.52.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T19:25:56+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "libwasm-jit",
       "tiers": {
         "1.0": {
@@ -1677,37 +1634,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "jit",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "libwasm",
-          "kind": "tiered-jit",
-          "ok": true,
-          "rss_bytes": 63012864,
-          "version": "2026.52.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "bash",
-        "run.sh",
-        "--backend=jit"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 108
       },
       "fingerprint": "09f6717db163a26a45f6c4c3386b9d507ebade946e37e1adf98cfcdb5842290a",
-      "finished_at": "2026-12-28T19:11:35+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "libwasm-jit--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -1715,11 +1646,14 @@
         "upstream": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1",
         "version": "2026.52.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "libwasm",
       "runtime_version": "2026.52.1",
-      "started_at": "2026-12-28T18:55:34+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "libwasm-jit",
       "tiers": {
         "1.0": {
@@ -2104,38 +2038,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "default",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "spidermonkey",
-          "kind": "tiered-jit",
-          "ok": true,
-          "version": "162.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "js",
-        "--wasm-compiler=optimizing",
-        "--no-threads",
-        "adapter.js",
-        "--backend=ion"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 4
       },
       "fingerprint": "f34b163b8056bf9ba6b7deb681383967d746b15bd2a17c360d92df26ada0cb94",
-      "finished_at": "2026-12-29T02:49:36+00:00",
-      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
-      "image_version": "20261215.0602.1",
       "key": "spidermonkey-ion--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -2144,11 +2051,14 @@
         "upstream": "https://product-details.mozilla.org/1.0/firefox_versions.json",
         "version": "162.0.2"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "macos-15",
       "runtime": "spidermonkey",
       "runtime_version": "JavaScript-C162.0.2",
-      "started_at": "2026-12-29T02:32:34+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "spidermonkey-ion",
       "tiers": {
         "1.0": {
@@ -2271,11 +2181,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 312,
-        "compile": 438
+        "call": 291,
+        "compile": 13
       },
       "fingerprint": "446557e5344055226c577d59ffad165d8a5620d3e814e85eee15fd01503e6ab7",
-      "finished_at": "2026-12-29T04:32:28+00:00",
+      "finished_at": "2026-12-30T03:54:03+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "submilli-interpreter--darwin-amd64",
@@ -2288,22 +2198,20 @@
       "runner": "macos-15-intel",
       "runtime": "submilli",
       "runtime_version": "0.2.1",
-      "started_at": "2026-12-29T02:28:36+00:00",
+      "started_at": "2026-12-30T01:46:40+00:00",
       "status": "budget-exhausted",
       "target": "submilli-interpreter",
       "tiers": {
         "1.0": {
-          "not-run": 0,
-          "pass": 4818,
-          "timeout": 232
+          "not-run": 1,
+          "pass": 4758,
+          "timeout": 291
         },
         "2.0": {
-          "harness-error": 1,
-          "not-run": 3326,
-          "pass": 1048,
-          "timeout": 79,
-          "unsupported": 222,
-          "validation-failure": 216
+          "not-run": 4873,
+          "pass": 6,
+          "unsupported": 7,
+          "validation-failure": 6
         },
         "3.0": {
           "not-run": 4761
@@ -2350,7 +2258,7 @@
           "id": "submilli",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64098304,
+          "rss_bytes": 64303104,
           "version": "0.2.1"
         },
         "phase": "info",
@@ -2361,12 +2269,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 284,
-        "compile": 2659
+        "call": 303,
+        "compile": 2456
       },
       "fingerprint": "a71a2990f0f255d88c3d5105729194e58645ff50a4c60a14450b8e7ebbcbbd13",
-      "finished_at": "2026-12-28T21:03:34+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T18:30:35+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "submilli-interpreter--linux-amd64",
       "platform": "linux/amd64",
@@ -2378,63 +2286,39 @@
       "runner": "ubuntu-24.04",
       "runtime": "submilli",
       "runtime_version": "0.2.1",
-      "started_at": "2026-12-28T19:02:23+00:00",
+      "started_at": "2026-12-29T16:29:22+00:00",
       "status": "budget-exhausted",
       "target": "submilli-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4937,
-          "timeout": 113
+          "pass": 4922,
+          "timeout": 128
         },
         "2.0": {
           "not-run": 0,
-          "pass": 2657,
-          "timeout": 81,
+          "pass": 2645,
+          "timeout": 93,
           "unsupported": 1250,
           "validation-failure": 904
         },
         "3.0": {
-          "not-run": 1725,
-          "pass": 2441,
+          "not-run": 2799,
+          "pass": 1578,
           "runtime-error": 1,
-          "timeout": 89,
-          "unsupported": 256,
-          "validation-failure": 249
+          "timeout": 81,
+          "unsupported": 146,
+          "validation-failure": 156
         }
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "interpreter",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "submilli",
-          "kind": "interpreter",
-          "ok": true,
-          "rss_bytes": 63188992,
-          "version": "0.2.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-submilli"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 246,
         "compile": 3374
       },
       "fingerprint": "7d4e457d797f96c18e9299c10f08dae93063e272b73b8abd0285946315714278",
-      "finished_at": "2026-12-28T20:45:24+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "submilli-interpreter--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -2442,11 +2326,14 @@
         "upstream": "https://crates.io/api/v1/crates/submilli-wasm",
         "version": "0.2.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "submilli",
       "runtime_version": "0.2.1",
-      "started_at": "2026-12-28T18:55:29+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "submilli-interpreter",
       "tiers": {
         "1.0": {
@@ -2481,11 +2368,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "tiered-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2497,10 +2384,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 7
+        "call": 4
       },
-      "fingerprint": "9df7cdbb290dd653e041c4385d72e3b8e8a77eb34844377118900af31e2ee3a0",
-      "finished_at": "2026-12-29T06:34:15+00:00",
+      "fingerprint": "7f38545b78bf163745c4f7696a5ad11a390a7f4f9a94c6554f9bb218f01689ac",
+      "finished_at": "2026-12-30T01:34:40+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "v8-default--darwin-amd64",
@@ -2508,25 +2395,24 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "macos-15-intel",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-29T06:07:55+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-30T01:09:00+00:00",
       "status": "reported",
       "target": "v8-default",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 5048,
-          "timeout": 2
+          "pass": 5049,
+          "timeout": 1
         },
         "2.0": {
-          "harness-error": 1,
           "not-run": 0,
-          "pass": 4889,
-          "timeout": 2
+          "pass": 4891,
+          "timeout": 1
         },
         "3.0": {
           "not-run": 0,
@@ -2545,11 +2431,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "tiered-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2561,10 +2447,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 2
+        "call": 1
       },
-      "fingerprint": "68de84bdf518ac9bb7ba22787d7d54bdbf86001ee48e2934d3a7a65ab73fbef9",
-      "finished_at": "2026-12-29T07:55:21+00:00",
+      "fingerprint": "1ae8c3ca677ccd6ce3f8b91b63c7214a08263d1076d85d6063cada23034f2bcb",
+      "finished_at": "2026-12-29T21:01:25+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "v8-default--darwin-arm64",
@@ -2572,74 +2458,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac-arm64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "macos-15",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-29T07:41:11+00:00",
-      "status": "reported",
-      "target": "v8-default",
-      "tiers": {
-        "1.0": {
-          "not-run": 0,
-          "pass": 5050
-        },
-        "2.0": {
-          "not-run": 0,
-          "pass": 4891,
-          "timeout": 1
-        },
-        "3.0": {
-          "not-run": 0,
-          "pass": 4760,
-          "timeout": 1
-        }
-      }
-    },
-    {
-      "adapter_probe": {
-        "info": {
-          "backend": "default",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "host_version": "d8 16.2.90",
-          "id": "v8",
-          "kind": "tiered-jit",
-          "ok": true,
-          "version": "16.2.90"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "bash",
-        "run.sh",
-        "--backend=default"
-      ],
-      "enabled": true,
-      "failure_phases": {
-        "call": 1
-      },
-      "fingerprint": "b905dfe990568e0b75934c15daf5522f1e9bdd629dc1d6ab004d0e0257595354",
-      "finished_at": "2026-12-28T19:06:40+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
-      "key": "v8-default--linux-amd64",
-      "platform": "linux/amd64",
-      "release": {
-        "policy": "v8-canary",
-        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
-        "version": "16.2.90"
-      },
-      "runner": "ubuntu-24.04",
-      "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T18:55:37+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T20:48:04+00:00",
       "status": "reported",
       "target": "v8-default",
       "tiers": {
@@ -2668,11 +2492,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "tiered-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2686,8 +2510,67 @@
       "failure_phases": {
         "call": 1
       },
-      "fingerprint": "b38f55f2717820c5fd85daf507efe804f9c322bde78505987bd87bcdd0109939",
-      "finished_at": "2026-12-28T19:33:07+00:00",
+      "fingerprint": "9ebe6b7fd14e440d41f332b9dfa036e95575d9cc214c4d8bf68c70f08cc1070d",
+      "finished_at": "2026-12-29T16:39:33+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "v8-default--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "v8-canary",
+        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
+        "version": "16.2.92"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "v8",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T16:28:00+00:00",
+      "status": "reported",
+      "target": "v8-default",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4760,
+          "timeout": 1
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "default",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "host_version": "d8 16.2.92",
+          "id": "v8",
+          "kind": "tiered-jit",
+          "ok": true,
+          "version": "16.2.92"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=default"
+      ],
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "449670db2d229a872c81442e824725921d5e10991c5b4c2bc24c6404599e94b5",
+      "finished_at": "2026-12-29T16:36:17+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "v8-default--linux-arm64",
@@ -2695,12 +2578,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux-arm64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T19:22:21+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T16:27:51+00:00",
       "status": "reported",
       "target": "v8-default",
       "tiers": {
@@ -2714,8 +2597,7 @@
         },
         "3.0": {
           "not-run": 0,
-          "pass": 4760,
-          "timeout": 1
+          "pass": 4761
         }
       }
     },
@@ -2729,11 +2611,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "baseline-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2745,10 +2627,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 108
+        "call": 85
       },
-      "fingerprint": "40a6d261a139dfe914ae359b6954a98cf41c846fe943d001d4a0319defa837e2",
-      "finished_at": "2026-12-29T04:07:36+00:00",
+      "fingerprint": "fccc68413c2eaf8131e0ccbc2b9ce498e73e12dddad9bf0eaecbeb9f4c03badd",
+      "finished_at": "2026-12-30T02:37:46+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "v8-liftoff--darwin-amd64",
@@ -2756,12 +2638,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "macos-15-intel",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-29T02:57:14+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-30T01:37:24+00:00",
       "status": "reported",
       "target": "v8-liftoff",
       "tiers": {
@@ -2772,76 +2654,40 @@
         },
         "2.0": {
           "not-run": 0,
-          "pass": 4862,
-          "timeout": 30
+          "pass": 4871,
+          "timeout": 21
         },
         "3.0": {
           "not-run": 0,
-          "pass": 4728,
-          "timeout": 33
+          "pass": 4742,
+          "timeout": 19
         }
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "liftoff",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "host_version": "d8 16.2.90",
-          "id": "v8",
-          "kind": "baseline-jit",
-          "ok": true,
-          "version": "16.2.90"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "bash",
-        "run.sh",
-        "--backend=liftoff"
-      ],
       "enabled": true,
-      "failure_phases": {
-        "call": 5
-      },
-      "fingerprint": "321df16a019daee0bce1b7bfa6a04c001fe953e3a0cb06bd366524e4f615020e",
-      "finished_at": "2026-12-29T07:39:57+00:00",
-      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
-      "image_version": "20261215.0602.1",
+      "failure_phases": {},
+      "fingerprint": "54361183ab80c3364acec34aa9a3e3885c40ff9726ffef5b002bde7a01cd538d",
       "key": "v8-liftoff--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac-arm64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "macos-15",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-29T07:17:43+00:00",
-      "status": "reported",
+      "status": "no-capture",
       "target": "v8-liftoff",
       "tiers": {
         "1.0": {
-          "not-run": 0,
-          "pass": 5049,
-          "timeout": 1
+          "not-run": 5050
         },
         "2.0": {
-          "not-run": 0,
-          "pass": 4891,
-          "timeout": 1
+          "not-run": 4892
         },
         "3.0": {
-          "not-run": 0,
-          "pass": 4758,
-          "timeout": 3
+          "not-run": 4761
         }
       }
     },
@@ -2855,11 +2701,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "baseline-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2873,8 +2719,8 @@
       "failure_phases": {
         "call": 5
       },
-      "fingerprint": "c29f068595a3f46f7f77c28e3c3cca5cf79356ecd7d9c874ac134e57e28566ac",
-      "finished_at": "2026-12-28T19:20:21+00:00",
+      "fingerprint": "00d56c49a445c9465169d73dbd42a5ca421cbbc7896454095d2d50e96cc5ab67",
+      "finished_at": "2026-12-29T18:54:07+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "v8-liftoff--linux-amd64",
@@ -2882,12 +2728,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "ubuntu-24.04",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T18:55:37+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T18:29:13+00:00",
       "status": "reported",
       "target": "v8-liftoff",
       "tiers": {
@@ -2918,11 +2764,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "baseline-jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2936,8 +2782,8 @@
       "failure_phases": {
         "call": 1
       },
-      "fingerprint": "324b0dd63fc61804307aaadfe110cf5d1d35139d53ded61b1ce9f2702a1a5344",
-      "finished_at": "2026-12-28T19:25:08+00:00",
+      "fingerprint": "64d80858deb2b76ee3e5d6b85b6c3d5cdc292e2bc8def32c1f186b91e63a79ae",
+      "finished_at": "2026-12-29T16:46:06+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "v8-liftoff--linux-arm64",
@@ -2945,12 +2791,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux-arm64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T19:06:47+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T16:27:51+00:00",
       "status": "reported",
       "target": "v8-liftoff",
       "tiers": {
@@ -2979,11 +2825,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -2997,8 +2843,8 @@
       "failure_phases": {
         "call": 4
       },
-      "fingerprint": "7e0f80daa98b3d3b26fb39ca59b0a85eaa71f146fdd38d0121aea27f3901405a",
-      "finished_at": "2026-12-29T07:26:21+00:00",
+      "fingerprint": "fca2d6fde07b48f931575f4704b3c767be488ac5928340b17294bd55f7e266c3",
+      "finished_at": "2026-12-30T03:47:22+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "v8-turbofan--darwin-amd64",
@@ -3006,12 +2852,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "macos-15-intel",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-29T06:28:25+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-30T02:50:20+00:00",
       "status": "reported",
       "target": "v8-turbofan",
       "tiers": {
@@ -3033,33 +2879,6 @@
       }
     },
     {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "939faeb60067fca10f3a68d9d95b221a30309fdcf012134c948c9b94dbfc5b5a",
-      "key": "v8-turbofan--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "v8-canary",
-        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac-arm64-rel-latest.json",
-        "version": "16.2.90"
-      },
-      "runner": "macos-15",
-      "runtime": "v8",
-      "status": "no-capture",
-      "target": "v8-turbofan",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
       "adapter_probe": {
         "info": {
           "backend": "turbofan",
@@ -3069,11 +2888,11 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -3084,24 +2903,22 @@
         "--backend=turbofan"
       ],
       "enabled": true,
-      "failure_phases": {
-        "call": 1
-      },
-      "fingerprint": "001e8690194e931155282cfc049777ef4d848a4ffeb5e04509958eebd63e6419",
-      "finished_at": "2026-12-28T20:10:14+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
-      "key": "v8-turbofan--linux-amd64",
-      "platform": "linux/amd64",
+      "failure_phases": {},
+      "fingerprint": "3347537d7d564246cfbc7cfdf902111fe698563068402e3f8b24b735d83e4dbb",
+      "finished_at": "2026-12-30T05:51:43+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "v8-turbofan--darwin-arm64",
+      "platform": "darwin/arm64",
       "release": {
         "policy": "v8-canary",
-        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
-        "version": "16.2.90"
+        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-mac-arm64-rel-latest.json",
+        "version": "16.2.92"
       },
-      "runner": "ubuntu-24.04",
+      "runner": "macos-15",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T19:41:39+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-30T05:17:11+00:00",
       "status": "reported",
       "target": "v8-turbofan",
       "tiers": {
@@ -3115,8 +2932,7 @@
         },
         "3.0": {
           "not-run": 0,
-          "pass": 4760,
-          "timeout": 1
+          "pass": 4761
         }
       }
     },
@@ -3130,11 +2946,72 @@
             "call",
             "host_call"
           ],
-          "host_version": "d8 16.2.90",
+          "host_version": "d8 16.2.92",
           "id": "v8",
           "kind": "jit",
           "ok": true,
-          "version": "16.2.90"
+          "version": "16.2.92"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "bash",
+        "run.sh",
+        "--backend=turbofan"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 2
+      },
+      "fingerprint": "63a7d86fc136a8d89c58607d6fabb8ead8bdfc7f15047e9675aebb595e19c082",
+      "finished_at": "2026-12-29T17:13:02+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "v8-turbofan--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "v8-canary",
+        "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-rel-latest.json",
+        "version": "16.2.92"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "v8",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T16:27:53+00:00",
+      "status": "reported",
+      "target": "v8-turbofan",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5050
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4892
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 4759,
+          "timeout": 2
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "turbofan",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "host_version": "d8 16.2.92",
+          "id": "v8",
+          "kind": "jit",
+          "ok": true,
+          "version": "16.2.92"
         },
         "phase": "info",
         "status": "pass"
@@ -3148,8 +3025,8 @@
       "failure_phases": {
         "call": 1
       },
-      "fingerprint": "24c2b989ff9d097e6b7ae9a1010695153fb53e6322d85b282d03aa728f6cf0ec",
-      "finished_at": "2026-12-28T21:27:56+00:00",
+      "fingerprint": "0bb3cab051b5f74ae6e7102886db5ab1547712a915734abdc596f97306097541",
+      "finished_at": "2026-12-29T17:01:28+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "v8-turbofan--linux-arm64",
@@ -3157,12 +3034,12 @@
       "release": {
         "policy": "v8-canary",
         "upstream": "https://storage.googleapis.com/chromium-v8/official/canary/v8-linux-arm64-rel-latest.json",
-        "version": "16.2.90"
+        "version": "16.2.92"
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "v8",
-      "runtime_version": "16.2.90",
-      "started_at": "2026-12-28T20:56:48+00:00",
+      "runtime_version": "16.2.92",
+      "started_at": "2026-12-29T16:30:18+00:00",
       "status": "reported",
       "target": "v8-turbofan",
       "tiers": {
@@ -3205,11 +3082,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 7,
-        "compile": 634
+        "call": 8,
+        "compile": 372
       },
       "fingerprint": "2460dda60e435b586215a48a75e93657578e886ed0fe3f360db3e82f14f0af5c",
-      "finished_at": "2026-12-28T21:05:07+00:00",
+      "finished_at": "2026-12-30T05:17:58+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "w2c2-cc--darwin-amd64",
@@ -3223,20 +3100,19 @@
       "runner": "macos-15-intel",
       "runtime": "w2c2",
       "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T19:03:35+00:00",
+      "started_at": "2026-12-30T03:16:24+00:00",
       "status": "budget-exhausted",
       "target": "w2c2-cc",
       "tiers": {
         "1.0": {
-          "not-run": 0,
-          "pass": 4701,
-          "timeout": 349
+          "not-run": 1,
+          "pass": 4685,
+          "timeout": 364
         },
         "2.0": {
-          "compile-failure": 260,
-          "not-run": 4406,
-          "pass": 194,
-          "timeout": 32
+          "compile-failure": 16,
+          "not-run": 4867,
+          "pass": 9
         },
         "3.0": {
           "not-run": 4761
@@ -3244,9 +3120,36 @@
       }
     },
     {
+      "adapter_probe": {
+        "info": {
+          "backend": "cc",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "w2c2",
+          "kind": "aot",
+          "ok": true,
+          "version": "git"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-w2c2",
+        "--cc=cc"
+      ],
       "enabled": true,
-      "failure_phases": {},
+      "failure_phases": {
+        "call": 8,
+        "compile": 785
+      },
       "fingerprint": "5c7688c1ef34cd1665a591c668bbc25471ea84d1261a2ad34a7ec3df8a455bbf",
+      "finished_at": "2026-12-29T21:13:51+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
       "key": "w2c2-cc--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -3257,8 +3160,229 @@
       },
       "runner": "macos-15",
       "runtime": "w2c2",
-      "status": "no-capture",
+      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+      "started_at": "2026-12-29T19:13:17+00:00",
+      "status": "budget-exhausted",
       "target": "w2c2-cc",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4707,
+          "timeout": 343
+        },
+        "2.0": {
+          "compile-failure": 372,
+          "not-run": 3762,
+          "pass": 680,
+          "timeout": 78
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cc",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "w2c2",
+          "kind": "aot",
+          "ok": true,
+          "version": "git"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-w2c2",
+        "--cc=cc"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "compile": 1086
+      },
+      "fingerprint": "860a256ebf80a7238e3fc296db24629d3e091972674854143a7f6edf6196ee55",
+      "finished_at": "2026-12-29T18:28:48+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "w2c2-cc--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "policy": "default-branch",
+        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "w2c2",
+      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+      "started_at": "2026-12-29T16:28:22+00:00",
+      "status": "budget-exhausted",
+      "target": "w2c2-cc",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4719,
+          "timeout": 331
+        },
+        "2.0": {
+          "compile-failure": 593,
+          "not-run": 2405,
+          "pass": 1732,
+          "timeout": 162
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "cc",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "w2c2",
+          "kind": "aot",
+          "ok": true,
+          "version": "git"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-w2c2",
+        "--cc=cc"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 4,
+        "compile": 1250
+      },
+      "fingerprint": "26ffae50011d8d8e00b056a30cd29e2b09f362495e61089cc40f087961309b1d",
+      "finished_at": "2026-12-29T19:12:46+00:00",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "image_version": "20261213.212.1",
+      "key": "w2c2-cc--linux-arm64",
+      "platform": "linux/arm64",
+      "release": {
+        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "policy": "default-branch",
+        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
+      },
+      "runner": "ubuntu-24.04-arm",
+      "runtime": "w2c2",
+      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+      "started_at": "2026-12-29T17:12:27+00:00",
+      "status": "budget-exhausted",
+      "target": "w2c2-cc",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4728,
+          "runtime-error": 1,
+          "timeout": 321
+        },
+        "2.0": {
+          "compile-failure": 743,
+          "not-run": 2010,
+          "pass": 1950,
+          "timeout": 189
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "gcc",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "w2c2",
+          "kind": "aot",
+          "ok": true,
+          "version": "git"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-w2c2",
+        "--cc=gcc"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 8,
+        "compile": 629
+      },
+      "fingerprint": "2b7828d698104ce0731c7353d251fffc95761e578a4b86566ba5547eb2549d59",
+      "finished_at": "2026-12-29T18:54:52+00:00",
+      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+      "image_version": "20261215.0925.1",
+      "key": "w2c2-gcc--darwin-amd64",
+      "platform": "darwin/amd64",
+      "release": {
+        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "policy": "default-branch",
+        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
+      },
+      "runner": "macos-15-intel",
+      "runtime": "w2c2",
+      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+      "started_at": "2026-12-29T16:53:21+00:00",
+      "status": "budget-exhausted",
+      "target": "w2c2-gcc",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4695,
+          "timeout": 355
+        },
+        "2.0": {
+          "compile-failure": 254,
+          "not-run": 4459,
+          "pass": 151,
+          "timeout": 28
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "failure_phases": {},
+      "fingerprint": "93b85647b54b12250837436b6358b583cd6d9b30a277c066329ffecac0a581f6",
+      "key": "w2c2-gcc--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "policy": "default-branch",
+        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
+      },
+      "runner": "macos-15",
+      "runtime": "w2c2",
+      "status": "no-capture",
+      "target": "w2c2-gcc",
       "tiers": {
         "1.0": {
           "not-run": 5050
@@ -3274,131 +3398,6 @@
     {
       "adapter_probe": {
         "info": {
-          "backend": "cc",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "w2c2",
-          "kind": "aot",
-          "ok": true,
-          "version": "git"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-w2c2",
-        "--cc=cc"
-      ],
-      "enabled": true,
-      "failure_phases": {
-        "compile": 915
-      },
-      "fingerprint": "860a256ebf80a7238e3fc296db24629d3e091972674854143a7f6edf6196ee55",
-      "finished_at": "2026-12-28T21:13:07+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
-      "key": "w2c2-cc--linux-amd64",
-      "platform": "linux/amd64",
-      "release": {
-        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "policy": "default-branch",
-        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
-      },
-      "runner": "ubuntu-24.04",
-      "runtime": "w2c2",
-      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T19:12:31+00:00",
-      "status": "budget-exhausted",
-      "target": "w2c2-cc",
-      "tiers": {
-        "1.0": {
-          "not-run": 0,
-          "pass": 4719,
-          "timeout": 331
-        },
-        "2.0": {
-          "compile-failure": 462,
-          "not-run": 3158,
-          "pass": 1150,
-          "timeout": 122
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "adapter_probe": {
-        "info": {
-          "backend": "cc",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "w2c2",
-          "kind": "aot",
-          "ok": true,
-          "version": "git"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-w2c2",
-        "--cc=cc"
-      ],
-      "enabled": true,
-      "failure_phases": {
-        "call": 3,
-        "compile": 1094
-      },
-      "fingerprint": "26ffae50011d8d8e00b056a30cd29e2b09f362495e61089cc40f087961309b1d",
-      "finished_at": "2026-12-28T22:47:03+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
-      "key": "w2c2-cc--linux-arm64",
-      "platform": "linux/arm64",
-      "release": {
-        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "policy": "default-branch",
-        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
-      },
-      "runner": "ubuntu-24.04-arm",
-      "runtime": "w2c2",
-      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T20:46:37+00:00",
-      "status": "budget-exhausted",
-      "target": "w2c2-cc",
-      "tiers": {
-        "1.0": {
-          "not-run": 0,
-          "pass": 4716,
-          "runtime-error": 1,
-          "timeout": 331,
-          "wrong-result": 2
-        },
-        "2.0": {
-          "compile-failure": 599,
-          "not-run": 2373,
-          "pass": 1756,
-          "timeout": 164
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "adapter_probe": {
-        "info": {
           "backend": "gcc",
           "capabilities": [
             "compile",
@@ -3420,134 +3419,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 10,
-        "compile": 699
-      },
-      "fingerprint": "2b7828d698104ce0731c7353d251fffc95761e578a4b86566ba5547eb2549d59",
-      "finished_at": "2026-12-28T21:43:24+00:00",
-      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
-      "image_version": "20261215.0925.1",
-      "key": "w2c2-gcc--darwin-amd64",
-      "platform": "darwin/amd64",
-      "release": {
-        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "policy": "default-branch",
-        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
-      },
-      "runner": "macos-15-intel",
-      "runtime": "w2c2",
-      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T19:41:47+00:00",
-      "status": "budget-exhausted",
-      "target": "w2c2-gcc",
-      "tiers": {
-        "1.0": {
-          "not-run": 0,
-          "pass": 4705,
-          "timeout": 345
-        },
-        "2.0": {
-          "compile-failure": 312,
-          "not-run": 4118,
-          "pass": 410,
-          "timeout": 52
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "adapter_probe": {
-        "info": {
-          "backend": "gcc",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "w2c2",
-          "kind": "aot",
-          "ok": true,
-          "version": "git"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-w2c2",
-        "--cc=gcc"
-      ],
-      "enabled": true,
-      "failure_phases": {
-        "call": 6,
-        "compile": 860
-      },
-      "fingerprint": "93b85647b54b12250837436b6358b583cd6d9b30a277c066329ffecac0a581f6",
-      "finished_at": "2026-12-29T08:45:55+00:00",
-      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
-      "image_version": "20261215.0602.1",
-      "key": "w2c2-gcc--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "commit": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "policy": "default-branch",
-        "upstream": "https://github.com/turbolent/w2c2/tree/b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-        "version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027"
-      },
-      "runner": "macos-15",
-      "runtime": "w2c2",
-      "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-29T06:45:24+00:00",
-      "status": "budget-exhausted",
-      "target": "w2c2-gcc",
-      "tiers": {
-        "1.0": {
-          "not-run": 0,
-          "pass": 4715,
-          "timeout": 335
-        },
-        "2.0": {
-          "compile-failure": 425,
-          "not-run": 3407,
-          "pass": 954,
-          "timeout": 106
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "adapter_probe": {
-        "info": {
-          "backend": "gcc",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "w2c2",
-          "kind": "aot",
-          "ok": true,
-          "version": "git"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-w2c2",
-        "--cc=gcc"
-      ],
-      "enabled": true,
-      "failure_phases": {
-        "compile": 1014
+        "compile": 1114
       },
       "fingerprint": "d0cb9c3473db6ea7a4a32343ed0680914c82dc9fa30f78415e2bddb4f7e6d05d",
-      "finished_at": "2026-12-28T20:56:31+00:00",
+      "finished_at": "2026-12-29T20:18:09+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "w2c2-gcc--linux-amd64",
@@ -3561,20 +3436,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "w2c2",
       "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T18:56:03+00:00",
+      "started_at": "2026-12-29T18:17:44+00:00",
       "status": "budget-exhausted",
       "target": "w2c2-gcc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4719,
-          "timeout": 331
+          "pass": 4720,
+          "timeout": 330
         },
         "2.0": {
-          "compile-failure": 538,
-          "not-run": 2718,
-          "pass": 1491,
-          "timeout": 145
+          "compile-failure": 616,
+          "not-run": 2280,
+          "pass": 1828,
+          "timeout": 168
         },
         "3.0": {
           "not-run": 4761
@@ -3606,10 +3481,10 @@
       "enabled": true,
       "failure_phases": {
         "call": 3,
-        "compile": 1104
+        "compile": 1096
       },
       "fingerprint": "334b368fdef6d7c6c86445fbdc042a64a43a1025972e4f9fed3dc97a204cf79e",
-      "finished_at": "2026-12-28T20:56:00+00:00",
+      "finished_at": "2026-12-29T18:47:20+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "w2c2-gcc--linux-arm64",
@@ -3623,7 +3498,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "w2c2",
       "runtime_version": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
-      "started_at": "2026-12-28T18:55:37+00:00",
+      "started_at": "2026-12-29T16:46:55+00:00",
       "status": "budget-exhausted",
       "target": "w2c2-gcc",
       "tiers": {
@@ -3635,10 +3510,10 @@
           "wrong-result": 2
         },
         "2.0": {
-          "compile-failure": 607,
-          "not-run": 2347,
-          "pass": 1772,
-          "timeout": 166
+          "compile-failure": 601,
+          "not-run": 2371,
+          "pass": 1756,
+          "timeout": 164
         },
         "3.0": {
           "not-run": 4761
@@ -4192,11 +4067,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "aot-compile": 1211,
+        "aot-compile": 1225,
         "compile": 1613
       },
       "fingerprint": "987656c4492899f7a75c4e8fac807f1a63b29f1007d441012e2d2bd3c058b5fe",
-      "finished_at": "2026-12-28T23:40:26+00:00",
+      "finished_at": "2026-12-29T20:41:47+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wamr-aot--darwin-amd64",
@@ -4209,7 +4084,7 @@
       "runner": "macos-15-intel",
       "runtime": "wamr",
       "runtime_version": "WAMR-2.4.6",
-      "started_at": "2026-12-28T21:39:30+00:00",
+      "started_at": "2026-12-29T18:40:40+00:00",
       "status": "budget-exhausted",
       "target": "wamr-aot",
       "tiers": {
@@ -4220,10 +4095,10 @@
           "timeout": 332
         },
         "2.0": {
-          "compile-failure": 1182,
-          "not-run": 2106,
-          "pass": 1423,
-          "timeout": 181
+          "compile-failure": 1188,
+          "not-run": 2090,
+          "pass": 1425,
+          "timeout": 189
         },
         "3.0": {
           "not-run": 4761
@@ -4232,9 +4107,13 @@
       "wamrc_version": "wamrc 2.4.6"
     },
     {
+      "detail": "No verified upstream wamrc release asset is available for this host",
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "07a20a9616bd5302d3fccae306c74a90c991cbc8b98aac41e14b6a47047a77bc",
+      "finished_at": "2026-12-29T16:42:29+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
       "key": "wamr-aot--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -4244,7 +4123,8 @@
       },
       "runner": "macos-15",
       "runtime": "wamr",
-      "status": "no-capture",
+      "started_at": "2026-12-29T16:42:29+00:00",
+      "status": "backend-unavailable",
       "target": "wamr-aot",
       "tiers": {
         "1.0": {
@@ -4271,7 +4151,7 @@
           "id": "wamr",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 113078272,
+          "rss_bytes": 113315840,
           "version": "2.4.6"
         },
         "phase": "info",
@@ -4287,11 +4167,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "aot-compile": 1603
+        "aot-compile": 1411
       },
       "fingerprint": "f49157296432e04a3f6f603babe0f3467ae3244fe9b18d9131ee6c737c75a1e8",
-      "finished_at": "2026-12-28T20:56:16+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T18:31:28+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wamr-aot--linux-amd64",
       "platform": "linux/amd64",
@@ -4303,20 +4183,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "wamr",
       "runtime_version": "WAMR-2.4.6",
-      "started_at": "2026-12-28T18:55:35+00:00",
+      "started_at": "2026-12-29T16:30:56+00:00",
       "status": "budget-exhausted",
       "target": "wamr-aot",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4719,
-          "timeout": 331
+          "pass": 4718,
+          "timeout": 332
         },
         "2.0": {
-          "compile-failure": 1050,
-          "not-run": 1571,
-          "pass": 2049,
-          "timeout": 222
+          "compile-failure": 869,
+          "not-run": 1803,
+          "pass": 2010,
+          "timeout": 210
         },
         "3.0": {
           "not-run": 4761
@@ -4329,7 +4209,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "31c1b07b34203ca36fc1013d064d8840ae2bbdf1c98ecb94165555ca93a6d5fd",
-      "finished_at": "2026-12-28T18:55:28+00:00",
+      "finished_at": "2026-12-29T16:40:11+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wamr-aot--linux-arm64",
@@ -4341,7 +4221,7 @@
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wamr",
-      "started_at": "2026-12-28T18:55:28+00:00",
+      "started_at": "2026-12-29T16:40:11+00:00",
       "status": "backend-unavailable",
       "target": "wamr-aot",
       "tiers": {
@@ -4381,12 +4261,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 414,
+        "call": 409,
         "compile": 6915,
-        "instantiate": 4
+        "instantiate": 3
       },
       "fingerprint": "0c62937dfc65abf5547bacda11617a50ec2ee752671f30aa2915fa4a48e995eb",
-      "finished_at": "2026-12-28T19:48:01+00:00",
+      "finished_at": "2026-12-29T19:11:27+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wamr-fast-jit--darwin-amd64",
@@ -4399,15 +4279,15 @@
       "runner": "macos-15-intel",
       "runtime": "wamr",
       "runtime_version": "WAMR-2.4.6",
-      "started_at": "2026-12-28T19:08:19+00:00",
+      "started_at": "2026-12-29T18:31:54+00:00",
       "status": "reported",
       "target": "wamr-fast-jit",
       "tiers": {
         "1.0": {
           "harness-error": 163,
           "not-run": 0,
-          "pass": 4823,
-          "timeout": 44,
+          "pass": 4829,
+          "timeout": 38,
           "trap": 20
         },
         "2.0": {
@@ -4428,9 +4308,13 @@
       }
     },
     {
+      "detail": "This WAMR release's Fast JIT backend requires x86-64",
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "ed8d7f69381333165447d5e8673990377ee98024f99dad3cf60d0dc1800ee6a5",
+      "finished_at": "2026-12-30T05:25:01+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
       "key": "wamr-fast-jit--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -4440,7 +4324,8 @@
       },
       "runner": "macos-15",
       "runtime": "wamr",
-      "status": "no-capture",
+      "started_at": "2026-12-30T05:25:01+00:00",
+      "status": "backend-unavailable",
       "target": "wamr-fast-jit",
       "tiers": {
         "1.0": {
@@ -4467,7 +4352,7 @@
           "id": "wamr",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64303104,
+          "rss_bytes": 64405504,
           "version": "2.4.6"
         },
         "phase": "info",
@@ -4479,12 +4364,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 358,
+        "call": 363,
         "compile": 6915,
         "instantiate": 2
       },
       "fingerprint": "1c2f70caaea2de6129f86bc856213026be65a4ac22d4a1295e248c2dd56468a5",
-      "finished_at": "2026-12-28T19:06:07+00:00",
+      "finished_at": "2026-12-29T16:50:21+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wamr-fast-jit--linux-amd64",
@@ -4497,22 +4382,23 @@
       "runner": "ubuntu-24.04",
       "runtime": "wamr",
       "runtime_version": "WAMR-2.4.6",
-      "started_at": "2026-12-28T18:55:35+00:00",
+      "started_at": "2026-12-29T16:29:22+00:00",
       "status": "reported",
       "target": "wamr-fast-jit",
       "tiers": {
         "1.0": {
           "harness-error": 163,
           "not-run": 0,
-          "pass": 4866,
-          "timeout": 1,
+          "pass": 4864,
+          "timeout": 3,
           "trap": 20
         },
         "2.0": {
           "compile-failure": 1828,
           "harness-error": 163,
           "not-run": 0,
-          "pass": 2562,
+          "pass": 2559,
+          "timeout": 3,
           "trap": 13,
           "unsupported": 326
         },
@@ -4529,7 +4415,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "17e699434cdf9900317e59621af4cef9bdddc577f6da26514ebe693c6b9d00c4",
-      "finished_at": "2026-12-28T18:55:35+00:00",
+      "finished_at": "2026-12-29T16:27:57+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wamr-fast-jit--linux-arm64",
@@ -4541,7 +4427,7 @@
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wamr",
-      "started_at": "2026-12-28T18:55:35+00:00",
+      "started_at": "2026-12-29T16:27:57+00:00",
       "status": "backend-unavailable",
       "target": "wamr-fast-jit",
       "tiers": {
@@ -4580,11 +4466,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 12,
-        "compile": 644
+        "call": 9,
+        "compile": 690
       },
       "fingerprint": "f8645fdaa52ed5b6eded3ef513a568edec789a4825a4a95cfe87168b4083ad40",
-      "finished_at": "2026-12-29T05:16:54+00:00",
+      "finished_at": "2026-12-29T21:49:19+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasm2c-cc--darwin-amd64",
@@ -4597,20 +4483,20 @@
       "runner": "macos-15-intel",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-29T03:15:47+00:00",
+      "started_at": "2026-12-29T19:48:20+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-cc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4705,
-          "timeout": 345
+          "pass": 4710,
+          "timeout": 340
         },
         "2.0": {
-          "compile-failure": 277,
-          "not-run": 4363,
-          "pass": 218,
-          "timeout": 34
+          "compile-failure": 313,
+          "not-run": 4211,
+          "pass": 322,
+          "timeout": 46
         },
         "3.0": {
           "not-run": 4761
@@ -4641,11 +4527,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 5,
-        "compile": 778
+        "call": 4,
+        "compile": 814
       },
       "fingerprint": "2511145c230322be28646d5d6113bb60b5f0322ca6d58aa10ae4159821fb192b",
-      "finished_at": "2026-12-29T09:38:10+00:00",
+      "finished_at": "2026-12-30T05:54:21+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wasm2c-cc--darwin-arm64",
@@ -4660,20 +4546,20 @@
       "runner": "macos-15",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-29T07:37:38+00:00",
+      "started_at": "2026-12-30T03:53:56+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-cc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4715,
-          "timeout": 335
+          "pass": 4725,
+          "timeout": 325
         },
         "2.0": {
-          "compile-failure": 381,
-          "not-run": 3917,
-          "pass": 527,
-          "timeout": 67
+          "compile-failure": 413,
+          "not-run": 3741,
+          "pass": 658,
+          "timeout": 80
         },
         "3.0": {
           "not-run": 4761
@@ -4704,10 +4590,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "compile": 1019
+        "call": 1,
+        "compile": 889
       },
       "fingerprint": "a03409f6ca9b1e1d577011b83ceeadbce65c0dc173cf5c1e77ef19946243454b",
-      "finished_at": "2026-12-28T21:22:01+00:00",
+      "finished_at": "2026-12-29T18:33:36+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasm2c-cc--linux-amd64",
@@ -4722,20 +4609,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T19:21:32+00:00",
+      "started_at": "2026-12-29T16:33:00+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-cc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4719,
-          "timeout": 331
+          "pass": 4718,
+          "timeout": 332
         },
         "2.0": {
-          "compile-failure": 558,
-          "not-run": 3012,
-          "pass": 1192,
-          "timeout": 130
+          "compile-failure": 460,
+          "not-run": 3491,
+          "pass": 843,
+          "timeout": 98
         },
         "3.0": {
           "not-run": 4761
@@ -4770,7 +4657,7 @@
         "compile": 1102
       },
       "fingerprint": "af83cf99b32001fa527e37c9eb80de41e63aa51d2f9c902e88d4d3a7942dffcd",
-      "finished_at": "2026-12-28T21:07:56+00:00",
+      "finished_at": "2026-12-29T18:28:18+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasm2c-cc--linux-arm64",
@@ -4785,20 +4672,20 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T19:07:32+00:00",
+      "started_at": "2026-12-29T16:27:54+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-cc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4717,
-          "timeout": 331,
+          "pass": 4716,
+          "timeout": 332,
           "wrong-result": 2
         },
         "2.0": {
-          "compile-failure": 626,
-          "not-run": 2715,
-          "pass": 1406,
+          "compile-failure": 625,
+          "not-run": 2717,
+          "pass": 1405,
           "timeout": 145
         },
         "3.0": {
@@ -4830,11 +4717,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 14,
-        "compile": 502
+        "call": 9,
+        "compile": 643
       },
       "fingerprint": "3e3ac2136a785ff3a96385da07719343ee156d36bc6797111deba2fde5cf0a8c",
-      "finished_at": "2026-12-28T21:54:48+00:00",
+      "finished_at": "2026-12-29T18:38:23+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasm2c-clang--darwin-amd64",
@@ -4847,20 +4734,20 @@
       "runner": "macos-15-intel",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T19:53:28+00:00",
+      "started_at": "2026-12-29T16:37:20+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-clang",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4700,
-          "timeout": 350
+          "pass": 4709,
+          "timeout": 341
         },
         "2.0": {
-          "compile-failure": 153,
-          "not-run": 4667,
-          "pass": 59,
-          "timeout": 13
+          "compile-failure": 277,
+          "not-run": 4362,
+          "pass": 219,
+          "timeout": 34
         },
         "3.0": {
           "not-run": 4761
@@ -4891,11 +4778,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 6,
-        "compile": 831
+        "call": 5,
+        "compile": 811
       },
       "fingerprint": "14ab0f4798f9e32c7c094a2ad2819bc93eab824bd5f3bcfec5e45debc324fce2",
-      "finished_at": "2026-12-29T06:06:17+00:00",
+      "finished_at": "2026-12-29T20:49:00+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wasm2c-clang--darwin-arm64",
@@ -4910,20 +4797,20 @@
       "runner": "macos-15",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-29T04:05:48+00:00",
+      "started_at": "2026-12-29T18:48:26+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-clang",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4717,
-          "timeout": 333
+          "pass": 4715,
+          "timeout": 335
         },
         "2.0": {
-          "compile-failure": 421,
-          "not-run": 3716,
-          "pass": 672,
-          "timeout": 83
+          "compile-failure": 405,
+          "not-run": 3789,
+          "pass": 622,
+          "timeout": 76
         },
         "3.0": {
           "not-run": 4761
@@ -4954,12 +4841,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 8,
-        "compile": 676
+        "call": 7,
+        "compile": 981
       },
       "fingerprint": "0587efeb08f64df599c60ffce117572a6f981f300bcda68d6e6ed87ecb60061f",
-      "finished_at": "2026-12-28T20:57:27+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T18:33:29+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasm2c-clang--linux-amd64",
       "platform": "linux/amd64",
@@ -4973,20 +4860,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T18:56:52+00:00",
+      "started_at": "2026-12-29T16:33:04+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-clang",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4712,
-          "timeout": 338
+          "pass": 4716,
+          "timeout": 334
         },
         "2.0": {
-          "compile-failure": 303,
-          "not-run": 4248,
-          "pass": 298,
-          "timeout": 43
+          "compile-failure": 528,
+          "not-run": 3150,
+          "pass": 1088,
+          "timeout": 126
         },
         "3.0": {
           "not-run": 4761
@@ -5017,11 +4904,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 3,
-        "compile": 967
+        "call": 2,
+        "compile": 969
       },
       "fingerprint": "6178b9cd2cb5d93742c5b16d1fcc4f84d07c8b54a642777c0d0b229dfee224cf",
-      "finished_at": "2026-12-28T20:55:56+00:00",
+      "finished_at": "2026-12-29T18:51:27+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasm2c-clang--linux-arm64",
@@ -5036,20 +4923,20 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T18:55:32+00:00",
+      "started_at": "2026-12-29T16:51:04+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-clang",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4728,
-          "timeout": 322
+          "pass": 4719,
+          "timeout": 331
         },
         "2.0": {
-          "compile-failure": 525,
-          "not-run": 3161,
-          "pass": 1083,
-          "timeout": 123
+          "compile-failure": 520,
+          "not-run": 3192,
+          "pass": 1060,
+          "timeout": 120
         },
         "3.0": {
           "not-run": 4761
@@ -5080,11 +4967,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 16,
-        "compile": 337
+        "call": 8,
+        "compile": 594
       },
       "fingerprint": "a2ec6e74f77439944c056cfd040f3c8eddbea084a8021657acb2a9da3179911d",
-      "finished_at": "2026-12-29T06:43:58+00:00",
+      "finished_at": "2026-12-29T22:56:29+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasm2c-gcc--darwin-amd64",
@@ -5097,17 +4984,20 @@
       "runner": "macos-15-intel",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-29T04:42:43+00:00",
+      "started_at": "2026-12-29T20:55:05+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-gcc",
       "tiers": {
         "1.0": {
-          "not-run": 579,
-          "pass": 4118,
-          "timeout": 353
+          "not-run": 0,
+          "pass": 4709,
+          "timeout": 341
         },
         "2.0": {
-          "not-run": 4892
+          "compile-failure": 240,
+          "not-run": 4551,
+          "pass": 80,
+          "timeout": 21
         },
         "3.0": {
           "not-run": 4761
@@ -5138,11 +5028,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 7,
-        "compile": 812
+        "call": 6,
+        "compile": 829
       },
       "fingerprint": "d11e69162389e21e016f92cfee2f8a38b231c721747b4e2de5183b6a36de7912",
-      "finished_at": "2026-12-29T10:04:23+00:00",
+      "finished_at": "2026-12-30T07:31:22+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wasm2c-gcc--darwin-arm64",
@@ -5157,20 +5047,20 @@
       "runner": "macos-15",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-29T08:03:56+00:00",
+      "started_at": "2026-12-30T05:30:59+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-gcc",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4718,
-          "timeout": 332
+          "pass": 4715,
+          "timeout": 335
         },
         "2.0": {
-          "compile-failure": 409,
-          "not-run": 3770,
-          "pass": 635,
-          "timeout": 78
+          "compile-failure": 418,
+          "not-run": 3723,
+          "pass": 669,
+          "timeout": 82
         },
         "3.0": {
           "not-run": 4761
@@ -5201,10 +5091,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "compile": 906
+        "compile": 938
       },
       "fingerprint": "afd55727ba88557734df7ce7c7602c81dcc4b498fb831bd79861803f54a9a508",
-      "finished_at": "2026-12-28T23:44:01+00:00",
+      "finished_at": "2026-12-29T18:31:16+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasm2c-gcc--linux-amd64",
@@ -5219,7 +5109,7 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T21:43:25+00:00",
+      "started_at": "2026-12-29T16:30:43+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-gcc",
       "tiers": {
@@ -5229,10 +5119,10 @@
           "timeout": 331
         },
         "2.0": {
-          "compile-failure": 473,
-          "not-run": 3424,
-          "pass": 893,
-          "timeout": 102
+          "compile-failure": 496,
+          "not-run": 3306,
+          "pass": 979,
+          "timeout": 111
         },
         "3.0": {
           "not-run": 4761
@@ -5264,10 +5154,10 @@
       "enabled": true,
       "failure_phases": {
         "call": 2,
-        "compile": 1090
+        "compile": 1077
       },
       "fingerprint": "8811421c2a0c72cf3b0e75de82d2282ebb4415115ea53704e36908b62fe8b816",
-      "finished_at": "2026-12-28T23:19:23+00:00",
+      "finished_at": "2026-12-29T18:28:23+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasm2c-gcc--linux-arm64",
@@ -5282,7 +5172,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasm2c",
       "runtime_version": "1.0.42",
-      "started_at": "2026-12-28T21:18:57+00:00",
+      "started_at": "2026-12-29T16:27:57+00:00",
       "status": "budget-exhausted",
       "target": "wasm2c-gcc",
       "tiers": {
@@ -5293,10 +5183,10 @@
           "wrong-result": 2
         },
         "2.0": {
-          "compile-failure": 615,
-          "not-run": 2755,
-          "pass": 1379,
-          "timeout": 143
+          "compile-failure": 604,
+          "not-run": 2810,
+          "pass": 1337,
+          "timeout": 141
         },
         "3.0": {
           "not-run": 4761
@@ -5325,11 +5215,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 256,
-        "compile": 665
+        "call": 195,
+        "compile": 453
       },
       "fingerprint": "090f797e7e99f21597a65d167d23457c66c672cae84e97c4c7455413d81b1461",
-      "finished_at": "2026-12-29T03:44:22+00:00",
+      "finished_at": "2026-12-29T23:07:52+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasm2go-go--darwin-amd64",
@@ -5342,20 +5232,20 @@
       "runner": "macos-15-intel",
       "runtime": "wasm2go",
       "runtime_version": "v0.5.0",
-      "started_at": "2026-12-29T01:43:10+00:00",
+      "started_at": "2026-12-29T21:06:19+00:00",
       "status": "budget-exhausted",
       "target": "wasm2go-go",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4719,
-          "timeout": 331
+          "pass": 4711,
+          "timeout": 339
         },
         "2.0": {
-          "not-run": 3135,
-          "pass": 1167,
-          "timeout": 123,
-          "unsupported": 467
+          "not-run": 4331,
+          "pass": 252,
+          "timeout": 34,
+          "unsupported": 275
         },
         "3.0": {
           "not-run": 4761
@@ -5411,12 +5301,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 499,
-        "compile": 699
+        "call": 488,
+        "compile": 616
       },
       "fingerprint": "7ad942221b5c081ad959d55037334cad50534a4bdb51f63842a68e39af612e69",
-      "finished_at": "2026-12-28T23:41:08+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T20:31:37+00:00",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasm2go-go--linux-amd64",
       "platform": "linux/amd64",
@@ -5428,20 +5318,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasm2go",
       "runtime_version": "v0.5.0",
-      "started_at": "2026-12-28T21:40:47+00:00",
+      "started_at": "2026-12-29T18:31:13+00:00",
       "status": "budget-exhausted",
       "target": "wasm2go-go",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4731,
-          "timeout": 319
+          "pass": 4728,
+          "timeout": 322
         },
         "2.0": {
-          "not-run": 2100,
-          "pass": 1913,
-          "timeout": 181,
-          "unsupported": 698
+          "not-run": 2284,
+          "pass": 1826,
+          "timeout": 168,
+          "unsupported": 614
         },
         "3.0": {
           "not-run": 4761
@@ -5470,11 +5360,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 500,
-        "compile": 738
+        "call": 396,
+        "compile": 1284
       },
       "fingerprint": "5c3ae1301daea25e724d8a434c240238de47935ecfb0bc2a3e120cba92bbdfe2",
-      "finished_at": "2026-12-28T23:13:41+00:00",
+      "finished_at": "2026-12-29T20:55:09+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasm2go-go--linux-arm64",
@@ -5487,20 +5377,20 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasm2go",
       "runtime_version": "v0.5.0",
-      "started_at": "2026-12-28T21:13:19+00:00",
+      "started_at": "2026-12-29T18:54:53+00:00",
       "status": "budget-exhausted",
       "target": "wasm2go-go",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4731,
-          "timeout": 319
+          "pass": 4823,
+          "timeout": 227
         },
         "2.0": {
-          "not-run": 2034,
-          "pass": 1939,
-          "timeout": 181,
-          "unsupported": 738
+          "not-run": 1252,
+          "pass": 2187,
+          "timeout": 169,
+          "unsupported": 1284
         },
         "3.0": {
           "not-run": 4761
@@ -5702,7 +5592,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "33ed1c502454dc292ae514d9a4335b2ea96f9177d15d51f5c582be8dc6495599",
-      "finished_at": "2026-12-28T23:20:14+00:00",
+      "finished_at": "2026-12-29T22:07:03+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasmedge-interpreter--darwin-amd64",
@@ -5714,7 +5604,7 @@
       },
       "runner": "macos-15-intel",
       "runtime": "wasmedge",
-      "started_at": "2026-12-28T23:20:13+00:00",
+      "started_at": "2026-12-29T22:07:03+00:00",
       "status": "setup-error",
       "target": "wasmedge-interpreter",
       "tiers": {
@@ -5742,7 +5632,7 @@
           "id": "wasmedge",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 19611648,
+          "rss_bytes": 19546112,
           "version": "0.19.0"
         },
         "phase": "info",
@@ -5754,10 +5644,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 313
+        "call": 317
       },
       "fingerprint": "19d70b82d506342744ce88e6f96427c8e4e60a99cdccea7f8d5ccf6e6e678da6",
-      "finished_at": "2026-12-29T01:27:15+00:00",
+      "finished_at": "2026-12-30T08:06:22+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wasmedge-interpreter--darwin-arm64",
@@ -5772,19 +5662,19 @@
       "runner": "macos-15",
       "runtime": "wasmedge",
       "runtime_version": "0.19.0",
-      "started_at": "2026-12-28T23:26:51+00:00",
+      "started_at": "2026-12-30T06:05:46+00:00",
       "status": "budget-exhausted",
       "target": "wasmedge-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4837,
-          "timeout": 213
+          "pass": 4830,
+          "timeout": 220
         },
         "2.0": {
-          "not-run": 3022,
-          "pass": 1770,
-          "timeout": 100
+          "not-run": 3159,
+          "pass": 1636,
+          "timeout": 97
         },
         "3.0": {
           "not-run": 4761
@@ -5804,7 +5694,7 @@
           "id": "wasmedge",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64237568,
+          "rss_bytes": 64417792,
           "version": "0.19.0"
         },
         "phase": "info",
@@ -5816,11 +5706,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 319
+        "call": 287
       },
       "fingerprint": "9c0715ceb8239edc2e8f8e9e22644ebca42033fc256d0ed68beb6617850a5367",
-      "finished_at": "2026-12-28T23:32:54+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T20:30:00+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasmedge-interpreter--linux-amd64",
       "platform": "linux/amd64",
@@ -5834,19 +5724,19 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasmedge",
       "runtime_version": "0.19.0",
-      "started_at": "2026-12-28T21:32:25+00:00",
+      "started_at": "2026-12-29T18:29:39+00:00",
       "status": "budget-exhausted",
       "target": "wasmedge-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4820,
-          "timeout": 230
+          "pass": 4889,
+          "timeout": 161
         },
         "2.0": {
-          "not-run": 3383,
-          "pass": 1420,
-          "timeout": 89
+          "not-run": 1117,
+          "pass": 3649,
+          "timeout": 126
         },
         "3.0": {
           "not-run": 4761
@@ -5866,7 +5756,7 @@
           "id": "wasmedge",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 62992384,
+          "rss_bytes": 63389696,
           "version": "0.19.0"
         },
         "phase": "info",
@@ -5878,10 +5768,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 277
+        "call": 272
       },
       "fingerprint": "f57935e95ae52c3987a3381e363a43e962e519cb2a4ed6c4d026c42eb1f9a1fd",
-      "finished_at": "2026-12-29T00:47:18+00:00",
+      "finished_at": "2026-12-29T20:34:34+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasmedge-interpreter--linux-arm64",
@@ -5896,22 +5786,25 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmedge",
       "runtime_version": "0.19.0",
-      "started_at": "2026-12-28T22:46:57+00:00",
+      "started_at": "2026-12-29T18:34:18+00:00",
       "status": "budget-exhausted",
       "target": "wasmedge-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4895,
-          "timeout": 155
+          "pass": 4917,
+          "timeout": 133
         },
         "2.0": {
-          "not-run": 457,
-          "pass": 4313,
-          "timeout": 122
+          "not-run": 0,
+          "pass": 4787,
+          "timeout": 105
         },
         "3.0": {
-          "not-run": 4761
+          "not-run": 3760,
+          "pass": 967,
+          "timeout": 16,
+          "wrong-result": 18
         }
       }
     },
@@ -5920,7 +5813,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "05f47732c0d944ab63a109fa5f4953f60fe198653c10dae5a11bf65871dd2e64",
-      "finished_at": "2026-12-29T05:09:45+00:00",
+      "finished_at": "2026-12-30T00:13:13+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasmedge-aot--darwin-amd64",
@@ -5932,37 +5825,8 @@
       },
       "runner": "macos-15-intel",
       "runtime": "wasmedge",
-      "started_at": "2026-12-29T05:09:44+00:00",
+      "started_at": "2026-12-30T00:13:13+00:00",
       "status": "setup-error",
-      "target": "wasmedge-aot",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "4eb1126da07874c4a36709fb785a5cf1d12c3b7d16b142a835e2ce02331a9a89",
-      "key": "wasmedge-aot--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "asset": "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-darwin_arm64.tar.gz",
-        "policy": "release",
-        "sha256": "ff468efd15ce4851f597a9c28c58bdcfddf328afdda1f975ab1d2d06ce81d168",
-        "upstream": "https://github.com/WasmEdge/WasmEdge/releases/tag/0.19.0",
-        "version": "0.19.0"
-      },
-      "runner": "macos-15",
-      "runtime": "wasmedge",
-      "status": "no-capture",
       "target": "wasmedge-aot",
       "tiers": {
         "1.0": {
@@ -5989,7 +5853,70 @@
           "id": "wasmedge",
           "kind": "aot",
           "ok": true,
-          "rss_bytes": 64294912,
+          "rss_bytes": 19480576,
+          "version": "0.19.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wasmedge",
+        "--backend=aot"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 6,
+        "compile": 497
+      },
+      "fingerprint": "4eb1126da07874c4a36709fb785a5cf1d12c3b7d16b142a835e2ce02331a9a89",
+      "finished_at": "2026-12-30T02:49:55+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wasmedge-aot--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "asset": "https://github.com/WasmEdge/WasmEdge/releases/download/0.19.0/WasmEdge-0.19.0-darwin_arm64.tar.gz",
+        "policy": "release",
+        "sha256": "ff468efd15ce4851f597a9c28c58bdcfddf328afdda1f975ab1d2d06ce81d168",
+        "upstream": "https://github.com/WasmEdge/WasmEdge/releases/tag/0.19.0",
+        "version": "0.19.0"
+      },
+      "runner": "macos-15",
+      "runtime": "wasmedge",
+      "runtime_version": "0.19.0",
+      "started_at": "2026-12-30T00:49:22+00:00",
+      "status": "budget-exhausted",
+      "target": "wasmedge-aot",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4714,
+          "timeout": 336
+        },
+        "2.0": {
+          "not-run": 3375,
+          "pass": 1350,
+          "timeout": 167
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "aot",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmedge",
+          "kind": "aot",
+          "ok": true,
+          "rss_bytes": 64090112,
           "version": "0.19.0"
         },
         "phase": "info",
@@ -6002,11 +5929,11 @@
       "enabled": true,
       "failure_phases": {
         "call": 11,
-        "compile": 282
+        "compile": 286
       },
       "fingerprint": "dbddfc8c31464491d45496f87b5503faccf9d047b95cbcddf985ac185e91baa9",
-      "finished_at": "2026-12-28T22:11:34+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "finished_at": "2026-12-29T20:55:10+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasmedge-aot--linux-amd64",
       "platform": "linux/amd64",
@@ -6020,20 +5947,20 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasmedge",
       "runtime_version": "0.19.0",
-      "started_at": "2026-12-28T20:11:08+00:00",
+      "started_at": "2026-12-29T18:54:49+00:00",
       "status": "budget-exhausted",
       "target": "wasmedge-aot",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4861,
-          "timeout": 185,
+          "pass": 4878,
+          "timeout": 168,
           "trap": 4
         },
         "2.0": {
-          "not-run": 2556,
-          "pass": 2232,
-          "timeout": 103,
+          "not-run": 2143,
+          "pass": 2624,
+          "timeout": 124,
           "trap": 1
         },
         "3.0": {
@@ -6054,7 +5981,7 @@
           "id": "wasmedge",
           "kind": "aot",
           "ok": true,
-          "rss_bytes": 63197184,
+          "rss_bytes": 63389696,
           "version": "0.19.0"
         },
         "phase": "info",
@@ -6067,10 +5994,10 @@
       "enabled": true,
       "failure_phases": {
         "call": 2,
-        "compile": 305
+        "compile": 296
       },
       "fingerprint": "5d5f62b6031377846e40bce3cf16fbef4ea9642c74e17808d8bf7d0df68efed8",
-      "finished_at": "2026-12-28T23:48:08+00:00",
+      "finished_at": "2026-12-29T20:35:36+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasmedge-aot--linux-arm64",
@@ -6085,7 +6012,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmedge",
       "runtime_version": "0.19.0",
-      "started_at": "2026-12-28T21:47:47+00:00",
+      "started_at": "2026-12-29T18:35:13+00:00",
       "status": "budget-exhausted",
       "target": "wasmedge-aot",
       "tiers": {
@@ -6095,9 +6022,9 @@
           "timeout": 166
         },
         "2.0": {
-          "not-run": 1791,
-          "pass": 2960,
-          "timeout": 141
+          "not-run": 1999,
+          "pass": 2761,
+          "timeout": 132
         },
         "3.0": {
           "not-run": 4761
@@ -6132,33 +6059,6 @@
       }
     },
     {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "ff154478bd8a5a82183053282f5beb225b96c1955fc13120e6d408996812e6c4",
-      "key": "wasmer-cranelift--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "crate-stable",
-        "upstream": "https://crates.io/api/v1/crates/wasmer",
-        "version": "7.6.0"
-      },
-      "runner": "macos-15",
-      "runtime": "wasmer",
-      "status": "no-capture",
-      "target": "wasmer-cranelift",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
       "adapter_probe": {
         "info": {
           "backend": "cranelift",
@@ -6171,7 +6071,7 @@
           "id": "wasmer",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 64344064,
+          "rss_bytes": 22118400,
           "version": "7.6.0"
         },
         "phase": "info",
@@ -6183,13 +6083,54 @@
       ],
       "enabled": true,
       "failure_phases": {
+        "call": 49,
+        "compile": 4411
+      },
+      "fingerprint": "ff154478bd8a5a82183053282f5beb225b96c1955fc13120e6d408996812e6c4",
+      "finished_at": "2026-12-30T05:06:06+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wasmer-cranelift--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmer",
+        "version": "7.6.0"
+      },
+      "runner": "macos-15",
+      "runtime": "wasmer",
+      "runtime_version": "7.6.0",
+      "started_at": "2026-12-30T04:36:00+00:00",
+      "status": "reported",
+      "target": "wasmer-cranelift",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5049,
+          "timeout": 1
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 4891,
+          "timeout": 1
+        },
+        "3.0": {
+          "not-run": 0,
+          "pass": 303,
+          "timeout": 1,
+          "unsupported": 1923,
+          "validation-failure": 2488,
+          "wrong-result": 46
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "failure_phases": {
         "call": 50,
         "compile": 4411
       },
       "fingerprint": "1cec488e7ca9a1822fb638d91b18c7f14a940347ca4587d53c5dcbd16a17c572",
-      "finished_at": "2026-12-28T21:32:53+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wasmer-cranelift--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -6197,11 +6138,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmer",
         "version": "7.6.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T20:58:28+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmer-cranelift",
       "tiers": {
         "1.0": {
@@ -6225,37 +6169,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "cranelift",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmer",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 63201280,
-          "version": "7.6.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmer",
-        "--backend=cranelift"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 47,
         "compile": 4411
       },
       "fingerprint": "af43f34caa0477d5f785c4414744410d9414f92e22664e758ff93f209471c436",
-      "finished_at": "2026-12-28T21:12:28+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wasmer-cranelift--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -6263,11 +6182,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmer",
         "version": "7.6.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T20:57:24+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmer-cranelift",
       "tiers": {
         "1.0": {
@@ -6316,9 +6238,37 @@
       }
     },
     {
+      "adapter_probe": {
+        "info": {
+          "backend": "llvm",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wasmer",
+          "kind": "jit",
+          "ok": true,
+          "rss_bytes": 22200320,
+          "version": "7.6.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./target/release/wasmfyi-wasmer",
+        "--backend=llvm"
+      ],
       "enabled": true,
-      "failure_phases": {},
+      "failure_phases": {
+        "call": 3,
+        "compile": 415
+      },
       "fingerprint": "2b2518a0c75285bdda82437401d48a41937f6d52125a7464f8fbb5664ffa33ee",
+      "finished_at": "2026-12-30T08:04:55+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
       "key": "wasmer-llvm--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -6328,14 +6278,20 @@
       },
       "runner": "macos-15",
       "runtime": "wasmer",
-      "status": "no-capture",
+      "runtime_version": "7.6.0",
+      "started_at": "2026-12-30T05:56:17+00:00",
+      "status": "budget-exhausted",
       "target": "wasmer-llvm",
       "tiers": {
         "1.0": {
-          "not-run": 5050
+          "not-run": 0,
+          "pass": 4764,
+          "timeout": 286
         },
         "2.0": {
-          "not-run": 4892
+          "not-run": 3672,
+          "pass": 1088,
+          "timeout": 132
         },
         "3.0": {
           "not-run": 4761
@@ -6355,7 +6311,7 @@
           "id": "wasmer",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 64241664,
+          "rss_bytes": 64401408,
           "version": "7.6.0"
         },
         "phase": "info",
@@ -6367,11 +6323,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 11,
-        "compile": 274
+        "call": 4,
+        "compile": 306
       },
       "fingerprint": "be974862c3b9244f03f1d8c3ab585c8692cca2fc152755170e6805cae535eb00",
-      "finished_at": "2026-12-29T00:06:43+00:00",
+      "finished_at": "2026-12-29T20:41:03+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wasmer-llvm--linux-amd64",
@@ -6384,19 +6340,19 @@
       "runner": "ubuntu-24.04",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T22:00:41+00:00",
+      "started_at": "2026-12-29T18:36:00+00:00",
       "status": "budget-exhausted",
       "target": "wasmer-llvm",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4881,
-          "timeout": 169
+          "pass": 4884,
+          "timeout": 166
         },
         "2.0": {
-          "not-run": 2384,
-          "pass": 2392,
-          "timeout": 116
+          "not-run": 1537,
+          "pass": 3211,
+          "timeout": 144
         },
         "3.0": {
           "not-run": 4761
@@ -6416,7 +6372,7 @@
           "id": "wasmer",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 63193088,
+          "rss_bytes": 63373312,
           "version": "7.6.0"
         },
         "phase": "info",
@@ -6428,11 +6384,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 2,
-        "compile": 290
+        "call": 1,
+        "compile": 298
       },
       "fingerprint": "61290877bf79fdcbfea6323b11e54dc7341006922691299a09ee57ee645cca70",
-      "finished_at": "2026-12-29T01:05:04+00:00",
+      "finished_at": "2026-12-29T20:37:09+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wasmer-llvm--linux-arm64",
@@ -6445,7 +6401,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T22:59:52+00:00",
+      "started_at": "2026-12-29T18:32:01+00:00",
       "status": "budget-exhausted",
       "target": "wasmer-llvm",
       "tiers": {
@@ -6455,9 +6411,9 @@
           "timeout": 163
         },
         "2.0": {
-          "not-run": 2018,
-          "pass": 2745,
-          "timeout": 129
+          "not-run": 1966,
+          "pass": 2790,
+          "timeout": 136
         },
         "3.0": {
           "not-run": 4761
@@ -6520,7 +6476,7 @@
         "compile": 6887
       },
       "fingerprint": "1ccca34adf4d8b11d7d705ed1e6d83607731088f79bccf0b28265b36711d0ae0",
-      "finished_at": "2026-12-29T05:13:33+00:00",
+      "finished_at": "2026-12-30T06:04:26+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wasmer-singlepass--darwin-arm64",
@@ -6533,16 +6489,15 @@
       "runner": "macos-15",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-29T04:49:11+00:00",
+      "started_at": "2026-12-30T05:40:57+00:00",
       "status": "reported",
       "target": "wasmer-singlepass",
       "tiers": {
         "1.0": {
-          "harness-error": 1,
           "not-run": 0,
           "pass": 4494,
           "runtime-error": 553,
-          "timeout": 2
+          "timeout": 3
         },
         "2.0": {
           "adapter-exit": 1,
@@ -6562,37 +6517,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "singlepass",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmer",
-          "kind": "baseline-jit",
-          "ok": true,
-          "rss_bytes": 64241664,
-          "version": "7.6.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmer",
-        "--backend=singlepass"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 6,
         "compile": 6887
       },
       "fingerprint": "773aac0efd1aced262989e2060b958c05f86584019a1f0ccfea7b3654f4fe286",
-      "finished_at": "2026-12-28T23:16:02+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wasmer-singlepass--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -6600,11 +6530,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmer",
         "version": "7.6.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T22:48:52+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmer-singlepass",
       "tiers": {
         "1.0": {
@@ -6629,37 +6562,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "singlepass",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmer",
-          "kind": "baseline-jit",
-          "ok": true,
-          "rss_bytes": 63180800,
-          "version": "7.6.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmer",
-        "--backend=singlepass"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 267,
         "compile": 6887
       },
       "fingerprint": "dd179df795bef6e8374c1f173aea1b7361f86041770fada1900fe2887f28a82d",
-      "finished_at": "2026-12-28T21:56:22+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wasmer-singlepass--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -6667,11 +6575,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmer",
         "version": "7.6.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmer",
       "runtime_version": "7.6.0",
-      "started_at": "2026-12-28T21:43:05+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmer-singlepass",
       "tiers": {
         "1.0": {
@@ -6698,36 +6609,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "interpreter",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmi",
-          "kind": "interpreter",
-          "ok": true,
-          "rss_bytes": 724992,
-          "version": "2.0.6"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmi"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 245,
         "compile": 5308
       },
       "fingerprint": "8827b6ad6fef5d792beadea955aecbeb4266157afd26b8db98fab732f2e1ba82",
-      "finished_at": "2026-12-29T02:06:39+00:00",
-      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
-      "image_version": "20261215.0925.1",
       "key": "wasmi-interpreter--darwin-amd64",
       "platform": "darwin/amd64",
       "release": {
@@ -6735,11 +6622,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmi",
         "version": "2.0.6"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "macos-15-intel",
       "runtime": "wasmi",
       "runtime_version": "2.0.6",
-      "started_at": "2026-12-29T00:27:40+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmi-interpreter",
       "tiers": {
         "1.0": {
@@ -6766,33 +6656,6 @@
       }
     },
     {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "3d517b34ae8625d819e18a9741cf9d929da7994baa608dcee4be9b5bc3ad427a",
-      "key": "wasmi-interpreter--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "crate-stable",
-        "upstream": "https://crates.io/api/v1/crates/wasmi",
-        "version": "2.0.6"
-      },
-      "runner": "macos-15",
-      "runtime": "wasmi",
-      "status": "no-capture",
-      "target": "wasmi-interpreter",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
       "adapter_probe": {
         "info": {
           "backend": "interpreter",
@@ -6805,7 +6668,7 @@
           "id": "wasmi",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64225280,
+          "rss_bytes": 1490944,
           "version": "2.0.6"
         },
         "phase": "info",
@@ -6816,13 +6679,57 @@
       ],
       "enabled": true,
       "failure_phases": {
+        "call": 92,
+        "compile": 5308
+      },
+      "fingerprint": "3d517b34ae8625d819e18a9741cf9d929da7994baa608dcee4be9b5bc3ad427a",
+      "finished_at": "2026-12-30T07:01:59+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wasmi-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "crate-stable",
+        "upstream": "https://crates.io/api/v1/crates/wasmi",
+        "version": "2.0.6"
+      },
+      "runner": "macos-15",
+      "runtime": "wasmi",
+      "runtime_version": "2.0.6",
+      "started_at": "2026-12-30T06:07:43+00:00",
+      "status": "reported",
+      "target": "wasmi-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 5009,
+          "runtime-error": 3,
+          "timeout": 38
+        },
+        "2.0": {
+          "not-run": 0,
+          "pass": 2710,
+          "timeout": 28,
+          "unsupported": 1250,
+          "validation-failure": 904
+        },
+        "3.0": {
+          "compile-failure": 559,
+          "not-run": 0,
+          "pass": 1584,
+          "timeout": 23,
+          "unsupported": 2267,
+          "validation-failure": 328
+        }
+      }
+    },
+    {
+      "enabled": true,
+      "failure_phases": {
         "call": 142,
         "compile": 5308
       },
       "fingerprint": "d1c272536af5949c3dd49a95d760941b57d6bff2f134c59fbe72551f992b879b",
-      "finished_at": "2026-12-28T22:46:07+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wasmi-interpreter--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -6830,11 +6737,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmi",
         "version": "2.0.6"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wasmi",
       "runtime_version": "2.0.6",
-      "started_at": "2026-12-28T21:43:21+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmi-interpreter",
       "tiers": {
         "1.0": {
@@ -6861,36 +6771,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "interpreter",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmi",
-          "kind": "interpreter",
-          "ok": true,
-          "rss_bytes": 63193088,
-          "version": "2.0.6"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmi"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 58,
         "compile": 5308
       },
       "fingerprint": "bb0e3d684e873d51e881777fb54eaf1dddb856f5d378fe4ad2f4ef25d1005a82",
-      "finished_at": "2026-12-28T21:42:35+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wasmi-interpreter--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -6898,11 +6784,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmi",
         "version": "2.0.6"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmi",
       "runtime_version": "2.0.6",
-      "started_at": "2026-12-28T20:57:24+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmi-interpreter",
       "tiers": {
         "1.0": {
@@ -6929,36 +6818,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "cranelift",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 1138688,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=cranelift"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 6
       },
       "fingerprint": "610c85004ee55841bb5281db96d5bd6e38afdf3bead179578ca570b77422a885",
-      "finished_at": "2026-12-28T23:06:27+00:00",
-      "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
-      "image_version": "20261215.0925.1",
       "key": "wasmtime-cranelift--darwin-amd64",
       "platform": "darwin/amd64",
       "release": {
@@ -6966,11 +6830,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "macos-15-intel",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-28T22:02:46+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-cranelift",
       "tiers": {
         "1.0": {
@@ -7017,36 +6884,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "cranelift",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 64344064,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=cranelift"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 2
       },
       "fingerprint": "0c166127fb0e1cdce07ff5da22d4a07fce7d4dd140e380539cec21954b40378a",
-      "finished_at": "2026-12-28T21:42:38+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wasmtime-cranelift--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -7054,11 +6896,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-28T21:04:28+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-cranelift",
       "tiers": {
         "1.0": {
@@ -7077,36 +6922,11 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "cranelift",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 63197184,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=cranelift"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 2
       },
       "fingerprint": "efc1d55b13a2dbc7350a6c3db0e23516a1f72a11d78392ad6b92250bf3e75a6f",
-      "finished_at": "2026-12-28T21:39:54+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wasmtime-cranelift--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -7114,11 +6934,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-28T21:11:43+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-cranelift",
       "tiers": {
         "1.0": {
@@ -7141,7 +6964,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "7ef3583c4f7b4ab7e1d6d1f3f9a697b5deef1eaace2033f1739a19c1f443e991",
-      "finished_at": "2026-12-28T23:19:32+00:00",
+      "finished_at": "2026-12-29T22:04:31+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wasmtime-winch--darwin-amd64",
@@ -7153,7 +6976,7 @@
       },
       "runner": "macos-15-intel",
       "runtime": "wasmtime",
-      "started_at": "2026-12-28T23:06:30+00:00",
+      "started_at": "2026-12-29T21:52:00+00:00",
       "status": "timeout",
       "target": "wasmtime-winch",
       "tiers": {
@@ -7169,37 +6992,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "winch",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "baseline-jit",
-          "ok": true,
-          "rss_bytes": 2523136,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=winch"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 5,
         "compile": 2952
       },
       "fingerprint": "83e49f4150d7cc53da35f20be6cb344a9431e73cf3e71f23e43a8ffd681f66e6",
-      "finished_at": "2026-12-29T06:05:45+00:00",
-      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
-      "image_version": "20261215.0602.1",
       "key": "wasmtime-winch--darwin-arm64",
       "platform": "darwin/arm64",
       "release": {
@@ -7207,11 +7005,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "macos-15",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-29T05:39:33+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-winch",
       "tiers": {
         "1.0": {
@@ -7234,37 +7035,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "winch",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "baseline-jit",
-          "ok": true,
-          "rss_bytes": 64180224,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=winch"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 3,
         "compile": 2952
       },
       "fingerprint": "d81fa8572968de1ed439c870ce8d00c585b42aedbf44ecfd62a2c1ec99e75633",
-      "finished_at": "2026-12-28T22:22:29+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wasmtime-winch--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -7272,11 +7048,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-28T22:02:09+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-winch",
       "tiers": {
         "1.0": {
@@ -7299,37 +7078,12 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "winch",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wasmtime",
-          "kind": "baseline-jit",
-          "ok": true,
-          "rss_bytes": 63197184,
-          "version": "52.0.1"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./target/release/wasmfyi-wasmtime",
-        "--backend=winch"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 4,
         "compile": 2952
       },
       "fingerprint": "bb0a6de5bf8fc9da6ba5de40f6898e7b48ad63b96e0c0e0cc8e4912d488e6753",
-      "finished_at": "2026-12-28T21:31:40+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wasmtime-winch--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -7337,11 +7091,14 @@
         "upstream": "https://crates.io/api/v1/crates/wasmtime",
         "version": "52.0.1"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wasmtime",
       "runtime_version": "52.0.1",
-      "started_at": "2026-12-28T21:08:43+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wasmtime-winch",
       "tiers": {
         "1.0": {
@@ -7376,7 +7133,7 @@
           "id": "wavm",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 7680000,
+          "rss_bytes": 7684096,
           "version": "0.0.0-prerelease"
         },
         "phase": "info",
@@ -7387,11 +7144,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 22,
-        "compile": 468
+        "call": 12,
+        "compile": 488,
+        "instantiate": 1
       },
       "fingerprint": "011b883879c99ff65c31ef75d262946b83386743f1218806803be533c7881870",
-      "finished_at": "2026-12-29T00:20:11+00:00",
+      "finished_at": "2026-12-30T01:00:35+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wavm-llvm-jit--darwin-amd64",
@@ -7406,19 +7164,19 @@
       "runner": "macos-15-intel",
       "runtime": "wavm",
       "runtime_version": "nightly/2026-04-05",
-      "started_at": "2026-12-28T22:18:53+00:00",
+      "started_at": "2026-12-29T22:59:15+00:00",
       "status": "budget-exhausted",
       "target": "wavm-llvm-jit",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4723,
-          "timeout": 327
+          "pass": 4722,
+          "timeout": 328
         },
         "2.0": {
-          "not-run": 3192,
-          "pass": 1537,
-          "timeout": 163
+          "not-run": 3280,
+          "pass": 1439,
+          "timeout": 173
         },
         "3.0": {
           "not-run": 4761
@@ -7438,7 +7196,7 @@
           "id": "wavm",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 12419072,
+          "rss_bytes": 12353536,
           "version": "0.0.0-prerelease"
         },
         "phase": "info",
@@ -7449,11 +7207,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 8,
-        "compile": 319
+        "call": 13,
+        "compile": 338
       },
       "fingerprint": "06490aa4a8a0bfe5afc0c50c36900fdcbfc0b11cfc8d0fdecfdba446328f8612",
-      "finished_at": "2026-12-29T07:11:37+00:00",
+      "finished_at": "2026-12-30T08:03:28+00:00",
       "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
       "image_version": "20261215.0602.1",
       "key": "wavm-llvm-jit--darwin-arm64",
@@ -7468,19 +7226,19 @@
       "runner": "macos-15",
       "runtime": "wavm",
       "runtime_version": "nightly/2026-04-05",
-      "started_at": "2026-12-29T05:11:05+00:00",
+      "started_at": "2026-12-30T06:03:01+00:00",
       "status": "budget-exhausted",
       "target": "wavm-llvm-jit",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4853,
-          "timeout": 197
+          "pass": 4863,
+          "timeout": 187
         },
         "2.0": {
-          "not-run": 2268,
-          "pass": 2494,
-          "timeout": 130
+          "not-run": 2517,
+          "pass": 2211,
+          "timeout": 164
         },
         "3.0": {
           "not-run": 4761
@@ -7500,7 +7258,7 @@
           "id": "wavm",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 64282624,
+          "rss_bytes": 64262144,
           "version": "0.0.0-prerelease"
         },
         "phase": "info",
@@ -7511,11 +7269,11 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 9,
-        "compile": 270
+        "call": 4,
+        "compile": 288
       },
       "fingerprint": "8a48800636e5abc8a59c553d8d46c6770b2db6f18c439498497684d95b4487bd",
-      "finished_at": "2026-12-29T00:59:45+00:00",
+      "finished_at": "2026-12-29T20:52:45+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wavm-llvm-jit--linux-amd64",
@@ -7530,19 +7288,19 @@
       "runner": "ubuntu-24.04",
       "runtime": "wavm",
       "runtime_version": "nightly/2026-04-05",
-      "started_at": "2026-12-28T22:59:21+00:00",
+      "started_at": "2026-12-29T18:52:24+00:00",
       "status": "budget-exhausted",
       "target": "wavm-llvm-jit",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4868,
-          "timeout": 182
+          "pass": 4884,
+          "timeout": 166
         },
         "2.0": {
-          "not-run": 2716,
-          "pass": 2079,
-          "timeout": 97
+          "not-run": 2101,
+          "pass": 2665,
+          "timeout": 126
         },
         "3.0": {
           "not-run": 4761
@@ -7554,7 +7312,7 @@
       "enabled": true,
       "failure_phases": {},
       "fingerprint": "6fb9880473a70c6135f6f732b84c499c35d1093d07df8ca67cb8246263e231ae",
-      "finished_at": "2026-12-28T21:44:42+00:00",
+      "finished_at": "2026-12-29T18:34:21+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wavm-llvm-jit--linux-arm64",
@@ -7566,7 +7324,7 @@
       },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wavm",
-      "started_at": "2026-12-28T21:44:42+00:00",
+      "started_at": "2026-12-29T18:34:21+00:00",
       "status": "setup-error",
       "target": "wavm-llvm-jit",
       "tiers": {
@@ -7778,7 +7536,7 @@
           "id": "wazero",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 3522560,
+          "rss_bytes": 3567616,
           "version": "v1.12.0"
         },
         "phase": "info",
@@ -7790,10 +7548,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 303
+        "call": 297
       },
       "fingerprint": "7bbd7c20bea8ddb277df8441a89ee79dc9492a5cc76b862ea17a407ef703039e",
-      "finished_at": "2026-12-29T00:29:59+00:00",
+      "finished_at": "2026-12-30T05:34:09+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wazero-interpreter--darwin-amd64",
@@ -7806,41 +7564,14 @@
       "runner": "macos-15-intel",
       "runtime": "wazero",
       "runtime_version": "v1.12.0",
-      "started_at": "2026-12-28T22:29:04+00:00",
+      "started_at": "2026-12-30T03:33:03+00:00",
       "status": "budget-exhausted",
       "target": "wazero-interpreter",
       "tiers": {
         "1.0": {
-          "not-run": 1202,
-          "pass": 3545,
-          "timeout": 303
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "10a995c32f03a1834a6e6a01a1eb6182ac0a7eafbc5984b38047973ada369e83",
-      "key": "wazero-interpreter--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "go-module",
-        "upstream": "https://proxy.golang.org/github.com/tetratelabs/wazero/@latest",
-        "version": "v1.12.0"
-      },
-      "runner": "macos-15",
-      "runtime": "wazero",
-      "status": "no-capture",
-      "target": "wazero-interpreter",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
+          "not-run": 1632,
+          "pass": 3121,
+          "timeout": 297
         },
         "2.0": {
           "not-run": 4892
@@ -7863,7 +7594,7 @@
           "id": "wazero",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64233472,
+          "rss_bytes": 5554176,
           "version": "v1.12.0"
         },
         "phase": "info",
@@ -7875,10 +7606,70 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 307
+        "call": 297
+      },
+      "fingerprint": "10a995c32f03a1834a6e6a01a1eb6182ac0a7eafbc5984b38047973ada369e83",
+      "finished_at": "2026-12-30T06:06:39+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "wazero-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
+      "release": {
+        "policy": "go-module",
+        "upstream": "https://proxy.golang.org/github.com/tetratelabs/wazero/@latest",
+        "version": "v1.12.0"
+      },
+      "runner": "macos-15",
+      "runtime": "wazero",
+      "runtime_version": "v1.12.0",
+      "started_at": "2026-12-30T04:05:57+00:00",
+      "status": "budget-exhausted",
+      "target": "wazero-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4809,
+          "timeout": 241
+        },
+        "2.0": {
+          "not-run": 3875,
+          "pass": 961,
+          "timeout": 56
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "wazero",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 64372736,
+          "version": "v1.12.0"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-wazero",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 312
       },
       "fingerprint": "e04ad37629681ac88ffacc4d3581ea2262ebc9de0f55556ff0a8ec65575aa3ce",
-      "finished_at": "2026-12-28T22:58:20+00:00",
+      "finished_at": "2026-12-29T21:14:04+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wazero-interpreter--linux-amd64",
@@ -7891,19 +7682,19 @@
       "runner": "ubuntu-24.04",
       "runtime": "wazero",
       "runtime_version": "v1.12.0",
-      "started_at": "2026-12-28T20:57:46+00:00",
+      "started_at": "2026-12-29T19:13:35+00:00",
       "status": "budget-exhausted",
       "target": "wazero-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4801,
-          "timeout": 249
+          "pass": 4832,
+          "timeout": 218
         },
         "2.0": {
-          "not-run": 3846,
-          "pass": 988,
-          "timeout": 58
+          "not-run": 3198,
+          "pass": 1600,
+          "timeout": 94
         },
         "3.0": {
           "not-run": 4761
@@ -7923,7 +7714,7 @@
           "id": "wazero",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 63197184,
+          "rss_bytes": 63385600,
           "version": "v1.12.0"
         },
         "phase": "info",
@@ -7935,10 +7726,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 311
+        "call": 312
       },
       "fingerprint": "789937a4c96e43d4921ecc828219c7ababbb1ec5245010d9fcad5968e1fa57a8",
-      "finished_at": "2026-12-28T22:58:46+00:00",
+      "finished_at": "2026-12-29T20:29:26+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "wazero-interpreter--linux-arm64",
@@ -7951,7 +7742,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "wazero",
       "runtime_version": "v1.12.0",
-      "started_at": "2026-12-28T20:58:25+00:00",
+      "started_at": "2026-12-29T18:29:03+00:00",
       "status": "budget-exhausted",
       "target": "wazero-interpreter",
       "tiers": {
@@ -7962,8 +7753,8 @@
         },
         "2.0": {
           "not-run": 2361,
-          "pass": 2408,
-          "timeout": 123
+          "pass": 2407,
+          "timeout": 124
         },
         "3.0": {
           "not-run": 4761
@@ -7983,7 +7774,7 @@
           "id": "wazy",
           "kind": "jit",
           "ok": true,
-          "rss_bytes": 4120576,
+          "rss_bytes": 4325376,
           "version": "v0.10.0"
         },
         "phase": "info",
@@ -7994,12 +7785,12 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 29,
+        "call": 28,
         "compile": 4760,
         "instantiate": 99
       },
       "fingerprint": "031f7cc4605063a3c27a487dc2e1bdec15d80d5053a41d96678b6bb84b9450f6",
-      "finished_at": "2026-12-29T02:25:16+00:00",
+      "finished_at": "2026-12-30T00:48:09+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "wazy-compiler--darwin-amd64",
@@ -8012,22 +7803,21 @@
       "runner": "macos-15-intel",
       "runtime": "wazy",
       "runtime_version": "v0.10.0",
-      "started_at": "2026-12-29T01:55:38+00:00",
+      "started_at": "2026-12-30T00:15:43+00:00",
       "status": "reported",
       "target": "wazy-compiler",
       "tiers": {
         "1.0": {
-          "harness-error": 3,
           "not-run": 0,
-          "pass": 5041,
-          "timeout": 6
+          "pass": 5043,
+          "timeout": 7
         },
         "2.0": {
           "harness-error": 1,
           "instantiation-failure": 99,
           "not-run": 0,
-          "pass": 4773,
-          "timeout": 3,
+          "pass": 4772,
+          "timeout": 4,
           "trap": 11,
           "wrong-result": 5
         },
@@ -8067,27 +7857,6 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "compiler",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wazy",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 64159744,
-          "version": "v0.10.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-wazy"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 16,
@@ -8095,9 +7864,6 @@
         "instantiate": 99
       },
       "fingerprint": "f5ddf0623d5e69f5307a0d439d448041052048cd91a405f0016c17e0d3d7cdbb",
-      "finished_at": "2026-12-28T23:09:49+00:00",
-      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
       "key": "wazy-compiler--linux-amd64",
       "platform": "linux/amd64",
       "release": {
@@ -8105,11 +7871,14 @@
         "upstream": "https://proxy.golang.org/github.com/samyfodil/wazy/@latest",
         "version": "v0.10.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04",
       "runtime": "wazy",
       "runtime_version": "v0.10.0",
-      "started_at": "2026-12-28T22:59:39+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wazy-compiler",
       "tiers": {
         "1.0": {
@@ -8133,27 +7902,6 @@
       }
     },
     {
-      "adapter_probe": {
-        "info": {
-          "backend": "compiler",
-          "capabilities": [
-            "compile",
-            "instantiate",
-            "call",
-            "host_call"
-          ],
-          "id": "wazy",
-          "kind": "jit",
-          "ok": true,
-          "rss_bytes": 63127552,
-          "version": "v0.10.0"
-        },
-        "phase": "info",
-        "status": "pass"
-      },
-      "command": [
-        "./bin/wasmfyi-wazy"
-      ],
       "enabled": true,
       "failure_phases": {
         "call": 15,
@@ -8161,9 +7909,6 @@
         "instantiate": 99
       },
       "fingerprint": "28dd6f8ad5c481569c23deb70395a7dd89b07abcb2e27e77dbce6784dbce8109",
-      "finished_at": "2026-12-28T21:41:48+00:00",
-      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
-      "image_version": "20261213.212.1",
       "key": "wazy-compiler--linux-arm64",
       "platform": "linux/arm64",
       "release": {
@@ -8171,11 +7916,14 @@
         "upstream": "https://proxy.golang.org/github.com/samyfodil/wazy/@latest",
         "version": "v0.10.0"
       },
+      "reused_from": {
+        "run_attempt": "1",
+        "run_id": "52362757126"
+      },
       "runner": "ubuntu-24.04-arm",
       "runtime": "wazy",
       "runtime_version": "v0.10.0",
-      "started_at": "2026-12-28T21:33:41+00:00",
-      "status": "reported",
+      "status": "reused",
       "target": "wazy-compiler",
       "tiers": {
         "1.0": {
@@ -8273,7 +8021,7 @@
         "instantiate": 1
       },
       "fingerprint": "a30a8e471b90653caa67bb887b94712b1319dc9c5082136d3a0f699bdf364ee8",
-      "finished_at": "2026-12-28T23:20:35+00:00",
+      "finished_at": "2026-12-29T20:32:38+00:00",
       "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
       "image_version": "20261129.29.1",
       "key": "wizard-fast-int--linux-amd64",
@@ -8287,7 +8035,7 @@
       "runner": "ubuntu-24.04",
       "runtime": "wizard",
       "runtime_version": "f183722f05e8aab37d1c883fb638ee95d146ea49",
-      "started_at": "2026-12-28T21:19:59+00:00",
+      "started_at": "2026-12-29T18:31:59+00:00",
       "status": "budget-exhausted",
       "target": "wizard-fast-int",
       "tiers": {
@@ -8306,8 +8054,8 @@
         },
         "3.0": {
           "instantiation-failure": 1,
-          "not-run": 4133,
-          "pass": 579,
+          "not-run": 4131,
+          "pass": 581,
           "timeout": 11,
           "trap": 19,
           "wrong-result": 18
@@ -8327,7 +8075,7 @@
           "id": "zwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 692224,
+          "rss_bytes": 688128,
           "version": "2.12.2"
         },
         "phase": "info",
@@ -8339,10 +8087,10 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 298
+        "call": 291
       },
       "fingerprint": "50555f23cafe86c22f41a73421a950d9967f57e01d99883d645656f084e0d895",
-      "finished_at": "2026-12-29T01:39:27+00:00",
+      "finished_at": "2026-12-30T01:43:23+00:00",
       "host": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
       "image_version": "20261215.0925.1",
       "key": "zwasm-interpreter--darwin-amd64",
@@ -8355,41 +8103,14 @@
       "runner": "macos-15-intel",
       "runtime": "zwasm",
       "runtime_version": "v2.12.2@f443034",
-      "started_at": "2026-12-28T23:38:23+00:00",
+      "started_at": "2026-12-29T23:42:18+00:00",
       "status": "budget-exhausted",
       "target": "zwasm-interpreter",
       "tiers": {
         "1.0": {
-          "not-run": 1589,
-          "pass": 3163,
-          "timeout": 298
-        },
-        "2.0": {
-          "not-run": 4892
-        },
-        "3.0": {
-          "not-run": 4761
-        }
-      }
-    },
-    {
-      "enabled": true,
-      "failure_phases": {},
-      "fingerprint": "d6b44510ac67fdf5b9b700158cc59f715ee2c77f8dfcbad612952dfc6b679f66",
-      "key": "zwasm-interpreter--darwin-arm64",
-      "platform": "darwin/arm64",
-      "release": {
-        "policy": "release",
-        "upstream": "https://github.com/zwasm/zwasm/releases/tag/v2.12.2",
-        "version": "v2.12.2"
-      },
-      "runner": "macos-15",
-      "runtime": "zwasm",
-      "status": "no-capture",
-      "target": "zwasm-interpreter",
-      "tiers": {
-        "1.0": {
-          "not-run": 5050
+          "not-run": 1947,
+          "pass": 2812,
+          "timeout": 291
         },
         "2.0": {
           "not-run": 4892
@@ -8412,7 +8133,7 @@
           "id": "zwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 64303104,
+          "rss_bytes": 1376256,
           "version": "2.12.2"
         },
         "phase": "info",
@@ -8424,37 +8145,37 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 316,
-        "instantiate": 372
+        "call": 312,
+        "instantiate": 411
       },
-      "fingerprint": "6c2641bbd8ab82da3fa6aa6a6ea842306afce0981872025ebba84c71f30bbfa4",
-      "finished_at": "2026-12-28T23:03:19+00:00",
-      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
-      "image_version": "20261129.29.1",
-      "key": "zwasm-interpreter--linux-amd64",
-      "platform": "linux/amd64",
+      "fingerprint": "d6b44510ac67fdf5b9b700158cc59f715ee2c77f8dfcbad612952dfc6b679f66",
+      "finished_at": "2026-12-29T23:24:06+00:00",
+      "host": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "image_version": "20261215.0602.1",
+      "key": "zwasm-interpreter--darwin-arm64",
+      "platform": "darwin/arm64",
       "release": {
         "policy": "release",
         "upstream": "https://github.com/zwasm/zwasm/releases/tag/v2.12.2",
         "version": "v2.12.2"
       },
-      "runner": "ubuntu-24.04",
+      "runner": "macos-15",
       "runtime": "zwasm",
       "runtime_version": "v2.12.2@f443034",
-      "started_at": "2026-12-28T21:02:53+00:00",
+      "started_at": "2026-12-29T21:23:36+00:00",
       "status": "budget-exhausted",
       "target": "zwasm-interpreter",
       "tiers": {
         "1.0": {
           "not-run": 0,
-          "pass": 4788,
-          "timeout": 262
+          "pass": 4795,
+          "timeout": 255
         },
         "2.0": {
-          "instantiation-failure": 372,
-          "not-run": 3773,
-          "pass": 693,
-          "timeout": 53,
+          "instantiation-failure": 411,
+          "not-run": 3515,
+          "pass": 909,
+          "timeout": 56,
           "trap": 1
         },
         "3.0": {
@@ -8475,7 +8196,7 @@
           "id": "zwasm",
           "kind": "interpreter",
           "ok": true,
-          "rss_bytes": 63229952,
+          "rss_bytes": 64172032,
           "version": "2.12.2"
         },
         "phase": "info",
@@ -8487,11 +8208,74 @@
       ],
       "enabled": true,
       "failure_phases": {
-        "call": 321,
-        "instantiate": 1089
+        "call": 324,
+        "instantiate": 441
+      },
+      "fingerprint": "6c2641bbd8ab82da3fa6aa6a6ea842306afce0981872025ebba84c71f30bbfa4",
+      "finished_at": "2026-12-29T20:32:24+00:00",
+      "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "image_version": "20261129.29.1",
+      "key": "zwasm-interpreter--linux-amd64",
+      "platform": "linux/amd64",
+      "release": {
+        "policy": "release",
+        "upstream": "https://github.com/zwasm/zwasm/releases/tag/v2.12.2",
+        "version": "v2.12.2"
+      },
+      "runner": "ubuntu-24.04",
+      "runtime": "zwasm",
+      "runtime_version": "v2.12.2@f443034",
+      "started_at": "2026-12-29T18:32:04+00:00",
+      "status": "budget-exhausted",
+      "target": "zwasm-interpreter",
+      "tiers": {
+        "1.0": {
+          "not-run": 0,
+          "pass": 4811,
+          "timeout": 239
+        },
+        "2.0": {
+          "instantiation-failure": 441,
+          "not-run": 3293,
+          "pass": 1073,
+          "timeout": 84,
+          "trap": 1
+        },
+        "3.0": {
+          "not-run": 4761
+        }
+      }
+    },
+    {
+      "adapter_probe": {
+        "info": {
+          "backend": "interpreter",
+          "capabilities": [
+            "compile",
+            "instantiate",
+            "call",
+            "host_call"
+          ],
+          "id": "zwasm",
+          "kind": "interpreter",
+          "ok": true,
+          "rss_bytes": 63381504,
+          "version": "2.12.2"
+        },
+        "phase": "info",
+        "status": "pass"
+      },
+      "command": [
+        "./bin/wasmfyi-zwasm",
+        "--backend=interpreter"
+      ],
+      "enabled": true,
+      "failure_phases": {
+        "call": 320,
+        "instantiate": 1059
       },
       "fingerprint": "02f47248ce9d2e87c9323fabe26112b101691ad932ff19660d0e0aea09dadd1c",
-      "finished_at": "2026-12-29T00:51:11+00:00",
+      "finished_at": "2026-12-29T20:36:00+00:00",
       "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
       "image_version": "20261213.212.1",
       "key": "zwasm-interpreter--linux-arm64",
@@ -8504,7 +8288,7 @@
       "runner": "ubuntu-24.04-arm",
       "runtime": "zwasm",
       "runtime_version": "v2.12.2@f443034",
-      "started_at": "2026-12-28T22:50:51+00:00",
+      "started_at": "2026-12-29T18:35:38+00:00",
       "status": "budget-exhausted",
       "target": "zwasm-interpreter",
       "tiers": {
@@ -8514,10 +8298,10 @@
           "timeout": 191
         },
         "2.0": {
-          "instantiation-failure": 1089,
-          "not-run": 1525,
-          "pass": 2148,
-          "timeout": 129,
+          "instantiation-failure": 1059,
+          "not-run": 1561,
+          "pass": 2143,
+          "timeout": 128,
           "trap": 1
         },
         "3.0": {
@@ -8729,21 +8513,22 @@
     }
   ],
   "run_attempt": "1",
-  "run_id": "52362757126",
+  "run_id": "52563586307",
   "schema": 1,
   "scope": "full",
   "selected_count": 14703,
   "selection_sha256": "5ff35b49a5c95d9a984e8f28839d89dac5c877dc7d44a29362838a0214243039",
-  "source_revision": "621939b001a905c78ddd60a2255547c1a47f800e",
+  "source_revision": "c277bb7cd1cb7d5e701d03c8526ef168b5944369",
   "status_counts": {
-    "backend-unavailable": 2,
-    "budget-exhausted": 53,
-    "no-capture": 19,
-    "reported": 37,
-    "reused": 49,
+    "backend-unavailable": 4,
+    "budget-exhausted": 56,
+    "build-error": 1,
+    "no-capture": 10,
+    "reported": 20,
+    "reused": 69,
     "setup-error": 3,
     "timeout": 1
   },
   "suite": "glorp",
-  "tracker_revision": "43a02c6e88d3b204d4108cbddedd05f18a360812"
+  "tracker_revision": "fb2c7c6606169eeca5ee87c6eb50bd628cbba984"
 }
