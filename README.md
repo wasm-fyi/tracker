@@ -21,37 +21,37 @@ runtimes, compilers, and interpreters on native Linux and macOS runners.
 
 ## Latest results
 
-**2026-12-30 14:16 UTC** · 100 feature probes · 4 platforms
+**2027-01-01 01:30 UTC** · 100 feature probes · 4 platforms
 
-[Actions run and logs](https://github.com/wasm-fyi/tracker/actions/runs/52745186839) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/55d55740c54c4e5ee3a9373bfc1802bff9b56074/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/55d55740c54c4e5ee3a9373bfc1802bff9b56074/latest.sigstore.json) · [Registry `c277bb7c`](https://github.com/wasm-fyi/wasm.fyi/tree/c277bb7cd1cb7d5e701d03c8526ef168b5944369)
+[Actions run and logs](https://github.com/wasm-fyi/tracker/actions/runs/52964549250) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/7fe17e1369e4f3f1828331eef49b1c75c77c1a65/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/7fe17e1369e4f3f1828331eef49b1c75c77c1a65/latest.sigstore.json) · [Registry `468b973e`](https://github.com/wasm-fyi/wasm.fyi/tree/468b973e4329323b8759fd703065bafaf3abc61c)
 
 | Runtime | Reports / targets | Passed | Rejected | Failed | Probe errors | No report |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Total** | 135 / 176 | 8,724 | 4,571 | 177 | 28 | 3 setup errors, 4 probe harness errors, 2 timeouts, 12 registry-disabled, 20 no capture |
-| chasm | 3 / 4 | 183 | 117 | 0 | 0 | 1 no capture |
+| **Total** | 151 / 176 | 9,807 | 5,088 | 173 | 32 | 3 setup errors, 4 probe harness errors, 12 registry-disabled, 6 no capture |
+| chasm | 4 / 4 | 244 | 156 | 0 | 0 | — |
 | cleverwasm | 6 / 6 | 600 | 0 | 0 | 0 | — |
 | endive | 0 / 8 | 0 | 0 | 0 | 0 | 8 registry-disabled |
 | graalwasm | 0 / 4 | 0 | 0 | 0 | 0 | 4 registry-disabled |
-| jsc | 11 / 12 | 887 | 213 | 0 | 0 | 1 no capture |
-| libwasm | 7 / 8 | 630 | 70 | 0 | 0 | 1 no capture |
-| spidermonkey | 10 / 12 | 930 | 70 | 0 | 0 | 2 no capture |
-| submilli | 3 / 4 | 192 | 108 | 0 | 0 | 1 no capture |
-| v8 | 11 / 12 | 990 | 110 | 0 | 0 | 1 no capture |
-| w2c2 | 8 / 8 | 208 | 560 | 32 | 0 | — |
-| wago | 7 / 8 | 535 | 130 | 7 | 28 | 1 no capture |
-| wamr | 7 / 12 | 175 | 525 | 0 | 0 | 4 probe harness errors, 1 no capture |
+| jsc | 12 / 12 | 980 | 220 | 0 | 0 | — |
+| libwasm | 8 / 8 | 720 | 80 | 0 | 0 | — |
+| spidermonkey | 11 / 12 | 1,023 | 77 | 0 | 0 | 1 no capture |
+| submilli | 4 / 4 | 256 | 144 | 0 | 0 | — |
+| v8 | 12 / 12 | 1,080 | 120 | 0 | 0 | — |
+| w2c2 | 7 / 8 | 182 | 490 | 28 | 0 | 1 no capture |
+| wago | 8 / 8 | 660 | 104 | 4 | 32 | — |
+| wamr | 8 / 12 | 200 | 600 | 0 | 0 | 4 probe harness errors |
 | wasm2c | 11 / 12 | 451 | 539 | 110 | 0 | 1 no capture |
 | wasm2go | 4 / 4 | 156 | 244 | 0 | 0 | — |
 | wasm3 | 4 / 4 | 188 | 208 | 4 | 0 | — |
 | wasmedge | 6 / 8 | 513 | 84 | 3 | 0 | 2 setup errors |
-| wasmer | 7 / 12 | 404 | 296 | 0 | 0 | 5 no capture |
+| wasmer | 9 / 12 | 510 | 390 | 0 | 0 | 3 no capture |
 | wasmi | 4 / 4 | 168 | 232 | 0 | 0 | — |
-| wasmtime | 6 / 8 | 405 | 195 | 0 | 0 | 2 timeouts |
-| wavm | 2 / 4 | 72 | 128 | 0 | 0 | 1 setup errors, 1 no capture |
-| wazero | 6 / 8 | 216 | 384 | 0 | 0 | 2 no capture |
-| wazy | 3 / 4 | 108 | 192 | 0 | 0 | 1 no capture |
+| wasmtime | 8 / 8 | 540 | 260 | 0 | 0 | — |
+| wavm | 3 / 4 | 108 | 192 | 0 | 0 | 1 setup errors |
+| wazero | 8 / 8 | 288 | 512 | 0 | 0 | — |
+| wazy | 4 / 4 | 144 | 256 | 0 | 0 | — |
 | wizard | 2 / 2 | 162 | 28 | 10 | 0 | — |
-| zwasm | 7 / 8 | 551 | 138 | 11 | 0 | 1 no capture |
+| zwasm | 8 / 8 | 634 | 152 | 14 | 0 | — |
 
 Reports and targets count backend–platform combinations. Passed, rejected, failed, and probe errors count individual probes. No report counts targets without per-probe outcomes.
 
