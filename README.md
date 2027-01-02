@@ -57,39 +57,39 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 
 ## Glorp correctness
 
-**2027-01-01 18:20 UTC** · 14,703 workloads per target · 164 backend–platform targets · 73 reused
+**2027-01-02 10:52 UTC** · 14,703 workloads per target · 164 backend–platform targets · 90 reused
 
-[Corpus `5b8686ea`](https://github.com/wasm-fyi/glorp/tree/5b8686eafff36f2ffc566190783b4935504f4d08) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/52998098391) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/7d6e00f7913f3dffdee8da02a087850f692f25a4/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/7d6e00f7913f3dffdee8da02a087850f692f25a4/latest.sigstore.json)
+[Corpus `5b8686ea`](https://github.com/wasm-fyi/glorp/tree/5b8686eafff36f2ffc566190783b4935504f4d08) · [Run and per-workload records](https://github.com/wasm-fyi/tracker/actions/runs/53166716723) · [Snapshot](https://github.com/wasm-fyi/tracker/blob/736f41b1369dc5141546cec786dc4f010ed45957/latest.json) · [Attestation](https://github.com/wasm-fyi/tracker/blob/736f41b1369dc5141546cec786dc4f010ed45957/latest.sigstore.json)
 
 | Backend | Platform | Wasm 1.0 passed | Wasm 2.0 passed | Wasm 3.0 passed | Unsupported | Compile / validation | Instantiate | Wrong checksum | Traps | Crashes / exits | Timeouts | Other errors | Not run |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| chasm-interpreter | darwin/amd64 | 4,688 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 252 | 0 | 9,763 (budget exhausted) |
-| chasm-interpreter | darwin/arm64 | 4,911 / 5,050 | 2,656 / 4,892 | 56 / 4,761 | 2,255 | 0 | 0 | 0 | 0 | 0 | 221 | 0 | 4,604 (budget exhausted) |
-| chasm-interpreter | linux/amd64 | 4,940 / 5,050 | 2,667 / 4,892 | 188 / 4,761 | 2,367 | 0 | 0 | 1 | 0 | 0 | 181 | 0 | 4,359 (budget exhausted) |
+| chasm-interpreter | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| chasm-interpreter | darwin/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| chasm-interpreter | linux/amd64 | 4,916 / 5,050 | 1,834 / 4,892 | 0 / 4,761 | 595 | 0 | 0 | 1 | 0 | 0 | 199 | 0 | 7,158 (budget exhausted) |
 | chasm-interpreter | linux/arm64 | 4,978 / 5,050 | 2,692 / 4,892 | 2,233 / 4,761 | 4,635 | 0 | 0 | 1 | 0 | 0 | 160 | 4 | 0 |
 | cleverwasm-jit | darwin/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,495 / 4,761 | 0 | 14 | 0 | 102 | 117 | 0 | 33 | 0 | 0 |
 | cleverwasm-jit | linux/amd64 | 5,045 / 5,050 | 4,890 / 4,892 | 4,497 / 4,761 | 0 | 14 | 0 | 111 | 119 | 1 | 26 | 0 | 0 |
 | cleverwasm-jit | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,509 / 4,761 | 0 | 14 | 0 | 104 | 117 | 0 | 17 | 0 | 0 |
-| cleverwasm-interpreter | darwin/arm64 | 4,841 / 5,050 | 1,953 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 317 | 0 | 7,592 (budget exhausted) |
-| cleverwasm-interpreter | linux/amd64 | 4,881 / 5,050 | 2,937 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 288 | 0 | 6,597 (budget exhausted) |
-| cleverwasm-interpreter | linux/arm64 | 4,919 / 5,050 | 4,788 / 4,892 | 531 / 4,761 | 0 | 3 | 0 | 18 | 17 | 0 | 243 | 0 | 4,184 (budget exhausted) |
+| cleverwasm-interpreter | darwin/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| cleverwasm-interpreter | linux/amd64 | 4,831 / 5,050 | 1,454 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 310 | 0 | 8,108 (budget exhausted) |
+| cleverwasm-interpreter | linux/arm64 | 4,919 / 5,050 | 4,788 / 4,892 | 525 / 4,761 | 0 | 3 | 0 | 18 | 17 | 0 | 243 | 0 | 4,190 (budget exhausted) |
 | jsc-default | darwin/amd64 | 5,048 / 5,050 | 4,891 / 4,892 | 4,561 / 4,761 | 0 | 36 | 0 | 105 | 0 | 0 | 62 | 0 | 0 |
 | jsc-default | darwin/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,666 / 4,761 | 0 | 36 | 0 | 0 | 0 | 0 | 59 | 0 | 0 |
 | jsc-default | linux/amd64 | 5,050 / 5,050 | 4,892 / 4,892 | 2,424 / 4,761 | 2,153 | 183 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | jsc-default | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 2,425 / 4,761 | 2,153 | 183 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| jsc-ipint | darwin/amd64 | 4,826 / 5,050 | 1,320 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 308 | 0 | 8,249 (budget exhausted) |
-| jsc-ipint | darwin/arm64 | 4,920 / 5,050 | 4,767 / 4,892 | 813 / 4,761 | 0 | 4 | 0 | 0 | 0 | 0 | 276 | 0 | 3,923 (budget exhausted) |
+| jsc-ipint | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| jsc-ipint | darwin/arm64 | 4,926 / 5,050 | 4,788 / 4,892 | 1,827 / 4,761 | 0 | 8 | 0 | 0 | 0 | 0 | 278 | 0 | 2,876 (budget exhausted) |
 | jsc-ipint | linux/amd64 | 4,939 / 5,050 | 2,651 / 4,892 | 2,128 / 4,761 | 1,976 | 2,728 | 0 | 0 | 0 | 0 | 281 | 0 | 0 |
 | jsc-ipint | linux/arm64 | 4,945 / 5,050 | 2,658 / 4,892 | 2,129 / 4,761 | 1,976 | 2,728 | 0 | 0 | 0 | 0 | 267 | 0 | 0 |
 | jsc-omg | darwin/amd64 | 5,048 / 5,050 | 4,891 / 4,892 | 4,562 / 4,761 | 0 | 36 | 0 | 105 | 0 | 0 | 61 | 0 | 0 |
 | jsc-omg | darwin/arm64 | 5,050 / 5,050 | 4,891 / 4,892 | 4,667 / 4,761 | 0 | 36 | 0 | 1 | 0 | 0 | 58 | 0 | 0 |
 | jsc-omg | linux/amd64 | 5,050 / 5,050 | 4,891 / 4,892 | 2,424 / 4,761 | 2,153 | 183 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | jsc-omg | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 2,424 / 4,761 | 2,153 | 183 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| libwasm-interpreter | darwin/amd64 | 4,812 / 5,050 | 928 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 289 | 0 | 8,674 (budget exhausted) |
-| libwasm-interpreter | darwin/arm64 | 4,944 / 5,050 | 4,811 / 4,892 | 2,653 / 4,761 | 0 | 0 | 0 | 18 | 0 | 0 | 255 | 0 | 2,022 (budget exhausted) |
-| libwasm-interpreter | linux/amd64 | 4,963 / 5,050 | 4,817 / 4,892 | 3,443 / 4,761 | 0 | 0 | 0 | 47 | 0 | 0 | 224 | 0 | 1,209 (budget exhausted) |
+| libwasm-interpreter | darwin/amd64 | 4,829 / 5,050 | 1,518 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 300 | 0 | 8,056 (budget exhausted) |
+| libwasm-interpreter | darwin/arm64 | 4,941 / 5,050 | 4,804 / 4,892 | 2,098 / 4,761 | 0 | 0 | 0 | 18 | 0 | 0 | 248 | 0 | 2,594 (budget exhausted) |
+| libwasm-interpreter | linux/amd64 | 4,965 / 5,050 | 4,819 / 4,892 | 4,221 / 4,761 | 0 | 0 | 0 | 97 | 0 | 0 | 219 | 0 | 382 (budget exhausted) |
 | libwasm-interpreter | linux/arm64 | 5,006 / 5,050 | 4,856 / 4,892 | 4,617 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 119 | 0 | 0 |
-| libwasm-jit | darwin/amd64 | 5,041 / 5,050 | 4,890 / 4,892 | 4,649 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 17 | 1 | 0 |
+| libwasm-jit | darwin/amd64 | 5,047 / 5,050 | 4,891 / 4,892 | 4,650 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 10 | 0 | 0 |
 | libwasm-jit | darwin/arm64 | 5,049 / 5,050 | 4,891 / 4,892 | 4,653 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 5 | 0 | 0 |
 | libwasm-jit | linux/amd64 | 5,049 / 5,050 | 4,892 / 4,892 | 4,653 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 4 | 0 | 0 |
 | libwasm-jit | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,653 / 4,761 | 0 | 0 | 0 | 105 | 0 | 0 | 3 | 0 | 0 |
@@ -105,9 +105,9 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 | spidermonkey-ion | darwin/arm64 | 5,050 / 5,050 | 4,891 / 4,892 | 4,758 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | spidermonkey-ion | linux/amd64 | 5,049 / 5,050 | 4,891 / 4,892 | 4,757 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | spidermonkey-ion | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,758 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| submilli-interpreter | darwin/amd64 | 4,826 / 5,050 | 1,320 / 4,892 | 0 / 4,761 | 236 | 256 | 0 | 0 | 0 | 0 | 313 | 0 | 7,752 (budget exhausted) |
-| submilli-interpreter | darwin/arm64 | 4,934 / 5,050 | 2,645 / 4,892 | 2,014 / 4,761 | 1,422 | 1,092 | 0 | 0 | 0 | 0 | 300 | 1 | 2,295 (budget exhausted) |
-| submilli-interpreter | linux/amd64 | 4,939 / 5,050 | 2,657 / 4,892 | 2,461 / 4,761 | 1,517 | 1,156 | 0 | 0 | 0 | 0 | 282 | 1 | 1,690 (budget exhausted) |
+| submilli-interpreter | darwin/amd64 | 4,800 / 5,050 | 694 / 4,892 | 0 / 4,761 | 200 | 171 | 0 | 0 | 0 | 0 | 299 | 0 | 8,539 (budget exhausted) |
+| submilli-interpreter | darwin/arm64 | 4,924 / 5,050 | 2,643 / 4,892 | 1,857 / 4,761 | 1,412 | 1,080 | 0 | 0 | 0 | 0 | 301 | 1 | 2,485 (budget exhausted) |
+| submilli-interpreter | linux/amd64 | 4,939 / 5,050 | 2,657 / 4,892 | 2,468 / 4,761 | 1,523 | 1,159 | 0 | 0 | 0 | 0 | 282 | 1 | 1,674 (budget exhausted) |
 | submilli-interpreter | linux/arm64 | 4,963 / 5,050 | 2,670 / 4,892 | 3,450 / 4,761 | 2,009 | 1,365 | 0 | 0 | 0 | 0 | 245 | 1 | 0 |
 | v8-default | darwin/amd64 | 5,048 / 5,050 | 4,890 / 4,892 | 4,759 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | v8-default | darwin/arm64 | 5,050 / 5,050 | 4,891 / 4,892 | 4,760 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -121,14 +121,14 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 | v8-turbofan | darwin/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,760 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | v8-turbofan | linux/amd64 | 5,050 / 5,050 | 4,891 / 4,892 | 4,759 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | v8-turbofan | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 4,761 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| w2c2-cc | darwin/amd64 | 4,714 / 5,050 | 638 / 4,892 | 0 / 4,761 | 0 | 365 | 0 | 0 | 0 | 0 | 410 | 0 | 8,576 (budget exhausted) |
-| w2c2-cc | darwin/arm64 | 4,722 / 5,050 | 858 / 4,892 | 0 / 4,761 | 0 | 408 | 0 | 0 | 0 | 0 | 423 | 0 | 8,292 (budget exhausted) |
-| w2c2-cc | linux/amd64 | 4,719 / 5,050 | 1,164 / 4,892 | 0 / 4,761 | 0 | 467 | 0 | 0 | 0 | 0 | 455 | 0 | 7,898 (budget exhausted) |
-| w2c2-cc | linux/arm64 | 4,716 / 5,050 | 1,757 / 4,892 | 0 / 4,761 | 0 | 602 | 0 | 2 | 0 | 0 | 496 | 1 | 7,129 (budget exhausted) |
-| w2c2-gcc | darwin/amd64 | 4,699 / 5,050 | 228 / 4,892 | 0 / 4,761 | 0 | 268 | 0 | 0 | 0 | 0 | 385 | 0 | 9,123 (budget exhausted) |
-| w2c2-gcc | darwin/arm64 | 4,715 / 5,050 | 654 / 4,892 | 0 / 4,761 | 0 | 369 | 0 | 0 | 0 | 0 | 411 | 0 | 8,554 (budget exhausted) |
-| w2c2-gcc | linux/amd64 | 4,719 / 5,050 | 1,806 / 4,892 | 0 / 4,761 | 0 | 612 | 0 | 0 | 0 | 0 | 499 | 0 | 7,067 (budget exhausted) |
-| w2c2-gcc | linux/arm64 | 4,716 / 5,050 | 1,748 / 4,892 | 0 / 4,761 | 0 | 596 | 0 | 2 | 0 | 0 | 494 | 1 | 7,146 (budget exhausted) |
+| w2c2-cc | darwin/amd64 | 4,710 / 5,050 | 511 / 4,892 | 0 / 4,761 | 0 | 338 | 0 | 0 | 0 | 0 | 403 | 0 | 8,741 (budget exhausted) |
+| w2c2-cc | darwin/arm64 | 4,715 / 5,050 | 731 / 4,892 | 0 / 4,761 | 0 | 385 | 0 | 0 | 0 | 0 | 420 | 0 | 8,452 (budget exhausted) |
+| w2c2-cc | linux/amd64 | 4,719 / 5,050 | 1,788 / 4,892 | 0 / 4,761 | 0 | 610 | 0 | 0 | 0 | 0 | 498 | 0 | 7,088 (budget exhausted) |
+| w2c2-cc | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| w2c2-gcc | darwin/amd64 | 4,708 / 5,050 | 410 / 4,892 | 0 / 4,761 | 0 | 312 | 0 | 0 | 0 | 0 | 394 | 0 | 8,879 (budget exhausted) |
+| w2c2-gcc | darwin/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| w2c2-gcc | linux/amd64 | 4,719 / 5,050 | 1,763 / 4,892 | 0 / 4,761 | 0 | 605 | 0 | 0 | 0 | 0 | 496 | 0 | 7,120 (budget exhausted) |
+| w2c2-gcc | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wago-go | darwin/amd64 | 5,046 / 5,050 | 4,891 / 4,892 | 161 / 4,761 | 3,255 | 1,345 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | wago-go | darwin/arm64 | 5,050 / 5,050 | 4,890 / 4,892 | 3,925 / 4,761 | 835 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
 | wago-go | linux/amd64 | 5,050 / 5,050 | 4,892 / 4,892 | 3,870 / 4,761 | 835 | 0 | 0 | 0 | 17 | 0 | 2 | 37 | 0 |
@@ -141,50 +141,50 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 | wamr-interpreter | darwin/arm64 | 4,954 / 5,050 | 2,666 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 2 | 7 | 0 | 159 | 0 | 0 |
 | wamr-interpreter | linux/amd64 | 4,981 / 5,050 | 2,683 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 2 | 7 | 0 | 115 | 0 | 0 |
 | wamr-interpreter | linux/arm64 | 5,002 / 5,050 | 2,699 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 2 | 7 | 0 | 78 | 0 | 0 |
-| wamr-aot | darwin/amd64 | 3,589 / 5,050 | 1,421 / 4,892 | 0 / 4,761 | 0 | 2,305 | 0 | 0 | 0 | 0 | 510 | 0 | 6,878 (budget exhausted) |
+| wamr-aot | darwin/amd64 | 3,589 / 5,050 | 1,442 / 4,892 | 0 / 4,761 | 0 | 2,357 | 0 | 0 | 0 | 0 | 526 | 0 | 6,789 (budget exhausted) |
 | wamr-aot | darwin/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (backend unavailable) |
-| wamr-aot | linux/amd64 | 4,718 / 5,050 | 1,994 / 4,892 | 0 / 4,761 | 0 | 814 | 0 | 0 | 0 | 0 | 541 | 0 | 6,636 (budget exhausted) |
+| wamr-aot | linux/amd64 | 4,749 / 5,050 | 2,111 / 4,892 | 0 / 4,761 | 0 | 1,139 | 0 | 0 | 0 | 0 | 489 | 0 | 6,215 (budget exhausted) |
 | wamr-aot | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (backend unavailable) |
-| wamr-fast-jit | darwin/amd64 | 4,847 / 5,050 | 2,560 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 0 | 33 | 0 | 22 | 326 | 0 |
+| wamr-fast-jit | darwin/amd64 | 4,854 / 5,050 | 2,558 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 0 | 33 | 0 | 17 | 326 | 0 |
 | wamr-fast-jit | darwin/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (backend unavailable) |
 | wamr-fast-jit | linux/amd64 | 4,866 / 5,050 | 2,562 / 4,892 | 0 / 4,761 | 625 | 6,290 | 0 | 0 | 33 | 0 | 1 | 326 | 0 |
 | wamr-fast-jit | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (backend unavailable) |
-| wasm2c-cc | darwin/amd64 | 4,705 / 5,050 | 67 / 4,892 | 0 / 4,761 | 0 | 199 | 0 | 0 | 0 | 0 | 362 | 0 | 9,370 (budget exhausted) |
-| wasm2c-cc | darwin/arm64 | 4,715 / 5,050 | 710 / 4,892 | 0 / 4,761 | 0 | 433 | 0 | 0 | 0 | 0 | 422 | 0 | 8,423 (budget exhausted) |
-| wasm2c-cc | linux/amd64 | 4,719 / 5,050 | 960 / 4,892 | 0 / 4,761 | 0 | 495 | 0 | 0 | 0 | 0 | 441 | 0 | 8,088 (budget exhausted) |
-| wasm2c-cc | linux/arm64 | 4,719 / 5,050 | 1,803 / 4,892 | 0 / 4,761 | 0 | 850 | 0 | 0 | 0 | 0 | 520 | 0 | 6,811 (budget exhausted) |
-| wasm2c-clang | darwin/amd64 | 4,713 / 5,050 | 287 / 4,892 | 0 / 4,761 | 0 | 299 | 0 | 0 | 0 | 0 | 380 | 0 | 9,024 (budget exhausted) |
-| wasm2c-clang | darwin/arm64 | 4,715 / 5,050 | 491 / 4,892 | 0 / 4,761 | 0 | 367 | 0 | 0 | 0 | 0 | 400 | 0 | 8,730 (budget exhausted) |
-| wasm2c-clang | linux/amd64 | 4,726 / 5,050 | 1,150 / 4,892 | 0 / 4,761 | 0 | 546 | 0 | 0 | 0 | 0 | 454 | 0 | 7,827 (budget exhausted) |
-| wasm2c-clang | linux/arm64 | 4,722 / 5,050 | 1,076 / 4,892 | 0 / 4,761 | 0 | 524 | 0 | 0 | 0 | 0 | 451 | 0 | 7,930 (budget exhausted) |
-| wasm2c-gcc | darwin/amd64 | 4,713 / 5,050 | 298 / 4,892 | 0 / 4,761 | 0 | 303 | 0 | 0 | 0 | 0 | 380 | 0 | 9,009 (budget exhausted) |
-| wasm2c-gcc | darwin/arm64 | 4,715 / 5,050 | 526 / 4,892 | 0 / 4,761 | 0 | 381 | 0 | 0 | 0 | 0 | 401 | 0 | 8,680 (budget exhausted) |
-| wasm2c-gcc | linux/amd64 | 4,719 / 5,050 | 1,506 / 4,892 | 0 / 4,761 | 0 | 654 | 0 | 0 | 0 | 0 | 483 | 0 | 7,341 (budget exhausted) |
-| wasm2c-gcc | linux/arm64 | 4,719 / 5,050 | 1,805 / 4,892 | 0 / 4,761 | 0 | 851 | 0 | 0 | 0 | 0 | 521 | 0 | 6,807 (budget exhausted) |
-| wasm2go-go | darwin/amd64 | 4,719 / 5,050 | 1,002 / 4,892 | 0 / 4,761 | 436 | 0 | 0 | 0 | 0 | 0 | 439 | 0 | 8,107 (budget exhausted) |
-| wasm2go-go | darwin/arm64 | 4,720 / 5,050 | 1,903 / 4,892 | 0 / 4,761 | 692 | 0 | 0 | 0 | 0 | 0 | 506 | 0 | 6,882 (budget exhausted) |
-| wasm2go-go | linux/amd64 | 4,720 / 5,050 | 1,545 / 4,892 | 0 / 4,761 | 547 | 0 | 0 | 0 | 0 | 0 | 477 | 0 | 7,414 (budget exhausted) |
-| wasm2go-go | linux/arm64 | 4,735 / 5,050 | 1,976 / 4,892 | 0 / 4,761 | 746 | 0 | 0 | 0 | 0 | 0 | 497 | 0 | 6,749 (budget exhausted) |
+| wasm2c-cc | darwin/amd64 | 4,712 / 5,050 | 387 / 4,892 | 0 / 4,761 | 0 | 333 | 0 | 0 | 0 | 0 | 390 | 0 | 8,881 (budget exhausted) |
+| wasm2c-cc | darwin/arm64 | 4,715 / 5,050 | 643 / 4,892 | 0 / 4,761 | 0 | 409 | 0 | 0 | 0 | 0 | 413 | 0 | 8,523 (budget exhausted) |
+| wasm2c-cc | linux/amd64 | 4,719 / 5,050 | 1,229 / 4,892 | 0 / 4,761 | 0 | 571 | 0 | 0 | 0 | 0 | 463 | 0 | 7,721 (budget exhausted) |
+| wasm2c-cc | linux/arm64 | 4,716 / 5,050 | 1,337 / 4,892 | 0 / 4,761 | 0 | 604 | 0 | 2 | 0 | 0 | 473 | 0 | 7,571 (budget exhausted) |
+| wasm2c-clang | darwin/amd64 | 4,702 / 5,050 | 52 / 4,892 | 0 / 4,761 | 0 | 141 | 0 | 0 | 0 | 0 | 359 | 0 | 9,449 (budget exhausted) |
+| wasm2c-clang | darwin/arm64 | 4,718 / 5,050 | 592 / 4,892 | 0 / 4,761 | 0 | 398 | 0 | 0 | 0 | 0 | 406 | 0 | 8,589 (budget exhausted) |
+| wasm2c-clang | linux/amd64 | 4,715 / 5,050 | 690 / 4,892 | 0 / 4,761 | 0 | 423 | 0 | 0 | 0 | 0 | 419 | 0 | 8,456 (budget exhausted) |
+| wasm2c-clang | linux/arm64 | 4,719 / 5,050 | 1,034 / 4,892 | 0 / 4,761 | 0 | 510 | 0 | 0 | 0 | 0 | 449 | 0 | 7,991 (budget exhausted) |
+| wasm2c-gcc | darwin/amd64 | 4,717 / 5,050 | 517 / 4,892 | 0 / 4,761 | 0 | 376 | 0 | 0 | 0 | 0 | 398 | 0 | 8,695 (budget exhausted) |
+| wasm2c-gcc | darwin/arm64 | 4,721 / 5,050 | 643 / 4,892 | 0 / 4,761 | 0 | 409 | 0 | 0 | 0 | 0 | 407 | 0 | 8,523 (budget exhausted) |
+| wasm2c-gcc | linux/amd64 | 4,719 / 5,050 | 1,234 / 4,892 | 0 / 4,761 | 0 | 574 | 0 | 0 | 0 | 0 | 465 | 0 | 7,711 (budget exhausted) |
+| wasm2c-gcc | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| wasm2go-go | darwin/amd64 | 4,719 / 5,050 | 1,267 / 4,892 | 0 / 4,761 | 488 | 0 | 0 | 0 | 0 | 0 | 461 | 0 | 7,768 (budget exhausted) |
+| wasm2go-go | darwin/arm64 | 4,719 / 5,050 | 1,876 / 4,892 | 0 / 4,761 | 631 | 0 | 0 | 0 | 0 | 0 | 503 | 0 | 6,974 (budget exhausted) |
+| wasm2go-go | linux/amd64 | 4,727 / 5,050 | 1,764 / 4,892 | 0 / 4,761 | 605 | 0 | 0 | 0 | 0 | 0 | 487 | 0 | 7,120 (budget exhausted) |
+| wasm2go-go | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wasm3-interpreter | darwin/amd64 | 4,938 / 5,050 | 2,783 / 4,892 | 1,664 / 4,761 | 0 | 2,040 | 0 | 3 | 0 | 0 | 287 | 2,988 | 0 |
 | wasm3-interpreter | darwin/arm64 | 4,996 / 5,050 | 2,828 / 4,892 | 1,708 / 4,761 | 0 | 2,040 | 0 | 3 | 0 | 0 | 140 | 2,988 | 0 |
 | wasm3-interpreter | linux/amd64 | 5,009 / 5,050 | 2,844 / 4,892 | 1,711 / 4,761 | 0 | 2,040 | 0 | 3 | 6 | 0 | 102 | 2,988 | 0 |
 | wasm3-interpreter | linux/arm64 | 5,023 / 5,050 | 2,856 / 4,892 | 1,722 / 4,761 | 0 | 2,040 | 0 | 3 | 6 | 0 | 65 | 2,988 | 0 |
 | wasmedge-interpreter | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (setup error) |
-| wasmedge-interpreter | darwin/arm64 | 4,839 / 5,050 | 1,916 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 317 | 0 | 7,631 (budget exhausted) |
-| wasmedge-interpreter | linux/amd64 | 4,848 / 5,050 | 2,258 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 311 | 0 | 7,286 (budget exhausted) |
-| wasmedge-interpreter | linux/arm64 | 4,895 / 5,050 | 4,313 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 278 | 0 | 5,217 (budget exhausted) |
+| wasmedge-interpreter | darwin/arm64 | 4,828 / 5,050 | 1,471 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 315 | 0 | 8,089 (budget exhausted) |
+| wasmedge-interpreter | linux/amd64 | 4,891 / 5,050 | 4,074 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 289 | 0 | 5,449 (budget exhausted) |
+| wasmedge-interpreter | linux/arm64 | 4,896 / 5,050 | 4,332 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 274 | 0 | 5,201 (budget exhausted) |
 | wasmedge-aot | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (setup error) |
-| wasmedge-aot | darwin/arm64 | 4,714 / 5,050 | 1,326 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 499 | 0 | 8,164 (budget exhausted) |
-| wasmedge-aot | linux/amd64 | 4,878 / 5,050 | 2,837 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 5 | 0 | 310 | 0 | 6,673 (budget exhausted) |
-| wasmedge-aot | linux/arm64 | 4,885 / 5,050 | 4,728 / 4,892 | 822 / 4,761 | 0 | 0 | 0 | 18 | 0 | 0 | 330 | 8 | 3,912 (budget exhausted) |
+| wasmedge-aot | darwin/arm64 | 4,745 / 5,050 | 1,481 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 485 | 0 | 7,992 (budget exhausted) |
+| wasmedge-aot | linux/amd64 | 4,709 / 5,050 | 1,282 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 5 | 0 | 496 | 0 | 8,211 (budget exhausted) |
+| wasmedge-aot | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wasmer-cranelift | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wasmer-cranelift | darwin/arm64 | 5,049 / 5,050 | 4,891 / 4,892 | 303 / 4,761 | 1,923 | 2,488 | 0 | 46 | 0 | 0 | 3 | 0 | 0 |
 | wasmer-cranelift | linux/amd64 | 5,048 / 5,050 | 4,891 / 4,892 | 303 / 4,761 | 1,923 | 2,488 | 0 | 46 | 0 | 0 | 4 | 0 | 0 |
 | wasmer-cranelift | linux/arm64 | 5,050 / 5,050 | 4,892 / 4,892 | 303 / 4,761 | 1,923 | 2,488 | 0 | 46 | 0 | 0 | 1 | 0 | 0 |
 | wasmer-llvm | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
-| wasmer-llvm | darwin/arm64 | 4,777 / 5,050 | 1,439 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 446 | 0 | 8,041 (budget exhausted) |
-| wasmer-llvm | linux/amd64 | 4,884 / 5,050 | 2,720 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 293 | 0 | 6,806 (budget exhausted) |
-| wasmer-llvm | linux/arm64 | 4,886 / 5,050 | 2,720 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 290 | 0 | 6,807 (budget exhausted) |
+| wasmer-llvm | darwin/arm64 | 4,754 / 5,050 | 975 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 413 | 0 | 8,561 (budget exhausted) |
+| wasmer-llvm | linux/amd64 | 4,885 / 5,050 | 4,023 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 315 | 0 | 5,480 (budget exhausted) |
+| wasmer-llvm | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wasmer-singlepass | darwin/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wasmer-singlepass | darwin/arm64 | 4,494 / 5,050 | 2,648 / 4,892 | 25 / 4,761 | 2,250 | 4,636 | 0 | 0 | 0 | 1 | 3 | 646 | 0 |
 | wasmer-singlepass | linux/amd64 | 5,046 / 5,050 | 2,736 / 4,892 | 28 / 4,761 | 2,250 | 4,636 | 0 | 0 | 0 | 1 | 6 | 0 | 0 |
@@ -201,28 +201,28 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 | wasmtime-winch | darwin/arm64 | 5,047 / 5,050 | 4,888 / 4,892 | 1,811 / 4,761 | 0 | 2,952 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | wasmtime-winch | linux/amd64 | 5,049 / 5,050 | 4,888 / 4,892 | 1,811 / 4,761 | 0 | 2,952 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | wasmtime-winch | linux/arm64 | 5,048 / 5,050 | 4,888 / 4,892 | 1,811 / 4,761 | 0 | 2,952 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| wavm-llvm-jit | darwin/amd64 | 4,744 / 5,050 | 1,537 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 473 | 0 | 7,949 (budget exhausted) |
-| wavm-llvm-jit | darwin/arm64 | 4,778 / 5,050 | 2,039 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 399 | 0 | 7,487 (budget exhausted) |
-| wavm-llvm-jit | linux/amd64 | 4,883 / 5,050 | 2,663 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 294 | 0 | 6,863 (budget exhausted) |
+| wavm-llvm-jit | darwin/amd64 | 4,811 / 5,050 | 1,992 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 384 | 0 | 7,516 (budget exhausted) |
+| wavm-llvm-jit | darwin/arm64 | 4,843 / 5,050 | 2,523 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 332 | 0 | 7,005 (budget exhausted) |
+| wavm-llvm-jit | linux/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wavm-llvm-jit | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (setup error) |
 | wazero-compiler | darwin/amd64 | 5,032 / 5,050 | 4,885 / 4,892 | 1 / 4,761 | 579 | 4,181 | 0 | 7 | 0 | 0 | 18 | 0 | 0 |
 | wazero-compiler | darwin/arm64 | 4,899 / 5,050 | 4,729 / 4,892 | 1 / 4,761 | 579 | 4,181 | 0 | 190 | 117 | 0 | 7 | 0 | 0 |
 | wazero-compiler | linux/amd64 | 5,041 / 5,050 | 4,886 / 4,892 | 1 / 4,761 | 579 | 4,181 | 0 | 7 | 0 | 0 | 8 | 0 | 0 |
 | wazero-compiler | linux/arm64 | 4,901 / 5,050 | 4,730 / 4,892 | 1 / 4,761 | 579 | 4,181 | 0 | 190 | 117 | 0 | 4 | 0 | 0 |
-| wazero-interpreter | darwin/amd64 | 3,580 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 302 | 0 | 10,821 (budget exhausted) |
-| wazero-interpreter | darwin/arm64 | 4,808 / 5,050 | 939 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 294 | 0 | 8,662 (budget exhausted) |
-| wazero-interpreter | linux/amd64 | 4,801 / 5,050 | 988 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 307 | 0 | 8,607 (budget exhausted) |
-| wazero-interpreter | linux/arm64 | 4,836 / 5,050 | 1,811 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 319 | 0 | 7,737 (budget exhausted) |
+| wazero-interpreter | darwin/amd64 | 3,128 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 298 | 0 | 11,277 (budget exhausted) |
+| wazero-interpreter | darwin/arm64 | 4,806 / 5,050 | 1,026 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 302 | 0 | 8,569 (budget exhausted) |
+| wazero-interpreter | linux/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| wazero-interpreter | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | wazy-compiler | darwin/amd64 | 5,045 / 5,050 | 4,775 / 4,892 | 1 / 4,761 | 4,758 | 2 | 99 | 5 | 11 | 0 | 7 | 0 | 0 |
 | wazy-compiler | darwin/arm64 | 5,049 / 5,050 | 4,777 / 4,892 | 1 / 4,761 | 4,758 | 2 | 99 | 5 | 10 | 0 | 2 | 0 | 0 |
 | wazy-compiler | linux/amd64 | 5,049 / 5,050 | 4,778 / 4,892 | 1 / 4,761 | 4,758 | 2 | 99 | 5 | 10 | 0 | 1 | 0 | 0 |
 | wazy-compiler | linux/arm64 | 5,050 / 5,050 | 4,778 / 4,892 | 1 / 4,761 | 4,758 | 2 | 99 | 5 | 10 | 0 | 0 | 0 | 0 |
 | wizard-spc | linux/amd64 | 5,048 / 5,050 | 4,860 / 4,892 | 4,607 / 4,761 | 0 | 0 | 6 | 160 | 11 | 0 | 11 | 0 | 0 |
-| wizard-fast-int | linux/amd64 | 4,970 / 5,050 | 4,566 / 4,892 | 4,189 / 4,761 | 0 | 0 | 6 | 263 | 297 | 0 | 218 | 0 | 194 (budget exhausted) |
-| zwasm-interpreter | darwin/amd64 | 4,111 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 301 | 0 | 10,291 (budget exhausted) |
-| zwasm-interpreter | darwin/arm64 | 4,820 / 5,050 | 1,394 / 4,892 | 0 / 4,761 | 0 | 0 | 508 | 0 | 1 | 0 | 330 | 0 | 7,650 (budget exhausted) |
-| zwasm-interpreter | linux/amd64 | 4,830 / 5,050 | 1,578 / 4,892 | 0 / 4,761 | 0 | 0 | 547 | 0 | 1 | 0 | 326 | 0 | 7,421 (budget exhausted) |
-| zwasm-interpreter | linux/arm64 | 4,875 / 5,050 | 2,622 / 4,892 | 404 / 4,761 | 0 | 163 | 2,350 | 0 | 12 | 0 | 306 | 0 | 3,971 (budget exhausted) |
+| wizard-fast-int | linux/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| zwasm-interpreter | darwin/amd64 | 3,791 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 302 | 0 | 10,610 (budget exhausted) |
+| zwasm-interpreter | darwin/arm64 | 4,815 / 5,050 | 1,177 / 4,892 | 0 / 4,761 | 0 | 0 | 462 | 0 | 1 | 0 | 329 | 0 | 7,919 (budget exhausted) |
+| zwasm-interpreter | linux/amd64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
+| zwasm-interpreter | linux/arm64 | 0 / 5,050 | 0 / 4,892 | 0 / 4,761 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,703 (no capture) |
 | zwasm-jit | darwin/amd64 | 5,031 / 5,050 | 4,881 / 4,892 | 3,060 / 4,761 | 0 | 962 | 540 | 75 | 1 | 0 | 50 | 103 | 0 |
 | zwasm-jit | darwin/arm64 | 4,877 / 5,050 | 4,513 / 4,892 | 2,977 / 4,761 | 0 | 962 | 1,242 | 5 | 5 | 0 | 19 | 103 | 0 |
 | zwasm-jit | linux/amd64 | 5,043 / 5,050 | 4,884 / 4,892 | 3,068 / 4,761 | 0 | 962 | 540 | 75 | 1 | 0 | 27 | 103 | 0 |
@@ -230,7 +230,7 @@ Reports and targets count backend–platform combinations. Passed, rejected, fai
 
 The snapshot includes the failure stage by target and the run artifacts contain per-workload diagnostics.
 
-Original runs for reused results · [51616555702](https://github.com/wasm-fyi/tracker/actions/runs/51616555702), [51808350462](https://github.com/wasm-fyi/tracker/actions/runs/51808350462), [51963795934](https://github.com/wasm-fyi/tracker/actions/runs/51963795934), [52128616249](https://github.com/wasm-fyi/tracker/actions/runs/52128616249), [52362757126](https://github.com/wasm-fyi/tracker/actions/runs/52362757126), [52563586307](https://github.com/wasm-fyi/tracker/actions/runs/52563586307), [52786284657](https://github.com/wasm-fyi/tracker/actions/runs/52786284657), [52833419608](https://github.com/wasm-fyi/tracker/actions/runs/52833419608).
+Original runs for reused results · [51616555702](https://github.com/wasm-fyi/tracker/actions/runs/51616555702), [51808350462](https://github.com/wasm-fyi/tracker/actions/runs/51808350462), [51963795934](https://github.com/wasm-fyi/tracker/actions/runs/51963795934), [52128616249](https://github.com/wasm-fyi/tracker/actions/runs/52128616249), [52362757126](https://github.com/wasm-fyi/tracker/actions/runs/52362757126), [52563586307](https://github.com/wasm-fyi/tracker/actions/runs/52563586307), [52786284657](https://github.com/wasm-fyi/tracker/actions/runs/52786284657), [52833419608](https://github.com/wasm-fyi/tracker/actions/runs/52833419608), [52998098391](https://github.com/wasm-fyi/tracker/actions/runs/52998098391).
 
 The weekly [Glorp sweep](https://github.com/wasm-fyi/tracker/actions/workflows/glorp.yml)
 plans the full published corpus for every enabled backend on its declared
